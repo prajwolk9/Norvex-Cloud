@@ -1,0 +1,55 @@
+{
+  "testimonials": {
+    "title": {
+      "en": "Testimonials",
+      "zh": "用户评价"
+    },
+    "intro": {
+      "en": "What people say about working with us.",
+      "zh": "听听大家对我们的评价。"
+    },
+    "empty": {
+      "en": "Testimonials are coming soon.",
+      "zh": "用户评价即将上线。"
+    },
+    "items": [
+      {
+        "name": "Ashwin Poudel",
+        "gender": "male",
+        "role": {
+          "en": "Music Annotation Project",
+          "zh": "音乐标注项目"
+        },
+        "quote": {
+          "en": "I worked on the Music Annotation Project, where I listened to different songs and rated them across various aspects. I didn’t have any prior experience, but the free virtual training made it simple to get started right from home. Since I attend morning classes for my Bachelor’s degree, the flexible schedule was a huge plus, I worked a maximum of four hours a day in my free time. Over about two weeks, I earned around NPR 30,000, which is a very satisfying amount for a student in such a short period. I’d love to join future projects and strongly recommend this opportunity to others."
+        }
+      },
+      {
+        "name": "Nahisha Dhamala",
+        "gender": "female",
+        "role": {
+          "en": "Music Annotation Project",
+          "zh": "音乐标注项目"
+        },
+        "quote": {
+          "en": "I worked remotely on the Music Annotation Project for about two weeks, and the experience exceeded my expectations. Although the training was available remotely, having the option to visit the office made learning even easier, and it was completely free. Everything was explained so clearly that I had no doubts at all. As a BSc Nursing student with morning classes, I used my free daytime hours to work, so it never hampered my studies; instead, it helped me make great use of my spare time. Students usually don't expect much from part-time work, so the payment I received was genuinely satisfying, it still feels unreal."
+        }
+      }
+    ]
+  },
+  "blog": {
+    "title": {
+      "en": "Blog",
+      "zh": "博客"
+    },
+    "intro": {
+      "en": "News, guides and updates from our team.",
+      "zh": "来自团队的新闻、指南和更新。"
+    },
+    "empty": {
+      "en": "No posts yet. Check back soon.",
+      "zh": "暂无文章，敬请期待。"
+    },
+    "posts": []
+  }
+}

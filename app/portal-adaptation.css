@@ -1,0 +1,1040 @@
+/* V2 personnel-center visuals — scoped to portal root only */
+:is(#portal-workspace,#admin-workspace).rbp-portal {
+  --rbp-background: var(--background, #f5f7f4);
+  --rbp-foreground: var(--foreground, #25372e);
+  --rbp-card: var(--card, #ffffff);
+  --rbp-border: color-mix(in srgb, var(--border, #d9e0da) 70%, transparent);
+  --rbp-primary: color-mix(in srgb, var(--success, #387f56) 65%, var(--foreground, #193125));
+  --rbp-primary-fg: #ffffff;
+  --rbp-muted: var(--secondary, #eff3ee);
+  --rbp-muted-foreground: var(--muted-foreground, #788479);
+  --rbp-success: var(--success, #387f56);
+  --rbp-warning: var(--warning, #a97a33);
+  --rbp-danger: var(--destructive, #b44a47);
+  color: var(--rbp-foreground);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal *,
+:is(#portal-workspace,#admin-workspace).rbp-portal *::before,
+:is(#portal-workspace,#admin-workspace).rbp-portal *::after {
+  box-sizing: border-box;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main a:not(.nc-brand):not(.nc-button) {
+  color: var(--rbp-primary);
+  text-decoration: none;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main a:not(.nc-brand):hover {
+  text-decoration: underline;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal :focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--rbp-primary) 42%, transparent);
+  outline-offset: 3px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 19px 32px;
+  border-bottom: 1px solid var(--rbp-border);
+  background: var(--rbp-card);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  padding-left: 20px;
+  border-left: 1px solid var(--rbp-border);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-ext-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  font-size: 13px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-body {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 60vh;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-body--frozen {
+  opacity: 0.45;
+  pointer-events: none;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-col {
+  border-right: 1px solid var(--rbp-border);
+  padding: 28px 16px 22px;
+  background: var(--rbp-card);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--rbp-muted-foreground);
+  margin: 0 16px 12px;
+  font-weight: 600;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link {
+  display: block;
+  width: 100%;
+  border-radius: 9px;
+  padding: 12px 15px;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--rbp-muted-foreground) !important;
+  text-decoration: none !important;
+  position: relative;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link:hover {
+  background: var(--rbp-muted);
+  color: var(--rbp-foreground) !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link[aria-current="page"] {
+  background: color-mix(in srgb, var(--rbp-primary) 9%, var(--rbp-card));
+  color: var(--rbp-primary) !important;
+  font-weight: 650;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--rbp-primary);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-help {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rbp-border);
+  font-size: 12px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main {
+  padding: 28px 36px 40px;
+  background: color-mix(in srgb, var(--rbp-muted) 52%, var(--rbp-card));
+  min-width: 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-muted {
+  color: var(--rbp-muted-foreground);
+  font-size: 13px;
+  line-height: 1.7;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-eyebrow {
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.15em;
+  color: var(--rbp-muted-foreground);
+  margin: 0 0 7px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal :is(.rbp-page-head, .rbp-page-intro) {
+  margin-bottom: 22px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal :is(.rbp-page-head, .rbp-page-intro) :is(h1, h2) {
+  font-size: 28px;
+  font-weight: 650;
+  margin: 0 0 8px;
+  letter-spacing: -0.04em;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 24px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: var(--rbp-primary);
+  color: var(--rbp-primary-fg);
+  margin-bottom: 24px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-eyebrow {
+  color: rgba(255, 255, 255, 0.62);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 12px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero-checklist li.current {
+  color: #fff;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-check-dot {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  margin-right: 8px;
+  font-size: 10px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-check-dot.done {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: transparent;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 13px;
+  background: var(--rbp-card);
+  color: inherit !important;
+  text-decoration: none !important;
+  min-height: 120px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-module-card:hover {
+  border-color: color-mix(in srgb, var(--rbp-primary) 40%, var(--rbp-border));
+  box-shadow: 0 6px 20px rgba(20, 44, 28, 0.05);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-card {
+  background: var(--rbp-card);
+  border: 1px solid var(--rbp-border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-assessment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 8px;
+  background: var(--rbp-card);
+  font-size: 13px;
+  font-weight: 550;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-btn:hover:not(:disabled) {
+  background: var(--rbp-muted);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-btn-primary {
+  background: var(--rbp-primary);
+  color: var(--rbp-primary-fg) !important;
+  border-color: var(--rbp-primary);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-btn-sm {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-tag {
+  display: inline-flex;
+  border-radius: 5px;
+  background: var(--rbp-muted);
+  color: var(--rbp-muted-foreground);
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 500;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid var(--rbp-border);
+  margin-bottom: 16px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 10px 2px 12px;
+  font-size: 13px;
+  color: var(--rbp-muted-foreground);
+  cursor: pointer;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--rbp-primary);
+  color: var(--rbp-primary);
+  font-weight: 650;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rbp-border);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+  margin-bottom: 8px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-field input,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-field select,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rbp-muted) 24%, var(--rbp-card));
+  font-size: 16px;
+  min-height: 44px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > h3 {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  margin: 12px 0 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rbp-border);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > p,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > h3:first-child,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > .rbp-row,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > .rbp-chip-row,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > .rbp-check {
+  grid-column: 1 / -1;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-chip {
+  font-size: 12px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: var(--rbp-card);
+  cursor: pointer;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-chip.on {
+  background: color-mix(in srgb, var(--rbp-primary) 10%, var(--rbp-card));
+  color: var(--rbp-primary);
+  border-color: var(--rbp-primary);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 13px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-status-line {
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: var(--rbp-muted);
+  font-size: 13px;
+  margin: 12px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-status-line--ok {
+  background: color-mix(in srgb, var(--rbp-primary) 8%, var(--rbp-card));
+  color: var(--rbp-primary);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-status-line--warn {
+  background: color-mix(in srgb, var(--rbp-warning) 9%, var(--rbp-card));
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-status-line--danger {
+  background: color-mix(in srgb, var(--rbp-danger) 8%, var(--rbp-card));
+  color: var(--rbp-danger);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-boot {
+  padding: 32px;
+  text-align: center;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-prewrap {
+  white-space: pre-wrap;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-boundary-note {
+  border: 1px dashed color-mix(in srgb, var(--rbp-primary) 25%, var(--rbp-border));
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+@media (max-width: 1000px) {
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-body {
+    grid-template-columns: 175px minmax(0, 1fr);
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-module-grid,
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-assessment-grid {
+    grid-template-columns: 1fr;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero {
+    grid-template-columns: 1fr;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero-checklist {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-body {
+    display: block;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link[aria-current="page"] {
+    border: 1px solid color-mix(in srgb, var(--rbp-primary) 28%, var(--rbp-border));
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link[aria-current="page"]::before {
+    display: none;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-help {
+    display: none;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form,
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-module-card:hover {
+    box-shadow: none;
+  }
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal { min-width:0; width:100%; padding:0; margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif; --nc-blue:var(--rbp-primary); --nc-ink:var(--rbp-foreground); --nc-navy:var(--rbp-foreground); --nc-muted-ink:var(--rbp-muted-foreground); --nc-border:var(--rbp-border); }
+:is(#portal-workspace,#admin-workspace).rbp-portal h1, :is(#portal-workspace,#admin-workspace).rbp-portal h2, :is(#portal-workspace,#admin-workspace).rbp-portal h3 { font-family:inherit; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar { min-height:78px; flex-wrap:nowrap; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar-title { flex-shrink:0; line-height:1.4; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar > .nc-brand { display:flex; flex:0 0 auto; width:auto; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar .rb-logo-flat { display:block; width:144px; height:auto; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar .rb-logo-flat img { display:block; width:144px; height:auto; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar-actions { flex:0 0 auto; white-space:nowrap; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-col { display:flex; flex-direction:column; min-width:0; row-gap:16px; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav { height:auto; position:static; padding:0; align-items:stretch; border:0; background:none; flex-shrink:0; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav li { width:100%; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-help { margin-top:auto; padding-top:22px; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero { min-height:0; height:auto; grid-template-rows:auto; align-items:center; position:relative; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero::before, :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero::after { content:none; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero h3 { color:var(--rbp-primary-fg); font-size:23px; margin:8px 0 14px; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero p { color:var(--rbp-primary-fg); }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-btn { color:var(--rbp-primary)!important; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-btn.rbp-btn-primary {
+  background: var(--rbp-card);
+  border-color: var(--rbp-card);
+  color: var(--rbp-primary) !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-btn.rbp-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rbp-muted) 65%, var(--rbp-card));
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-btn.rbp-btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-btn.rbp-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-hero .rbp-hero-checklist { color:var(--rbp-primary-fg); }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-ext-links .rb-workspace-links { display:flex; align-items:center; justify-content:flex-end; gap:16px; flex-wrap:nowrap; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > .rbp-grid-2 { grid-column:1/-1; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-profile-form > small { grid-column:1/-1; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-field { min-width:0; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-check input { width:auto; min-height:0; }
+@media(max-width:1000px) { :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar { gap:12px; padding:14px 20px; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-ext-links .rb-workspace-links { gap:10px; } }
+@media(max-width:760px) { :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar { display:grid;grid-template-columns:minmax(0,1fr) auto; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar-title { display:none; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-topbar-actions { grid-column:2;grid-row:1; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-ext-links { grid-column:1/-1; grid-row:2; margin:0; justify-content:flex-end; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-col { display:block; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-link, :is(#portal-workspace,#admin-workspace).rbp-portal button.rbp-nav-link { font-size:13px;padding:10px 8px;text-align:center; } :is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main { padding:23px 16px 30px; } }
+
+:is(#portal-workspace,#admin-workspace).rbp-portal { display:flex; flex-direction:column; min-height:100dvh; }
+:is(#portal-workspace,#admin-workspace).rbp-portal > .rbp-body { flex:1 0 auto; min-height:0; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-nav-col { align-self:stretch; }
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* Admin reuses the portal shell: buttons in the nav rail need a plain-button reset. */
+:is(#portal-workspace,#admin-workspace).rbp-portal button.rbp-nav-link {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.4;
+}
+
+/* ------------------------------------------------------------------ *
+ * Admin content-area nc-* → rbp-* mapping                            *
+ * Scoped to the shared portal/admin workspace shell so the legacy    *
+ * nc-* classes render with the same card, button, field, list,       *
+ * table, filter, detail, question and role visuals as the portal.    *
+ * ------------------------------------------------------------------ */
+
+/* Cards */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card {
+  background: var(--rbp-card);
+  border: 1px solid var(--rbp-border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: none;
+  min-width: 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card h2 {
+  font-size: 19px;
+  margin: 0 0 16px;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card h3 {
+  font-size: 15px;
+  margin: 16px 0 8px;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card p {
+  color: var(--rbp-muted-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card h1,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card h2,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card h3,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-card > *,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-alert,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-notice,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-hint,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-item,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-question {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Metric tiles */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats .nc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats button.nc-card {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: var(--rbp-card);
+  color: var(--rbp-foreground);
+  border: 1px solid var(--rbp-border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  align-items: flex-start;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats button.nc-card > span {
+  font-size: 13px;
+  color: var(--rbp-muted-foreground);
+  font-weight: 500;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats button.nc-card:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--rbp-primary) 42%, var(--rbp-border));
+  background: var(--rbp-card);
+  box-shadow: 0 6px 20px rgba(20, 44, 28, 0.05);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats strong {
+  font-size: 32px;
+  color: var(--rbp-foreground);
+  font-weight: 650;
+}
+
+/* Two-column content split (list + detail) */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-columns {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* Inline rows and action bars */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-row,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-row label {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+/* Primary/secondary/link buttons */
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main button:not([class]),
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--rbp-primary);
+  border-radius: 8px;
+  background: var(--rbp-primary);
+  color: var(--rbp-primary-fg) !important;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+  cursor: pointer;
+  text-decoration: none !important;
+  box-shadow: none;
+  font-family: inherit;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main button:not([class]):hover:not(:disabled),
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button:hover:not(:disabled):not([aria-disabled="true"]),
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--rbp-primary) 84%, var(--rbp-foreground));
+  color: var(--rbp-primary-fg) !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main button:not([class]):disabled,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button:disabled,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button[aria-disabled="true"],
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-danger:disabled,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-danger[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 8px;
+  background: var(--rbp-card);
+  color: var(--rbp-foreground);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: none !important;
+  box-shadow: none;
+  font-family: inherit;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--rbp-muted);
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-secondary:disabled,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-button-secondary[aria-disabled="true"] {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rbp-primary);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-link:hover:not(:disabled) {
+  background: var(--rbp-muted);
+  color: var(--rbp-foreground);
+}
+
+/* Sub-tabs inside workspace main area (beats plain-button & legacy .nc-admin button rules) */
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-bottom: 1px solid var(--rbp-border);
+  margin-bottom: 16px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs button,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs .rbp-tab {
+  min-height: 40px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 2px 12px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--rbp-muted-foreground) !important;
+  cursor: pointer;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs button:hover:not(:disabled),
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs .rbp-tab:hover:not(:disabled) {
+  background: transparent;
+  color: var(--rbp-foreground) !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs button[aria-selected="true"],
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main .rbp-tabs .rbp-tab[aria-selected="true"] {
+  background: transparent;
+  border-bottom-color: var(--rbp-primary);
+  color: var(--rbp-primary) !important;
+  font-weight: 650;
+}
+
+/* List selection buttons */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-list-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: var(--rbp-card) !important;
+  color: var(--rbp-foreground) !important;
+  border: 1px solid var(--rbp-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 7px 0;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-list-button:hover:not(:disabled) {
+  background: var(--rbp-muted) !important;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-list-button.selected {
+  border-color: var(--rbp-primary);
+  background: color-mix(in srgb, var(--rbp-primary) 6%, var(--rbp-card)) !important;
+  outline: 2px solid color-mix(in srgb, var(--rbp-primary) 25%, transparent);
+  outline-offset: -1px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-list-button small,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-role small {
+  display: block;
+  color: var(--rbp-muted-foreground);
+}
+
+/* Filter chips */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-filters button {
+  font-size: 12px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 7px;
+  padding: 8px 12px;
+  min-height: 34px;
+  background: var(--rbp-card);
+  color: var(--rbp-muted-foreground);
+  cursor: pointer;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-filters button.active {
+  background: color-mix(in srgb, var(--rbp-primary) 10%, var(--rbp-card));
+  color: var(--rbp-primary);
+  border-color: var(--rbp-primary);
+  font-weight: 650;
+}
+
+/* Form fields: rbp-field height (44px) and spacing */
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main label {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+  margin: 12px 0 8px;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main label.rbp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main input:not([type="checkbox"]):not([type="radio"]),
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main select,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rbp-muted) 24%, var(--rbp-card));
+  color: var(--rbp-foreground);
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main input[type="file"] {
+  padding: 8px 10px;
+  font-size: 14px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main :is(input[type="checkbox"], input[type="radio"]) {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  margin: 3px 0 0;
+  padding: 0;
+  flex: 0 0 16px;
+  accent-color: var(--rbp-primary);
+  vertical-align: middle;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main input:not([type="checkbox"]):not([type="radio"]):focus,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main select:focus,
+:is(#portal-workspace,#admin-workspace).rbp-portal .rbp-main textarea:focus {
+  outline: 3px solid color-mix(in srgb, var(--rbp-primary) 42%, transparent);
+  outline-offset: 3px;
+}
+
+/* Helper text, empty states, alerts and notices */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-hint {
+  font-size: 13px;
+  color: var(--rbp-muted-foreground);
+  margin: 4px 0 8px;
+  line-height: 1.5;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-empty-msg {
+  color: var(--rbp-muted-foreground);
+  line-height: 1.5;
+  padding: 12px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-alert,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-notice {
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-alert {
+  background: color-mix(in srgb, var(--rbp-danger) 8%, var(--rbp-card));
+  color: var(--rbp-danger);
+  border: 1px solid color-mix(in srgb, var(--rbp-danger) 28%, transparent);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-notice {
+  background: color-mix(in srgb, var(--rbp-primary) 8%, var(--rbp-card));
+  color: var(--rbp-primary);
+}
+
+/* Detail panel */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail {
+  border: 1px solid var(--rbp-border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--rbp-muted) 40%, var(--rbp-card));
+  padding: 16px;
+  margin-top: 14px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail h3 {
+  margin: 0 0 8px;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail h4 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail p {
+  margin: 4px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin: 8px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail dl div {
+  min-width: 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail dt {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rbp-foreground);
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail dd {
+  margin: 2px 0 0;
+  color: var(--rbp-muted-foreground);
+}
+
+/* Item, question and answer blocks */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-item,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-question {
+  border-top: 1px solid var(--rbp-border);
+  padding: 14px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-item p,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-question p {
+  margin: 5px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-answer {
+  white-space: pre-wrap;
+  background: var(--rbp-muted);
+  color: var(--rbp-foreground);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Role rows */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-role {
+  display: grid;
+  grid-template-columns: 1fr 170px auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--rbp-border);
+  padding: 10px 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-role select {
+  margin: 0;
+}
+
+/* Tables */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-table-wrap {
+  overflow: auto;
+  max-height: min(70vh, 720px);
+  border: 1px solid var(--rbp-border);
+  border-radius: 12px;
+  background: var(--rbp-card);
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-table-wrap th,
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-table-wrap td {
+  padding: 12px;
+  border-bottom: 1px solid var(--rbp-border);
+  vertical-align: top;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-table-wrap th {
+  color: var(--rbp-foreground);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* People filter grid and actions */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-people-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-people-filters label {
+  margin: 0;
+}
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-people-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Loading shell */
+:is(#portal-workspace,#admin-workspace).rbp-portal .nc-workspace-boot {
+  max-width: 720px;
+  margin: 28px auto;
+  padding: 0 16px;
+  color: var(--rbp-foreground);
+}
+
+/* Responsive parity with the admin layout */
+@media (max-width: 800px) {
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-columns {
+    grid-template-columns: 1fr;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-role {
+    grid-template-columns: 1fr 1fr;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-role > div {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-detail dl {
+    grid-template-columns: 1fr;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-people-filters {
+    grid-template-columns: 1fr;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-people-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 450px) {
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-card {
+    padding: 16px;
+  }
+  :is(#portal-workspace,#admin-workspace).rbp-portal .nc-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Programmatic focus targets (tab headings, assessment editor headings) are not
+   interactive controls: keep a11y focus while dropping the visible outline ring. */
+:is(#portal-workspace,#admin-workspace).rbp-portal [tabindex="-1"]:focus,
+:is(#portal-workspace,#admin-workspace).rbp-portal [tabindex="-1"]:focus-visible { outline: none; }

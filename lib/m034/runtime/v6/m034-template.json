@@ -1,0 +1,1739 @@
+{
+  "status": "待用户审核 — 演示精选子集，非客户完整词典",
+  "source": "equivalent rewrite of verified Rx/Cx/Fx/sy (source-adapter-review); option lists are curated demo subsets, NOT the full customer dictionary",
+  "groups": [
+    {
+      "title": {
+        "zh-CN": "基础信息",
+        "en": "Basic info"
+      },
+      "keys": [
+        "sound_info",
+        "language",
+        "tempo",
+        "bpm",
+        "meter",
+        "tonality"
+      ]
+    },
+    {
+      "title": {
+        "zh-CN": "主要标签",
+        "en": "Main tags"
+      },
+      "keys": [
+        "genre",
+        "mood",
+        "theme",
+        "scene",
+        "era"
+      ]
+    },
+    {
+      "title": {
+        "zh-CN": "人声信息",
+        "en": "Vocal info"
+      },
+      "keys": [
+        "vocal_gender",
+        "vocal_timbre",
+        "vocal_register",
+        "vocal_technique",
+        "backing_vocal",
+        "pitch_range"
+      ]
+    },
+    {
+      "title": {
+        "zh-CN": "乐器信息",
+        "en": "Instrument info"
+      },
+      "keys": [
+        "instrument_playing",
+        "mix_fx",
+        "arrangement_density",
+        "production"
+      ]
+    },
+    {
+      "title": {
+        "zh-CN": "旋律与能量",
+        "en": "Melody & energy"
+      },
+      "keys": [
+        "energy",
+        "energy_curve",
+        "groove",
+        "melodic_contour"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "key": "sound_info",
+      "label": {
+        "zh-CN": "音频类型",
+        "en": "Sound info"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "soundInfo"
+      },
+      "spp": null
+    },
+    {
+      "key": "language",
+      "label": {
+        "zh-CN": "语种",
+        "en": "Language"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": "vocal_present",
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "language"
+      },
+      "spp": null
+    },
+    {
+      "key": "tempo",
+      "label": {
+        "zh-CN": "速度描述",
+        "en": "Tempo"
+      },
+      "sp": {
+        "mode": "judge_only",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "tempo"
+      },
+      "spp": null
+    },
+    {
+      "key": "bpm",
+      "label": {
+        "zh-CN": "BPM",
+        "en": "BPM"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "number",
+        "required": "always",
+        "multi": false,
+        "soft": false,
+        "aggregatable": true,
+        "allowNonStandard": false,
+        "optionDictionaryId": null
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "number",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": null
+      }
+    },
+    {
+      "key": "meter",
+      "label": {
+        "zh-CN": "节拍",
+        "en": "Meter"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "select",
+        "required": "always",
+        "multi": false,
+        "soft": false,
+        "aggregatable": true,
+        "allowNonStandard": false,
+        "optionDictionaryId": "meter"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "meter"
+      }
+    },
+    {
+      "key": "tonality",
+      "label": {
+        "zh-CN": "调式调性",
+        "en": "Tonality"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "text",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": true,
+        "allowNonStandard": false,
+        "optionDictionaryId": null
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "text",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": null
+      }
+    },
+    {
+      "key": "genre",
+      "label": {
+        "zh-CN": "曲风",
+        "en": "Genre"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": "always",
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "genre"
+      },
+      "spp": null
+    },
+    {
+      "key": "theme",
+      "label": {
+        "zh-CN": "主题",
+        "en": "Theme"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "theme"
+      },
+      "spp": null
+    },
+    {
+      "key": "scene",
+      "label": {
+        "zh-CN": "场景",
+        "en": "Scene"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "scene"
+      },
+      "spp": null
+    },
+    {
+      "key": "mood",
+      "label": {
+        "zh-CN": "心情",
+        "en": "Mood"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "mood"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "mood"
+      }
+    },
+    {
+      "key": "era",
+      "label": {
+        "zh-CN": "年代",
+        "en": "Era"
+      },
+      "sp": {
+        "mode": "judge_only",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "era"
+      },
+      "spp": null
+    },
+    {
+      "key": "vocal_gender",
+      "label": {
+        "zh-CN": "人声性别",
+        "en": "Vocal gender"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": "vocal_present",
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "vocalGender"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "vocalGender"
+      }
+    },
+    {
+      "key": "vocal_timbre",
+      "label": {
+        "zh-CN": "人声音色",
+        "en": "Vocal timbre"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "vocalTimbre"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "vocalTimbre"
+      }
+    },
+    {
+      "key": "vocal_register",
+      "label": {
+        "zh-CN": "人声音区",
+        "en": "Vocal register"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "vocalRegister"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "vocalRegister"
+      }
+    },
+    {
+      "key": "vocal_technique",
+      "label": {
+        "zh-CN": "人声唱法",
+        "en": "Vocal technique"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "vocalTechnique"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "vocalTechnique"
+      }
+    },
+    {
+      "key": "backing_vocal",
+      "label": {
+        "zh-CN": "伴唱",
+        "en": "Backing vocal"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "backingVocal"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "backingVocal"
+      }
+    },
+    {
+      "key": "pitch_range",
+      "label": {
+        "zh-CN": "音域",
+        "en": "Pitch range"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "pitchRange"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "pitchRange"
+      }
+    },
+    {
+      "key": "instrument_playing",
+      "label": {
+        "zh-CN": "乐器",
+        "en": "Instrument"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "instrumentPlaying"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "instrumentPlaying"
+      }
+    },
+    {
+      "key": "mix_fx",
+      "label": {
+        "zh-CN": "混音效果",
+        "en": "Mix FX"
+      },
+      "sp": {
+        "mode": "judge_only",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "mixFx"
+      },
+      "spp": {
+        "mode": "judge_only",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "mixFx"
+      }
+    },
+    {
+      "key": "arrangement_density",
+      "label": {
+        "zh-CN": "编曲密度",
+        "en": "Arrangement density"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "arrangementDensity"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "arrangementDensity"
+      }
+    },
+    {
+      "key": "production",
+      "label": {
+        "zh-CN": "制作质感",
+        "en": "Production"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "production"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "production"
+      }
+    },
+    {
+      "key": "energy",
+      "label": {
+        "zh-CN": "能量",
+        "en": "Energy"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "energy"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "select",
+        "required": "always",
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": false,
+        "optionDictionaryId": "energy"
+      }
+    },
+    {
+      "key": "energy_curve",
+      "label": {
+        "zh-CN": "能量曲线",
+        "en": "Energy curve"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": true,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "energyCurve"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": true,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "energyCurve"
+      }
+    },
+    {
+      "key": "groove",
+      "label": {
+        "zh-CN": "律动",
+        "en": "Groove"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": true,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "groove"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "tags",
+        "required": null,
+        "multi": true,
+        "soft": true,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "groove"
+      }
+    },
+    {
+      "key": "melodic_contour",
+      "label": {
+        "zh-CN": "旋律走向",
+        "en": "Melodic contour"
+      },
+      "sp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "melodicContour"
+      },
+      "spp": {
+        "mode": "replace",
+        "control": "select",
+        "required": null,
+        "multi": false,
+        "soft": false,
+        "aggregatable": false,
+        "allowNonStandard": true,
+        "optionDictionaryId": "melodicContour"
+      }
+    }
+  ],
+  "optionDictionaries": [
+    {
+      "dictionaryId": "soundInfo",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "音频类型",
+        "en": "Sound info"
+      },
+      "options": [
+        {
+          "value": "Instrumental",
+          "label": {
+            "zh-CN": "Instrumental",
+            "en": "Instrumental"
+          }
+        },
+        {
+          "value": "Minimal Vocal",
+          "label": {
+            "zh-CN": "Minimal Vocal",
+            "en": "Minimal Vocal"
+          }
+        },
+        {
+          "value": "Unaccompanied Vocal",
+          "label": {
+            "zh-CN": "Unaccompanied Vocal",
+            "en": "Unaccompanied Vocal"
+          }
+        },
+        {
+          "value": "Vocal Song",
+          "label": {
+            "zh-CN": "Vocal Song",
+            "en": "Vocal Song"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "language",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "语种",
+        "en": "Language"
+      },
+      "options": [
+        {
+          "value": "Chinese",
+          "label": {
+            "zh-CN": "Chinese",
+            "en": "Chinese"
+          }
+        },
+        {
+          "value": "Mandarin",
+          "label": {
+            "zh-CN": "Mandarin",
+            "en": "Mandarin"
+          }
+        },
+        {
+          "value": "English",
+          "label": {
+            "zh-CN": "English",
+            "en": "English"
+          }
+        },
+        {
+          "value": "Japanese",
+          "label": {
+            "zh-CN": "Japanese",
+            "en": "Japanese"
+          }
+        },
+        {
+          "value": "Korean",
+          "label": {
+            "zh-CN": "Korean",
+            "en": "Korean"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "tempo",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "速度描述",
+        "en": "Tempo"
+      },
+      "options": [
+        {
+          "value": "Slow",
+          "label": {
+            "zh-CN": "Slow",
+            "en": "Slow"
+          }
+        },
+        {
+          "value": "Medium",
+          "label": {
+            "zh-CN": "Medium",
+            "en": "Medium"
+          }
+        },
+        {
+          "value": "Fast",
+          "label": {
+            "zh-CN": "Fast",
+            "en": "Fast"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "meter",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "节拍",
+        "en": "Meter"
+      },
+      "options": [
+        {
+          "value": "4/4",
+          "label": {
+            "zh-CN": "4/4",
+            "en": "4/4"
+          }
+        },
+        {
+          "value": "3/4",
+          "label": {
+            "zh-CN": "3/4",
+            "en": "3/4"
+          }
+        },
+        {
+          "value": "6/8",
+          "label": {
+            "zh-CN": "6/8",
+            "en": "6/8"
+          }
+        },
+        {
+          "value": "2/4",
+          "label": {
+            "zh-CN": "2/4",
+            "en": "2/4"
+          }
+        },
+        {
+          "value": "5/4",
+          "label": {
+            "zh-CN": "5/4",
+            "en": "5/4"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "genre",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "曲风",
+        "en": "Genre"
+      },
+      "options": [
+        {
+          "value": "Latin Pop",
+          "label": {
+            "zh-CN": "Latin Pop",
+            "en": "Latin Pop"
+          }
+        },
+        {
+          "value": "Pop",
+          "label": {
+            "zh-CN": "Pop",
+            "en": "Pop"
+          }
+        },
+        {
+          "value": "Electronic",
+          "label": {
+            "zh-CN": "Electronic",
+            "en": "Electronic"
+          }
+        },
+        {
+          "value": "Funk",
+          "label": {
+            "zh-CN": "Funk",
+            "en": "Funk"
+          }
+        },
+        {
+          "value": "Rock",
+          "label": {
+            "zh-CN": "Rock",
+            "en": "Rock"
+          }
+        },
+        {
+          "value": "Hip Hop",
+          "label": {
+            "zh-CN": "Hip Hop",
+            "en": "Hip Hop"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "mood",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "心情",
+        "en": "Mood"
+      },
+      "options": [
+        {
+          "value": "Dreamy/ethereal",
+          "label": {
+            "zh-CN": "Dreamy/ethereal",
+            "en": "Dreamy/ethereal"
+          }
+        },
+        {
+          "value": "Angry",
+          "label": {
+            "zh-CN": "Angry",
+            "en": "Angry"
+          }
+        },
+        {
+          "value": "Happy",
+          "label": {
+            "zh-CN": "Happy",
+            "en": "Happy"
+          }
+        },
+        {
+          "value": "Sad",
+          "label": {
+            "zh-CN": "Sad",
+            "en": "Sad"
+          }
+        },
+        {
+          "value": "Chill",
+          "label": {
+            "zh-CN": "Chill",
+            "en": "Chill"
+          }
+        },
+        {
+          "value": "Energetic",
+          "label": {
+            "zh-CN": "Energetic",
+            "en": "Energetic"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "theme",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "主题",
+        "en": "Theme"
+      },
+      "options": [
+        {
+          "value": "Friendship",
+          "label": {
+            "zh-CN": "Friendship",
+            "en": "Friendship"
+          }
+        },
+        {
+          "value": "Romance",
+          "label": {
+            "zh-CN": "Romance",
+            "en": "Romance"
+          }
+        },
+        {
+          "value": "Party",
+          "label": {
+            "zh-CN": "Party",
+            "en": "Party"
+          }
+        },
+        {
+          "value": "Nostalgia",
+          "label": {
+            "zh-CN": "Nostalgia",
+            "en": "Nostalgia"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "scene",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "场景",
+        "en": "Scene"
+      },
+      "options": [
+        {
+          "value": "Autumn",
+          "label": {
+            "zh-CN": "Autumn",
+            "en": "Autumn"
+          }
+        },
+        {
+          "value": "Workout",
+          "label": {
+            "zh-CN": "Workout",
+            "en": "Workout"
+          }
+        },
+        {
+          "value": "Driving",
+          "label": {
+            "zh-CN": "Driving",
+            "en": "Driving"
+          }
+        },
+        {
+          "value": "Sleep",
+          "label": {
+            "zh-CN": "Sleep",
+            "en": "Sleep"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "era",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "年代",
+        "en": "Era"
+      },
+      "options": [
+        {
+          "value": "2020s",
+          "label": {
+            "zh-CN": "2020s",
+            "en": "2020s"
+          }
+        },
+        {
+          "value": "2010s",
+          "label": {
+            "zh-CN": "2010s",
+            "en": "2010s"
+          }
+        },
+        {
+          "value": "2000s",
+          "label": {
+            "zh-CN": "2000s",
+            "en": "2000s"
+          }
+        },
+        {
+          "value": "1990s",
+          "label": {
+            "zh-CN": "1990s",
+            "en": "1990s"
+          }
+        },
+        {
+          "value": "1980s",
+          "label": {
+            "zh-CN": "1980s",
+            "en": "1980s"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "vocalGender",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "人声性别",
+        "en": "Vocal gender"
+      },
+      "options": [
+        {
+          "value": "Male",
+          "label": {
+            "zh-CN": "Male",
+            "en": "Male"
+          }
+        },
+        {
+          "value": "Female",
+          "label": {
+            "zh-CN": "Female",
+            "en": "Female"
+          }
+        },
+        {
+          "value": "Mixed",
+          "label": {
+            "zh-CN": "Mixed",
+            "en": "Mixed"
+          }
+        },
+        {
+          "value": "Other",
+          "label": {
+            "zh-CN": "Other",
+            "en": "Other"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "vocalTimbre",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "人声音色",
+        "en": "Vocal timbre"
+      },
+      "options": [
+        {
+          "value": "Warm",
+          "label": {
+            "zh-CN": "Warm",
+            "en": "Warm"
+          }
+        },
+        {
+          "value": "Airy",
+          "label": {
+            "zh-CN": "Airy",
+            "en": "Airy"
+          }
+        },
+        {
+          "value": "Bright",
+          "label": {
+            "zh-CN": "Bright",
+            "en": "Bright"
+          }
+        },
+        {
+          "value": "Rough",
+          "label": {
+            "zh-CN": "Rough",
+            "en": "Rough"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "vocalRegister",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "人声音区",
+        "en": "Vocal register"
+      },
+      "options": [
+        {
+          "value": "High Register",
+          "label": {
+            "zh-CN": "High Register",
+            "en": "High Register"
+          }
+        },
+        {
+          "value": "Medium Register",
+          "label": {
+            "zh-CN": "Medium Register",
+            "en": "Medium Register"
+          }
+        },
+        {
+          "value": "Low Register",
+          "label": {
+            "zh-CN": "Low Register",
+            "en": "Low Register"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "vocalTechnique",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "人声唱法",
+        "en": "Vocal technique"
+      },
+      "options": [
+        {
+          "value": "Bel Canto",
+          "label": {
+            "zh-CN": "Bel Canto",
+            "en": "Bel Canto"
+          }
+        },
+        {
+          "value": "Rap",
+          "label": {
+            "zh-CN": "Rap",
+            "en": "Rap"
+          }
+        },
+        {
+          "value": "Falsetto",
+          "label": {
+            "zh-CN": "Falsetto",
+            "en": "Falsetto"
+          }
+        },
+        {
+          "value": "Vibrato",
+          "label": {
+            "zh-CN": "Vibrato",
+            "en": "Vibrato"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "backingVocal",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "伴唱",
+        "en": "Backing vocal"
+      },
+      "options": [
+        {
+          "value": "None",
+          "label": {
+            "zh-CN": "None",
+            "en": "None"
+          }
+        },
+        {
+          "value": "Harmony",
+          "label": {
+            "zh-CN": "Harmony",
+            "en": "Harmony"
+          }
+        },
+        {
+          "value": "Group Vocal",
+          "label": {
+            "zh-CN": "Group Vocal",
+            "en": "Group Vocal"
+          }
+        },
+        {
+          "value": "Choir",
+          "label": {
+            "zh-CN": "Choir",
+            "en": "Choir"
+          }
+        },
+        {
+          "value": "Duet",
+          "label": {
+            "zh-CN": "Duet",
+            "en": "Duet"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "pitchRange",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "音域",
+        "en": "Pitch range"
+      },
+      "options": [
+        {
+          "value": "Wide Range",
+          "label": {
+            "zh-CN": "Wide Range",
+            "en": "Wide Range"
+          }
+        },
+        {
+          "value": "Medium Range",
+          "label": {
+            "zh-CN": "Medium Range",
+            "en": "Medium Range"
+          }
+        },
+        {
+          "value": "Narrow Range",
+          "label": {
+            "zh-CN": "Narrow Range",
+            "en": "Narrow Range"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "instrumentPlaying",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "乐器",
+        "en": "Instrument"
+      },
+      "options": [
+        {
+          "value": "Oboe",
+          "label": {
+            "zh-CN": "Oboe",
+            "en": "Oboe"
+          }
+        },
+        {
+          "value": "Saxophone",
+          "label": {
+            "zh-CN": "Saxophone",
+            "en": "Saxophone"
+          }
+        },
+        {
+          "value": "Drum Set",
+          "label": {
+            "zh-CN": "Drum Set",
+            "en": "Drum Set"
+          }
+        },
+        {
+          "value": "Electric Piano",
+          "label": {
+            "zh-CN": "Electric Piano",
+            "en": "Electric Piano"
+          }
+        },
+        {
+          "value": "Electric Bass",
+          "label": {
+            "zh-CN": "Electric Bass",
+            "en": "Electric Bass"
+          }
+        },
+        {
+          "value": "Guitar",
+          "label": {
+            "zh-CN": "Guitar",
+            "en": "Guitar"
+          }
+        },
+        {
+          "value": "Synth",
+          "label": {
+            "zh-CN": "Synth",
+            "en": "Synth"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "mixFx",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "混音效果",
+        "en": "Mix FX"
+      },
+      "options": [
+        {
+          "value": "Reverb",
+          "label": {
+            "zh-CN": "Reverb",
+            "en": "Reverb"
+          }
+        },
+        {
+          "value": "Delay",
+          "label": {
+            "zh-CN": "Delay",
+            "en": "Delay"
+          }
+        },
+        {
+          "value": "Distortion",
+          "label": {
+            "zh-CN": "Distortion",
+            "en": "Distortion"
+          }
+        },
+        {
+          "value": "Chorus",
+          "label": {
+            "zh-CN": "Chorus",
+            "en": "Chorus"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "arrangementDensity",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "编曲密度",
+        "en": "Arrangement density"
+      },
+      "options": [
+        {
+          "value": "Sparse",
+          "label": {
+            "zh-CN": "Sparse",
+            "en": "Sparse"
+          }
+        },
+        {
+          "value": "Layered",
+          "label": {
+            "zh-CN": "Layered",
+            "en": "Layered"
+          }
+        },
+        {
+          "value": "Dense",
+          "label": {
+            "zh-CN": "Dense",
+            "en": "Dense"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "production",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "制作质感",
+        "en": "Production"
+      },
+      "options": [
+        {
+          "value": "Polished",
+          "label": {
+            "zh-CN": "Polished",
+            "en": "Polished"
+          }
+        },
+        {
+          "value": "Cinematic",
+          "label": {
+            "zh-CN": "Cinematic",
+            "en": "Cinematic"
+          }
+        },
+        {
+          "value": "Acoustic",
+          "label": {
+            "zh-CN": "Acoustic",
+            "en": "Acoustic"
+          }
+        },
+        {
+          "value": "Vintage",
+          "label": {
+            "zh-CN": "Vintage",
+            "en": "Vintage"
+          }
+        },
+        {
+          "value": "Lo-Fi",
+          "label": {
+            "zh-CN": "Lo-Fi",
+            "en": "Lo-Fi"
+          }
+        },
+        {
+          "value": "Raw-Live",
+          "label": {
+            "zh-CN": "Raw-Live",
+            "en": "Raw-Live"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "energy",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "能量",
+        "en": "Energy"
+      },
+      "options": [
+        {
+          "value": "Low Energy",
+          "label": {
+            "zh-CN": "Low Energy",
+            "en": "Low Energy"
+          }
+        },
+        {
+          "value": "Medium Energy",
+          "label": {
+            "zh-CN": "Medium Energy",
+            "en": "Medium Energy"
+          }
+        },
+        {
+          "value": "High Energy",
+          "label": {
+            "zh-CN": "High Energy",
+            "en": "High Energy"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "energyCurve",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "能量曲线",
+        "en": "Energy curve"
+      },
+      "options": [
+        {
+          "value": "Low-to-High Build",
+          "label": {
+            "zh-CN": "Low-to-High Build",
+            "en": "Low-to-High Build"
+          }
+        },
+        {
+          "value": "Wave-like",
+          "label": {
+            "zh-CN": "Wave-like",
+            "en": "Wave-like"
+          }
+        },
+        {
+          "value": "Flat-Low",
+          "label": {
+            "zh-CN": "Flat-Low",
+            "en": "Flat-Low"
+          }
+        },
+        {
+          "value": "High Throughout",
+          "label": {
+            "zh-CN": "High Throughout",
+            "en": "High Throughout"
+          }
+        },
+        {
+          "value": "High-to-Low",
+          "label": {
+            "zh-CN": "High-to-Low",
+            "en": "High-to-Low"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "groove",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "律动",
+        "en": "Groove"
+      },
+      "options": [
+        {
+          "value": "Momentum",
+          "label": {
+            "zh-CN": "Momentum",
+            "en": "Momentum"
+          }
+        },
+        {
+          "value": "Driving",
+          "label": {
+            "zh-CN": "Driving",
+            "en": "Driving"
+          }
+        },
+        {
+          "value": "Swing",
+          "label": {
+            "zh-CN": "Swing",
+            "en": "Swing"
+          }
+        },
+        {
+          "value": "Straight",
+          "label": {
+            "zh-CN": "Straight",
+            "en": "Straight"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "melodicContour",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "旋律走向",
+        "en": "Melodic contour"
+      },
+      "options": [
+        {
+          "value": "Descending",
+          "label": {
+            "zh-CN": "Descending",
+            "en": "Descending"
+          }
+        },
+        {
+          "value": "Ascending",
+          "label": {
+            "zh-CN": "Ascending",
+            "en": "Ascending"
+          }
+        },
+        {
+          "value": "Flat/Level",
+          "label": {
+            "zh-CN": "Flat/Level",
+            "en": "Flat/Level"
+          }
+        },
+        {
+          "value": "Wave-like",
+          "label": {
+            "zh-CN": "Wave-like",
+            "en": "Wave-like"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "vocalPresence",
+      "version": "1.0.0",
+      "label": {
+        "zh-CN": "人声形态",
+        "en": "Vocal presence"
+      },
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "zh-CN": "none",
+            "en": "none"
+          }
+        },
+        {
+          "value": "lead",
+          "label": {
+            "zh-CN": "lead",
+            "en": "lead"
+          }
+        },
+        {
+          "value": "harmony",
+          "label": {
+            "zh-CN": "harmony",
+            "en": "harmony"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "market",
+      "version": "2.0.0",
+      "label": {
+        "zh-CN": "市场",
+        "en": "Market"
+      },
+      "options": [
+        {
+          "value": "cn",
+          "label": {
+            "zh-CN": "中国",
+            "en": "cn"
+          }
+        },
+        {
+          "value": "us",
+          "label": {
+            "zh-CN": "美国",
+            "en": "us"
+          }
+        },
+        {
+          "value": "eu",
+          "label": {
+            "zh-CN": "欧洲",
+            "en": "eu"
+          }
+        }
+      ]
+    },
+    {
+      "dictionaryId": "performanceLanguage",
+      "version": "1.2.0",
+      "label": {
+        "zh-CN": "演唱语言",
+        "en": "Performance language"
+      },
+      "options": [
+        {
+          "value": "zh",
+          "label": {
+            "zh-CN": "中文",
+            "en": "zh"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "zh-CN": "英语",
+            "en": "en"
+          }
+        },
+        {
+          "value": "ja",
+          "label": {
+            "zh-CN": "日语",
+            "en": "ja"
+          }
+        }
+      ]
+    }
+  ],
+  "segmentTypes": [
+    "intro",
+    "verse",
+    "preChorus",
+    "chorus",
+    "bridge",
+    "outro",
+    "instrumentalSolo",
+    "interlude",
+    "hook",
+    "other"
+  ],
+  "judgeOnlyKeys": [
+    "tempo",
+    "era",
+    "mix_fx"
+  ],
+  "aggregatableKeys": [
+    "bpm",
+    "meter",
+    "tonality"
+  ]
+}

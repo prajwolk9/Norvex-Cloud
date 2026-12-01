@@ -1,0 +1,883 @@
+/* Public & Auth Page Design System
+   Neutral base tokens for public & auth pages; brand colors are overridden by site/theme.css.
+   Desktop max 1280-1440px, 24-32px gutters, mobile 360/390px friendly, 44px touch targets.
+*/
+
+:root {
+  --rb-paper: #faf9f6;
+  --rb-paper-warm: #f6f5ef;
+  --rb-white: #ffffff;
+  --rb-ink: #18211b;
+  --rb-ink-secondary: #36413a;
+  --rb-muted: #647068;
+  --rb-border: #e2e5de;
+  --rb-border-light: #ecefe9;
+  --rb-green: #2d6d4d;
+  --rb-green-hover: #22573d;
+  --rb-green-dark: #1b4530;
+  --rb-green-subtle: #edf5f0;
+  --rb-green-border: rgba(45, 109, 77, 0.22);
+  --rb-berry: #c1274a;
+  --rb-berry-subtle: #fdf2f4;
+  --rb-berry-border: rgba(193, 39, 74, 0.22);
+  --rb-shadow-sm: 0 1px 3px rgba(24, 33, 27, 0.04), 0 4px 12px rgba(24, 33, 27, 0.03);
+  --rb-shadow-md: 0 3px 8px rgba(24, 33, 27, 0.05), 0 12px 28px rgba(24, 33, 27, 0.06);
+  --rb-radius-sm: 6px;
+  --rb-radius-md: 10px;
+  --rb-radius-lg: 14px;
+}
+
+/* Reset & Container for Public / Auth pages */
+.rb-public-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--rb-paper);
+  color: var(--rb-ink);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow-x: clip;
+}
+
+.rb-public-page *,
+.rb-public-page *::before,
+.rb-public-page *::after {
+  box-sizing: border-box;
+}
+
+/* De-constrain candidate wrapper when nested inside .rb-public-page */
+.rb-public-page > .nc-candidate {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 36px) 64px;
+  background: transparent;
+  min-height: auto;
+  box-sizing: border-box;
+}
+
+/* Auth Page Layout */
+.rb-auth-page {
+  background: var(--rb-paper);
+}
+
+.rb-auth-page > .nc-candidate.nc-auth,
+.rb-public-page > .nc-candidate.nc-auth {
+  max-width: 520px;
+  margin: 24px auto 60px;
+  padding: 0 clamp(16px, 4vw, 24px);
+  background: transparent;
+}
+
+.rb-auth-page .nc-card,
+.nc-candidate.nc-auth .nc-card {
+  background: var(--rb-white);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius-lg);
+  padding: clamp(24px, 5vw, 42px);
+  box-shadow: var(--rb-shadow-md);
+  margin-top: 16px;
+}
+
+/* Headings for Auth Pages: Compact, elegant, never oversized */
+.rb-auth-page .nc-card h1,
+.nc-candidate.nc-auth .nc-card h1 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--rb-ink);
+  margin: 0 0 8px;
+}
+
+.rb-auth-page .nc-card > p:first-of-type,
+.nc-candidate.nc-auth .nc-card > p:first-of-type {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--rb-muted);
+  margin: 0 0 24px;
+}
+
+/* Auth Form Fields */
+.rb-auth-page .nc-form,
+.nc-candidate.nc-auth .nc-form {
+  display: grid;
+  gap: 16px;
+}
+
+.rb-auth-page .nc-form label,
+.nc-candidate.nc-auth .nc-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rb-ink-secondary);
+}
+
+.rb-auth-page .nc-form input:not([type="checkbox"]):not([type="radio"]),
+.nc-candidate.nc-auth .nc-form input:not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: var(--rb-ink);
+  background: #fbfbf9;
+  border: 1px solid #d8dbd3;
+  border-radius: var(--rb-radius-sm);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.rb-auth-page .nc-form input:focus,
+.nc-candidate.nc-auth .nc-form input:focus {
+  border-color: var(--rb-green);
+  box-shadow: 0 0 0 3px rgba(45, 109, 77, 0.14);
+  background: var(--rb-white);
+}
+
+.rb-auth-page .nc-form input[readonly],
+.nc-candidate.nc-auth .nc-form input[readonly] {
+  background: #f2f3ee;
+  color: var(--rb-muted);
+  cursor: not-allowed;
+}
+
+.rb-auth-page .nc-form small,
+.nc-candidate.nc-auth .nc-form small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--rb-muted);
+  line-height: 1.5;
+}
+
+/* 6-digit Verification Code Input */
+.rb-auth-page input[autoComplete="one-time-code"],
+.nc-candidate.nc-auth input[autoComplete="one-time-code"] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-align: center;
+  background: var(--rb-green-subtle);
+  border-color: var(--rb-green-border);
+  color: var(--rb-green-dark);
+}
+
+/* Consent Checkbox */
+.rb-auth-page .nc-check,
+.nc-candidate.nc-auth .nc-check {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+  color: var(--rb-muted);
+  margin: 10px 0 6px;
+  cursor: pointer;
+}
+
+.rb-auth-page .nc-check input,
+.nc-candidate.nc-auth .nc-check input {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--rb-green);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Primary Action Buttons */
+.rb-auth-page .nc-button,
+.nc-candidate.nc-auth .nc-button,
+.nc-candidate .nc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--rb-green);
+  color: var(--rb-white);
+  border: 1px solid transparent;
+  border-radius: var(--rb-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+}
+
+.rb-auth-page .nc-button:hover,
+.nc-candidate.nc-auth .nc-button:hover,
+.nc-candidate .nc-button:hover {
+  background: var(--rb-green-hover);
+  color: var(--rb-white);
+}
+
+.rb-auth-page .nc-button:active,
+.nc-candidate.nc-auth .nc-button:active,
+.nc-candidate .nc-button:active {
+  transform: translateY(1px);
+}
+
+.rb-auth-page .nc-button:disabled,
+.nc-candidate.nc-auth .nc-button:disabled,
+.nc-candidate .nc-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.rb-auth-page .nc-button-secondary,
+.nc-candidate .nc-button-secondary {
+  background: var(--rb-white);
+  color: var(--rb-ink);
+  border: 1px solid var(--rb-border);
+}
+
+.rb-auth-page .nc-button-secondary:hover,
+.nc-candidate .nc-button-secondary:hover {
+  background: var(--rb-paper-warm);
+  border-color: #cfd2ca;
+  color: var(--rb-ink);
+}
+
+/* Secondary Actions / Switch Links */
+.rb-auth-page .nc-actions,
+.nc-candidate.nc-auth .nc-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rb-auth-page .nc-auth-links,
+.nc-candidate.nc-auth .nc-auth-links {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rb-border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.rb-auth-page .nc-auth-links button,
+.nc-candidate.nc-auth .nc-auth-links button,
+.rb-auth-page .nc-actions button,
+.nc-candidate.nc-auth .nc-actions button {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  min-height: 36px;
+  color: var(--rb-green);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rb-auth-page .nc-auth-links button:hover,
+.nc-candidate.nc-auth .nc-auth-links button:hover {
+  color: var(--rb-green-hover);
+}
+
+.rb-auth-page .nc-actions a,
+.nc-candidate.nc-auth .nc-actions a {
+  color: var(--rb-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.rb-auth-page .nc-actions a:hover,
+.nc-candidate.nc-auth .nc-actions a:hover {
+  color: var(--rb-green);
+  text-decoration: underline;
+}
+
+/* Status Banners */
+.nc-error {
+  background: var(--rb-berry-subtle);
+  border: 1px solid var(--rb-berry-border);
+  color: #ad203f;
+  padding: 12px 16px;
+  border-radius: var(--rb-radius-sm);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.nc-success {
+  background: var(--rb-green-subtle);
+  border: 1px solid var(--rb-green-border);
+  color: var(--rb-green-dark);
+  padding: 12px 16px;
+  border-radius: var(--rb-radius-sm);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.nc-note {
+  background: #fbf7ec;
+  border: 1px solid #ebd9b0;
+  color: #795516;
+  padding: 12px 16px;
+  border-radius: var(--rb-radius-sm);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+}
+
+.nc-note code {
+  background: #f0e6cb;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Opportunities Page Styles
+   ========================================================================== */
+.rb-opportunities-page {
+  background: var(--rb-paper);
+}
+
+.rb-opportunities-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px) clamp(20px, 4vw, 36px) 80px;
+}
+
+/* Hero */
+.nc-candidate.nc-opportunities .nc-hero {
+  max-width: 840px;
+  margin-bottom: 36px;
+}
+
+.nc-candidate.nc-opportunities .nc-eyebrow,
+.nc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rb-berry);
+  margin: 0 0 8px;
+}
+
+.nc-candidate.nc-opportunities .nc-eyebrow::before,
+.nc-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rb-berry);
+}
+
+.nc-candidate.nc-opportunities .nc-hero h1 {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: clamp(32px, 3.8vw, 46px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--rb-ink);
+  margin: 0 0 14px;
+}
+
+.nc-candidate.nc-opportunities .nc-hero > p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--rb-muted);
+  margin: 0 0 16px;
+}
+
+.nc-candidate.nc-opportunities .nc-hero a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rb-green);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.nc-candidate.nc-opportunities .nc-hero a:hover {
+  text-decoration: underline;
+}
+
+/* Filter Bar */
+.nc-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--rb-white);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius-md);
+  box-shadow: var(--rb-shadow-sm);
+  margin-bottom: 28px;
+}
+
+.nc-filter-bar input[type="search"] {
+  flex: 1 1 260px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14px;
+  background: var(--rb-paper);
+  border: 1px solid #d8dbd3;
+  border-radius: var(--rb-radius-sm);
+  color: var(--rb-ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.nc-filter-bar input[type="search"]:focus {
+  border-color: var(--rb-green);
+  box-shadow: 0 0 0 3px rgba(45, 109, 77, 0.14);
+  background: var(--rb-white);
+}
+
+.nc-filter-bar select {
+  flex: 0 1 220px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14px;
+  background: var(--rb-paper);
+  border: 1px solid #d8dbd3;
+  border-radius: var(--rb-radius-sm);
+  color: var(--rb-ink);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.nc-filter-bar select:focus {
+  border-color: var(--rb-green);
+}
+
+.nc-filter-bar button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #d8dbd3;
+  border-radius: var(--rb-radius-sm);
+  background: var(--rb-white);
+  color: var(--rb-ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nc-filter-bar button:hover {
+  background: var(--rb-paper-warm);
+  border-color: #cfd2ca;
+}
+
+/* Opportunities Cards Grid */
+.nc-opp-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.nc-candidate.nc-opportunities .nc-card {
+  background: var(--rb-white);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius-lg);
+  padding: clamp(20px, 3.2vw, 32px);
+  box-shadow: var(--rb-shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+  scroll-margin-top: 96px;
+}
+
+.nc-candidate.nc-opportunities .nc-card:hover {
+  box-shadow: var(--rb-shadow-md);
+  border-color: #cfd4cb;
+}
+
+.nc-candidate.nc-opportunities .nc-card h2 {
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--rb-ink);
+  margin: 0 0 12px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.nc-prewrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--rb-ink-secondary);
+  margin: 0 0 18px;
+}
+
+/* Metadata Definition List */
+.nc-opp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 16px 0 20px;
+  padding: 14px 18px;
+  background: var(--rb-paper);
+  border: 1px solid var(--rb-border-light);
+  border-radius: var(--rb-radius-md);
+}
+
+.nc-opp-meta > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.nc-opp-meta dt {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rb-muted);
+}
+
+.nc-opp-meta dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--rb-ink);
+}
+
+/* Details and Summary Expansion */
+.nc-candidate.nc-opportunities details {
+  margin: 16px 0;
+  border-top: 1px solid var(--rb-border-light);
+  padding-top: 12px;
+}
+
+.nc-candidate.nc-opportunities summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rb-green);
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.nc-candidate.nc-opportunities summary:hover {
+  color: var(--rb-green-hover);
+  text-decoration: underline;
+}
+
+.nc-opp-body {
+  margin-top: 14px;
+  padding: 18px 20px;
+  background: var(--rb-paper);
+  border-radius: var(--rb-radius-md);
+  border: 1px solid var(--rb-border-light);
+}
+
+.nc-opp-body h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rb-ink);
+  margin: 12px 0 6px;
+}
+
+.nc-opp-body h3:first-child {
+  margin-top: 0;
+}
+
+/* Card Action Row */
+.nc-apply-row {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rb-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nc-applied {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--rb-green-subtle);
+  border: 1px solid var(--rb-green-border);
+  color: var(--rb-green-dark);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Note / Empty State Cards */
+.nc-card.nc-note {
+  background: var(--rb-white);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius-lg);
+  padding: clamp(28px, 4vw, 44px);
+  text-align: left;
+}
+
+.nc-card.nc-note h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--rb-ink);
+  margin: 0 0 10px;
+}
+
+.nc-card.nc-note p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--rb-muted);
+  margin: 0 0 20px;
+}
+
+/* Footer on Public / Opportunities Page */
+.rb-opportunities-page footer,
+.rb-public-page footer {
+  margin-top: auto;
+  padding: 32px clamp(20px, 4vw, 36px);
+  border-top: 1px solid var(--rb-border);
+  background: #eeeee8;
+  color: var(--rb-muted);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+/* Not Found Page */
+.rb-not-found-container {
+  max-width: 540px;
+  margin: 60px auto;
+  padding: 0 clamp(16px, 4vw, 24px);
+}
+
+.rb-not-found-card {
+  background: var(--rb-white);
+  border: 1px solid var(--rb-border);
+  border-radius: var(--rb-radius-lg);
+  padding: clamp(32px, 5vw, 48px);
+  box-shadow: var(--rb-shadow-md);
+  text-align: center;
+}
+
+.rb-not-found-card .nc-eyebrow {
+  margin: 0 auto 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--rb-berry);
+}
+
+.rb-not-found-card h1 {
+  font-family: Georgia, "Songti SC", serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--rb-ink);
+  margin: 0 0 12px;
+}
+
+.rb-not-found-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--rb-muted);
+  margin: 0 0 28px;
+}
+
+.rb-not-found-card .nc-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Accessibility & Preferences */
+:focus-visible {
+  outline: 2px solid var(--rb-green);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive Narrow Screens (360px - 480px) */
+@media (max-width: 600px) {
+  .nc-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nc-filter-bar input[type="search"],
+  .nc-filter-bar select,
+  .nc-filter-bar button {
+    width: 100%;
+    flex: none;
+  }
+
+  .nc-opp-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nc-apply-row {
+    justify-content: stretch;
+  }
+
+  .nc-apply-row > * {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Landing Page Equal-Height State Cards & Account Card
+   ========================================================================== */
+.rbtl-form-equal-height {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.rbtl-account-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rb-green, #2d6d4d);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.rbtl-account-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.rbtl-account-card-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--rb-muted, #647068);
+  margin: 0;
+}
+
+.rbtl-account-card-links {
+  font-size: 13px;
+  color: var(--rb-muted, #647068);
+  margin: 8px 0 0;
+}
+
+.rbtl-account-card-links a {
+  color: var(--rb-green, #2d6d4d);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.rbtl-form-loading .rbtl-step-skeleton {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e2e5de;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.rbtl-skeleton-lines {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.rbtl-skeleton-box {
+  height: 48px;
+  border-radius: 8px;
+  background: #f0f2eb;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+}
+
+.rbtl-hero-cta-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: #e2e5de;
+  color: #707a74;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Auth Page Skeletons */
+.rb-auth-skeleton-title {
+  width: 220px;
+  height: 28px;
+  border-radius: 6px;
+  background: #e6e8e2;
+  margin-bottom: 12px;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+}
+
+.rb-auth-skeleton-subtitle {
+  width: 300px;
+  max-width: 100%;
+  height: 16px;
+  border-radius: 4px;
+  background: #edf0eb;
+  margin-bottom: 28px;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+}
+
+.rb-auth-skeleton-form {
+  display: grid;
+  gap: 16px;
+}
+
+.rb-auth-skeleton-field {
+  width: 100%;
+  height: 44px;
+  border-radius: 6px;
+  background: #f2f4ee;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+}
+
+.rb-auth-skeleton-button {
+  width: 160px;
+  height: 44px;
+  border-radius: 6px;
+  background: #d8ded4;
+  margin-top: 8px;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+}

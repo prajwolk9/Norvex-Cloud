@@ -1,0 +1,559 @@
+#portal-workspace.rbp-portal {
+  --portal-space: 16px;
+  --portal-wash: color-mix(in srgb, var(--rbp-primary) 4%, var(--rbp-card));
+  --portal-ink: #1f3027;
+  --portal-ink-muted: #4e6055;
+  --portal-accent: #2c5a3f;
+  --portal-accent-soft: #e8f1ea;
+  --portal-accent-ink: #214832;
+  --portal-wait-bg: #faf0d8;
+  --portal-wait-ink: #6e4510;
+  --portal-wait-border: #c4841d;
+}
+
+#portal-workspace.rbp-portal .rbp-body {
+  background: var(--portal-wash);
+}
+
+#portal-workspace.rbp-portal .rbp-main {
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: clamp(18px, 3vw, 42px);
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+
+#portal-workspace.rbp-portal .rbp-page-head h2 {
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-page-head p {
+  margin: 6px 0 0;
+}
+
+#portal-workspace.rbp-portal .rbp-dashboard-head {
+  margin-bottom: 16px;
+}
+
+#portal-workspace.rbp-portal .rbp-dashboard-head-copy {
+  min-width: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-dashboard-summary {
+  font-size: 14px;
+  color: var(--portal-ink-muted);
+  line-height: 1.45;
+}
+
+#portal-workspace.rbp-portal :is(.rbp-dashboard-head, .rbp-dashboard-grid) .rbp-muted {
+  color: var(--portal-ink-muted);
+}
+
+#portal-workspace.rbp-portal .rbp-dashboard-grid .rbp-dashboard-support {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+#portal-workspace.rbp-portal .rbp-dashboard-grid,
+#portal-workspace.rbp-portal .rbp-training-grid,
+#portal-workspace.rbp-portal .rbp-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--portal-space);
+}
+
+#portal-workspace.rbp-portal .rbp-training-grid,
+#portal-workspace.rbp-portal .rbp-profile-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 260px);
+}
+
+#portal-workspace.rbp-portal .rbp-training-grid--editor {
+  grid-template-columns: minmax(165px, 220px) minmax(0, 1fr);
+}
+
+#portal-workspace.rbp-portal .rbp-section-stack {
+  display: grid;
+  min-width: 0;
+  gap: var(--portal-space);
+}
+
+#portal-workspace.rbp-portal :is(.rbp-section-stack, .rbp-dashboard-grid, .rbp-training-grid, .rbp-profile-grid) > .rbp-card {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-hero.rbp-task-hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 0;
+  background: #2c5941;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+#portal-workspace.rbp-portal .rbp-hero.rbp-task-hero :is(h3, p) {
+  margin: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-hero.rbp-task-hero h3 {
+  font-size: clamp(23px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+#portal-workspace.rbp-portal .rbp-hero.rbp-task-hero .rbp-eyebrow {
+  color: #edf5ef;
+}
+
+#portal-workspace.rbp-portal .rbp-task-hero :focus-visible {
+  outline-color: #fff;
+}
+
+#portal-workspace.rbp-portal .rbp-hero-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 2px 0 4px;
+  padding: 0;
+  list-style: none;
+  color: #e2eee6;
+  font-size: 13px;
+}
+
+#portal-workspace.rbp-portal .rbp-hero-steps li {
+  padding-inline-start: 11px;
+  border-inline-start: 2px solid #9cb9a8;
+}
+
+#portal-workspace.rbp-portal .rbp-hero-steps [aria-current="step"] {
+  color: #fff;
+  font-weight: 700;
+  border-color: #fff;
+}
+
+#portal-workspace.rbp-portal .rbp-task-focus {
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 2.4vw, 26px);
+  border-top: 3px solid var(--portal-accent);
+}
+
+#portal-workspace.rbp-portal .rbp-task-focus[data-tone="waiting"] {
+  border-top-color: var(--portal-wait-border);
+}
+
+#portal-workspace.rbp-portal .rbp-task-focus[data-tone="neutral"] {
+  border-top-color: #c7d4cb;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-meta .rbp-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  color: var(--portal-ink-muted);
+}
+
+#portal-workspace.rbp-portal .rbp-focus-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#portal-workspace.rbp-portal .rbp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  background: var(--portal-accent-soft);
+  color: var(--portal-accent-ink);
+  white-space: nowrap;
+}
+
+#portal-workspace.rbp-portal .rbp-status-pill[data-tone="waiting"] {
+  background: var(--portal-wait-bg);
+  color: var(--portal-wait-ink);
+}
+
+#portal-workspace.rbp-portal .rbp-status-pill[data-tone="neutral"] {
+  background: #edf2ee;
+  color: #3c4f43;
+}
+
+#portal-workspace.rbp-portal .rbp-status-pill--sm {
+  padding: 2px 8px;
+  font-size: 11px;
+}
+
+#portal-workspace.rbp-portal .rbp-task-focus h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 25px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--portal-ink);
+}
+
+#portal-workspace.rbp-portal .rbp-focus-submeta {
+  margin: -4px 0 0;
+  font-size: 13px;
+  color: var(--portal-ink-muted);
+}
+
+#portal-workspace.rbp-portal .rbp-focus-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--portal-ink);
+  max-width: 62ch;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  list-style: none;
+  border-radius: 10px;
+  background: #f4f8f5;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide li {
+  min-width: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid #cbd7ce;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide li[data-done="true"] {
+  border-inline-start-color: var(--portal-accent);
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide li[aria-current="step"] {
+  border-inline-start-color: var(--portal-accent);
+}
+
+#portal-workspace.rbp-portal .rbp-task-focus[data-tone="waiting"] .rbp-focus-guide li[aria-current="step"] {
+  border-inline-start-color: var(--portal-wait-border);
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--portal-ink-muted);
+  line-height: 1.35;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide li:is([data-done="true"], [aria-current="step"]) strong {
+  color: var(--portal-ink);
+  font-weight: 650;
+}
+
+#portal-workspace.rbp-portal .rbp-focus-guide span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--portal-ink-muted);
+}
+
+#portal-workspace.rbp-portal .rbp-focus-actions {
+  margin-top: 4px;
+}
+
+#portal-workspace.rbp-portal .rbp-work-item-body {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-work-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback-head {
+  align-items: flex-start;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback-meta {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback-subrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback-empty {
+  display: grid;
+  gap: 6px;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback-empty p {
+  margin: 0;
+}
+
+#portal-workspace.rbp-portal :is(.rbp-work-list, .rbp-progress-list, .rbp-skill-list) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+#portal-workspace.rbp-portal .rbp-work-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rbp-border);
+}
+
+#portal-workspace.rbp-portal .rbp-work-list > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-work-list > li:first-child {
+  padding-top: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-work-list > li > :is(div, strong:first-child) {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-work-list p,
+#portal-workspace.rbp-portal .rbp-heading-row p {
+  margin: 2px 0 0;
+}
+
+#portal-workspace.rbp-portal .rbp-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+#portal-workspace.rbp-portal .rbp-heading-row h3 {
+  margin: 0 0 12px;
+}
+
+#portal-workspace.rbp-portal .rbp-progress-list li {
+  position: relative;
+  padding: 0 0 14px 20px;
+  margin-left: 5px;
+  border-left: 1px solid var(--rbp-border);
+}
+
+#portal-workspace.rbp-portal .rbp-progress-list li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-progress-list li::before {
+  content: "";
+  position: absolute;
+  top: .46em;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--rbp-muted-foreground);
+  border-radius: 50%;
+  background: var(--rbp-card);
+}
+
+#portal-workspace.rbp-portal .rbp-progress-list li[data-done="true"]::before,
+#portal-workspace.rbp-portal .rbp-progress-list li[aria-current="step"]::before {
+  border-color: var(--rbp-primary);
+  background: var(--rbp-primary);
+}
+
+#portal-workspace.rbp-portal .rbp-progress-list li[aria-current="step"]::before {
+  outline: 2px solid var(--rbp-primary);
+  outline-offset: 2px;
+}
+
+#portal-workspace.rbp-portal .rbp-progress-list small {
+  display: block;
+  font-size: 13px;
+  color: var(--portal-ink-muted);
+}
+
+#portal-workspace.rbp-portal .rbp-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rbp-border);
+  font-size: 13px;
+}
+
+#portal-workspace.rbp-portal .rbp-facts dt {
+  color: var(--rbp-muted-foreground);
+}
+
+#portal-workspace.rbp-portal .rbp-facts dd {
+  margin: 0 0 7px;
+}
+
+#portal-workspace.rbp-portal .rbp-facts + .rbp-btn {
+  margin-top: 12px;
+}
+
+#portal-workspace.rbp-portal .rbp-result-score {
+  flex: 0 0 auto;
+  font-size: 25px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#portal-workspace.rbp-portal .rbp-result-score small {
+  margin-inline-start: 2px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#portal-workspace.rbp-portal .rbp-tag[data-result="pending"] {
+  background: #faf0d8;
+  color: #734b15;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--portal-wash);
+  white-space: pre-wrap;
+}
+
+#portal-workspace.rbp-portal .rbp-feedback--preview {
+  margin: 10px 0 0;
+  max-height: 7em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+#portal-workspace.rbp-portal .rbp-main .rbp-tabs .rbp-tab[aria-pressed="true"] {
+  border-bottom-color: var(--rbp-primary);
+  color: var(--rbp-primary) !important;
+  font-weight: 650;
+}
+
+#portal-workspace.rbp-portal .rbp-skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#portal-workspace.rbp-portal :is(.rbp-stack-heading, .rbp-profile-recap h4) {
+  margin: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-profile-recap :is(h4, .rbp-btn) {
+  margin-top: 12px;
+}
+
+#portal-workspace.rbp-portal .rbp-material-list {
+  margin: 10px 0;
+}
+
+#portal-workspace.rbp-portal .rbp-training-materials > .rbp-btn {
+  margin-bottom: 8px;
+}
+
+#portal-workspace.rbp-portal #assessment-editor {
+  min-width: 0;
+}
+
+#portal-workspace.rbp-portal .rbp-answer-actions {
+  padding-block: 12px 4px;
+  border-top: 1px solid var(--rbp-border);
+}
+
+@media (max-width: 1120px) {
+  #portal-workspace.rbp-portal .rbp-profile-grid,
+  #portal-workspace.rbp-portal .rbp-training-grid--editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  #portal-workspace.rbp-portal .rbp-dashboard-grid,
+  #portal-workspace.rbp-portal .rbp-training-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  #portal-workspace.rbp-portal .rbp-main {
+    padding-inline: 14px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-dashboard-head {
+    margin-bottom: 12px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-nav-col {
+    border-right: 0;
+    border-bottom: 1px solid var(--rbp-border);
+    padding: 12px 14px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-nav-label {
+    margin: 0 0 6px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #portal-workspace.rbp-portal .rbp-card {
+    padding: 16px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-task-focus {
+    gap: 10px;
+    padding: 16px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-focus-guide {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-focus-actions {
+    gap: 8px;
+  }
+
+  #portal-workspace.rbp-portal .rbp-focus-actions > .rbp-btn {
+    flex: 1 1 140px;
+  }
+}

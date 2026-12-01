@@ -1,0 +1,151 @@
+/* Person profile details — portal (rbp) visual system */
+
+#admin-workspace.rbp-portal .rbp-person-profile {
+  min-width: 0;
+  color: var(--rbp-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile section {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--rbp-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile :is(p, dd) {
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--rbp-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile article {
+  margin: 12px 0;
+  padding: 14px;
+  background: var(--rbp-muted);
+  border: 1px solid var(--rbp-border);
+  border-radius: 8px;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile article p {
+  margin: 6px 0 0;
+  color: var(--rbp-muted-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile article strong {
+  color: var(--rbp-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile dl {
+  display: block;
+  margin: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile dl > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile dt {
+  color: var(--rbp-muted-foreground);
+  font-size: 13px;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile dd {
+  margin: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-table-wrap {
+  overflow: auto;
+  border: 1px solid var(--rbp-border);
+  border-radius: 10px;
+  background: var(--rbp-card);
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 520px;
+  text-align: left;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile th,
+#admin-workspace.rbp-portal .rbp-person-profile td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rbp-border);
+  vertical-align: top;
+  font-size: 13px;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile thead th {
+  color: var(--rbp-muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#admin-workspace.rbp-portal .rbp-person-profile tbody th {
+  color: var(--rbp-foreground);
+  font-weight: 550;
+}
+
+/* Work preference counts */
+#admin-workspace.rbp-portal .rbp-preference-stats {
+  padding: 14px 18px;
+  margin: 10px 0 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--rbp-muted) 45%, var(--rbp-card));
+  border: 1px solid var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal .rbp-preference-stats > p {
+  font-size: 12px;
+  color: var(--rbp-muted-foreground);
+  margin: 0 0 12px;
+}
+
+#admin-workspace.rbp-portal .rbp-preference-stats dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px 20px;
+  margin: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-preference-stats dl > div {
+  min-width: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-preference-stats dt {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--rbp-muted-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-preference-stats dd {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 4px 0 0;
+  color: var(--rbp-foreground);
+}
+
+@media (max-width: 640px) {
+  #admin-workspace.rbp-portal .rbp-person-profile dl > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

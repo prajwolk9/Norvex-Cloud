@@ -1,0 +1,36 @@
+.nc-loading {
+  box-sizing: border-box;
+  width: min(100% - 32px, 520px);
+  min-height: 340px;
+  margin: 32px auto;
+  padding: 28px;
+  border: 1px solid var(--nc-border, #e2e5de);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--nc-muted-ink, #647068);
+  font: 14px/1.6 ui-sans-serif, system-ui, sans-serif;
+}
+
+.nc-loading--embedded {
+  width: 100%;
+  max-width: none;
+  margin: 16px 0;
+}
+
+.nc-loading__skeleton {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.nc-loading__skeleton span {
+  display: block;
+  height: 18px;
+  border-radius: 6px;
+  background: #edf0eb;
+}
+
+.nc-loading__skeleton .nc-loading__title { width: 65%; height: 28px; }
+.nc-loading__skeleton .nc-loading__copy { width: 90%; }
+.nc-loading__skeleton .nc-loading__field { height: 46px; }
+.nc-loading__skeleton .nc-loading__button { width: 42%; height: 44px; }

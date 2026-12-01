@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    
+    <linearGradient id="cloudGrad" x1="150" y1="120" x2="352" y2="95" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#051138" />
+      <stop offset="45%" stop-color="#0B3B8C" />
+      <stop offset="75%" stop-color="#147AD4" />
+      <stop offset="100%" stop-color="#25A9EC" />
+    </linearGradient>
+
+    
+    <linearGradient id="xGrad" x1="374" y1="218" x2="424" y2="218" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1173CE" />
+      <stop offset="100%" stop-color="#26ABEE" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="250" cy="250" r="250" fill="#FFFFFF" />
+
+  
+  <g transform="translate(0, 90)">
+    
+    <g fill="url(#cloudGrad)">
+      
+      <path d="M 214 103
+               L 230 123
+               L 230 143
+               C 230 158, 215 168, 194 168
+               C 167 168, 150 148, 150 124
+               C 150 101, 166 84, 189 82
+               C 194 52, 220 30, 250 30
+               C 278 30, 300 48, 306 74
+               C 332 72, 352 93, 352 120
+               C 352 148, 330 166, 300 166
+               C 324 162, 340 144, 340 121
+               C 340 99, 323 84, 301 87
+               C 295 88, 293 83, 292 78
+               C 287 56, 270 43, 250 43
+               C 225 43, 205 61, 202 88
+               C 201 93, 197 95, 192 95
+               C 175 95, 164 108, 164 124
+               C 164 142, 176 155, 195 155
+               C 208 155, 214 148, 214 138
+               Z" />
+
+      
+      <path d="M 206 86
+               C 216 86, 224 90, 232 100
+               L 268 144
+               C 268 130, 268 106, 268 95
+               C 268 85, 274 78, 283 76
+               L 283 144
+               C 283 155, 287 162, 294 166
+               C 278 167, 268 161, 258 148
+               L 220 100
+               C 215 94, 210 90, 206 86
+               Z" />
+    </g>
+
+    
+    <g fill="#06133B">
+      
+      <path d="M 76 240 L 76 196 L 83 196 L 117.5 229.5 L 117.5 196 L 124 196 L 124 240 L 117 240 L 82.5 206.5 L 82.5 240 Z" />
+      
+      <rect x="141" y="199.5" width="44" height="37" rx="18.5" ry="18.5" fill="none" stroke="#06133B" stroke-width="6.5" />
+      
+      <path fill-rule="evenodd" d="M 202 196 L 233 196 C 242 196, 247.5 201.5, 247.5 209 C 247.5 215.5, 243 220.5, 235.5 221.8 L 249 240 L 240.5 240 L 228 222.5 L 208.5 222.5 L 208.5 240 L 202 240 Z
+                                   M 208.5 202.5 L 208.5 216 L 232.5 216 C 237.8 216, 241 213.2, 241 209.2 C 241 205.2, 237.8 202.5, 232.5 202.5 Z" />
+      
+      <path d="M 258 196 L 265.5 196 L 282 231.5 L 298.5 196 L 306 196 L 285.5 240 L 278.5 240 Z" />
+      
+      <path d="M 318 196 L 362 196 L 362 202.5 L 324.5 202.5 L 324.5 214.8 L 357 214.8 L 357 221.2 L 324.5 221.2 L 324.5 233.5 L 362 233.5 L 362 240 L 318 240 Z" />
+    </g>
+
+    
+    <g fill="url(#xGrad)">
+      <path d="M 374 196 L 382.5 196 L 424 240 L 415.5 240 Z" />
+      <path d="M 415.5 196 L 424 196 L 382.5 240 L 374 240 Z" />
+    </g>
+
+    
+    <g>
+      <line x1="108" y1="271" x2="156" y2="271" stroke="#4F8AB0" stroke-width="2" stroke-linecap="round" />
+      <text x="256" y="278" text-anchor="middle" font-family="&#39;Montserrat&#39;, &#39;Avenir Next&#39;, &#39;Segoe UI&#39;, &#39;Helvetica Neue&#39;, Arial, sans-serif" font-size="19" font-weight="500" letter-spacing="14" fill="#5A606A">CLOUD</text>
+      <line x1="344" y1="271" x2="392" y2="271" stroke="#4F8AB0" stroke-width="2" stroke-linecap="round" />
+    </g>
+  </g>
+</svg>

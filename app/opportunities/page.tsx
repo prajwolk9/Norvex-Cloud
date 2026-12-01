@@ -1,0 +1,394 @@
+"use client";
+
+import SiteFooter from "../components/SiteFooter";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { api } from "@/lib/client";
+import { systemText, skillLabel } from "@/lib/presentation";
+import type { DashboardResponse, MyApplication, Opportunity } from "@/lib/types";
+import { useSession } from "../useSession";
+import { useSiteBrand } from "../SiteBrandProvider";
+import WorkspaceLinks from "../components/WorkspaceLinks";
+import PublicNav from "../components/PublicNav";
+import LoadingState from "@/app/components/LoadingState";
+import { useSiteLanguage } from "../useSiteLanguage";
+import "../candidate.css";
+import "../public-pages.css";
+
+type Loaded<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error" } | { state: "idle" };
+
+export default function OpportunitiesPage() {
+  const { language } = useSiteLanguage("en");
+  const t = (en: string, zh: string) => (language === "zh" ? zh : en);
+  const brand = useSiteBrand();
+
+  const session = useSession();
+  const { status: sessionStatus, user, refresh: refreshSession } = session;
+
+  const [list, setList] = useState<Loaded<Opportunity[]>>({ state: "loading" });
+  const [dash, setDash] = useState<Loaded<DashboardResponse>>({ state: "idle" });
+  const [query, setQuery] = useState("");
+  const [skill, setSkill] = useState("");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [applyError, setApplyError] = useState("");
+  const focusedOpportunity = useRef("");
+
+  useEffect(() => {
+    if (list.state !== "ready") return;
+    const target = window.location.hash.slice(1);
+    if (!target.startsWith("opportunity-") || focusedOpportunity.current === target) return;
+    const frame = requestAnimationFrame(() => {
+      const card = document.getElementById(target);
+      if (card) {
+        card.scrollIntoView({ block: "start" });
+        focusedOpportunity.current = target;
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [list]);
+
+  // Load opportunities when session confirms a signed-in user without calling setState synchronously in effect body
+  useEffect(() => {
+    let active = true;
+    if (sessionStatus === "ready" && user) {
+      api<{ opportunities: Opportunity[] }>("/opportunities")
+        .then((r) => {
+          if (active) setList({ state: "ready", data: r.opportunities });
+        })
+        .catch(() => {
+          if (active) setList({ state: "error" });
+        });
+    } else if (sessionStatus === "ready" && !user) {
+      queueMicrotask(() => {
+        if (active) setList({ state: "idle" });
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, [sessionStatus, user]);
+
+  // Load / invalidate candidate applications when session user/role changes without calling setState synchronously in effect body
+  useEffect(() => {
+    let active = true;
+    if (sessionStatus === "ready" && user?.role === "candidate") {
+      api<DashboardResponse>("/dashboard")
+        .then((d) => {
+          if (active) setDash({ state: "ready", data: d });
+        })
+        .catch(() => {
+          if (active) setDash({ state: "error" });
+        });
+    } else {
+      queueMicrotask(() => {
+        if (active) setDash({ state: "idle" });
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, [sessionStatus, user]);
+
+  const refreshList = useCallback(() => {
+    setList({ state: "loading" });
+    api<{ opportunities: Opportunity[] }>("/opportunities")
+      .then((r) => setList({ state: "ready", data: r.opportunities }))
+      .catch(() => setList({ state: "error" }));
+  }, []);
+
+  const refreshDash = useCallback(() => {
+    setDash({ state: "loading" });
+    api<DashboardResponse>("/dashboard")
+      .then((d) => setDash({ state: "ready", data: d }))
+      .catch(() => setDash({ state: "error" }));
+  }, []);
+
+  function apply(opportunity: Opportunity) {
+    setBusy(opportunity.id);
+    setApplyError("");
+    api<{ application: MyApplication }>(`/opportunities/${opportunity.id}/apply`, {})
+      .then(() => {
+        setBusy(null);
+        refreshList();
+        refreshDash();
+      })
+      .catch((error) => {
+        setBusy(null);
+        setApplyError(error instanceof Error ? error.message : String(error));
+        refreshList();
+        refreshDash();
+      });
+  }
+
+  const opportunities = list.state === "ready" ? list.data : [];
+  const skills = Array.from(new Set(opportunities.map((o) => o.skill))).sort();
+  const needle = query.trim().toLowerCase();
+  const filtered = opportunities.filter(
+    (o) =>
+      (!needle || `${o.title} ${o.summary} ${o.location}`.toLowerCase().includes(needle)) &&
+      (!skill || o.skill === skill)
+  );
+  const applications =
+    dash.state === "ready"
+      ? new Map(dash.data.applications.map((a) => [a.opportunityId, a]))
+      : new Map<string, MyApplication>();
+  const hasApplied = applications.size > 0;
+
+  function controls(o: Opportunity) {
+    if (sessionStatus === "loading") return <small>{t("Loading…", "加载中…")}</small>;
+    if (sessionStatus === "error")
+      return (
+        <>
+          <small>{t("Could not load your session.", "无法获取登录状态。")}</small>
+          <button
+            type="button"
+            className="nc-button nc-button-secondary"
+            onClick={() => {
+              void refreshSession();
+            }}
+          >
+            {t("Retry", "重试")}
+          </button>
+        </>
+      );
+    if (!user)
+      return (
+        <Link
+          className="nc-button"
+          href={"/login?mode=register&returnTo=" + encodeURIComponent("/opportunities#opportunity-" + o.id)}
+        >
+          {t("Create an account to apply", "注册后报名")} ↗
+        </Link>
+      );
+    if (user.role !== "candidate")
+      return (
+        <Link className="nc-button nc-button-secondary" href="/admin">
+          {user.role === "qa"
+            ? t("Go to QA review workspace", "前往 QA 审核工作台")
+            : t("Go to administration", "前往管理后台")}
+        </Link>
+      );
+    if (dash.state === "loading") return <small>{t("Loading your applications…", "正在加载你的报名记录…")}</small>;
+    if (dash.state === "error")
+      return (
+        <>
+          <small>{t("Could not load your applications.", "无法加载你的报名记录。")}</small>
+          <button type="button" className="nc-button nc-button-secondary" onClick={refreshDash}>
+            {t("Retry", "重试")}
+          </button>
+        </>
+      );
+    if (dash.state !== "ready") return <small>{t("Loading your applications…", "正在加载你的报名记录…")}</small>;
+
+    const mine = applications.get(o.id);
+    if (mine)
+      return (
+        <span className="nc-applied">
+          {t("Applied", "已报名")} · {new Date(mine.createdAt).toLocaleString(language === "zh" ? "zh-CN" : "en")}
+        </span>
+      );
+    if (!user.emailVerified)
+      return (
+        <Link className="nc-button nc-button-secondary" href="/portal/profile">
+          {t("Verify your email to apply", "验证邮箱后报名")} ↗
+        </Link>
+      );
+    if (!dash.data.profileComplete)
+      return (
+        <Link className="nc-button nc-button-secondary" href="/portal/profile">
+          {t("Complete your profile to apply", "完善档案后报名")} ↗
+        </Link>
+      );
+    return (
+      <button className="nc-button" disabled={busy !== null} onClick={() => apply(o)}>
+        {busy === o.id ? t("Submitting…", "提交中…") : t("Submit interest", "报名意向")}
+      </button>
+    );
+  }
+
+  return (
+    <div className="rb-public-page rb-opportunities-page">
+      <PublicNav variant="talent" />
+
+      <main className="nc-candidate nc-opportunities rb-opportunities-container">
+        <section className="nc-hero">
+          <p className="nc-eyebrow">{t("Recruitment", "项目招募")}</p>
+          <h1>{t("Open opportunities", "招募机会")}</h1>
+          <p>
+            {t(
+              "Apply for data collection and annotation opportunities. Candidates complete training and assessment before matching, and submitting interest is not a guarantee of work.",
+              "申请数据采集与标注项目机会。候选人需先完成培训与测评，再进入匹配；提交报名意向不代表保证获得工作。"
+            )}
+          </p>
+          {hasApplied ? (
+            <p>
+              <Link href="/portal/messages#applications">{t("View your applications", "查看你的报名记录")} ↗</Link>
+            </p>
+          ) : null}
+        </section>
+
+        {applyError ? (
+          <p className="nc-error" role="alert">
+            {systemText(applyError, language)}
+          </p>
+        ) : null}
+
+        {/* Loading state: never flash login gate */}
+        {sessionStatus === "loading" ? <LoadingState embedded/> : null}
+
+        {/* Error state: retry session without flashing login gate */}
+        {sessionStatus === "error" ? (
+          <section className="nc-card nc-note" role="alert">
+            <h2>{t("Could not verify session", "无法验证登录状态")}</h2>
+            <p>{t("A connection issue occurred while checking your account session.", "检查登录状态时发生网络异常，请重试。")}</p>
+            <button
+              type="button"
+              className="nc-button"
+              onClick={() => {
+                void refreshSession();
+              }}
+            >
+              {t("Retry", "重试")}
+            </button>
+          </section>
+        ) : null}
+
+        {/* Confirmed anonymous state: only then show sign-in requirement */}
+        {sessionStatus === "ready" && !user ? (
+          <section className="nc-card nc-note">
+            <h2>{t("Sign in to view current opportunities", "登录后查看当前招募机会")}</h2>
+            <p>
+              {t(
+                "Open roles and project details are available to registered talent. Sign in or create an account to continue.",
+                "招募职位与项目详情仅对已注册人才开放，请登录或创建账户后查看。"
+              )}
+            </p>
+            <div className="nc-actions">
+              <Link className="nc-button" href={"/login?returnTo=" + encodeURIComponent("/opportunities")}>
+                {t("Sign in", "登录")} ↗
+              </Link>
+              <Link className="nc-button nc-button-secondary" href={"/login?mode=register&returnTo=" + encodeURIComponent("/opportunities")}>
+                {t("Create an account", "创建账户")}
+              </Link>
+            </div>
+          </section>
+        ) : null}
+
+        {/* Signed-in user view */}
+        {sessionStatus === "ready" && user ? (
+          list.state === "loading" ? (
+            <LoadingState embedded/>
+          ) : list.state === "error" ? (
+            <section className="nc-card nc-note">
+              <p>{t("We could not load the opportunities.", "我们无法加载招募机会列表。")}</p>
+              <button type="button" className="nc-button" onClick={refreshList}>
+                {t("Retry", "重试")}
+              </button>
+            </section>
+          ) : opportunities.length === 0 ? (
+            <section className="nc-card nc-note">
+              <h2>{t("No open opportunities right now", "当前没有开放的招募机会")}</h2>
+              <p>
+                {t(
+                  "New roles are posted as client needs arise. You can join the talent pool to prepare.",
+                  "新的机会会随客户需求发布。你可以先加入人才库做准备。"
+                )}
+              </p>
+              <Link
+                className="nc-button"
+                href={user.role === "candidate" ? "/portal" : "/admin"}
+              >
+                {t("Open your workspace", "进入工作台")} ↗
+              </Link>
+            </section>
+          ) : (
+            <>
+              <div className="nc-filter-bar">
+                <input
+                  type="search"
+                  value={query}
+                  placeholder={t("Search opportunities", "搜索招募机会")}
+                  aria-label={t("Search opportunities", "搜索招募机会")}
+                  onChange={(event) => setQuery(event.target.value)}
+                />
+                <select
+                  value={skill}
+                  aria-label={t("Filter by skill", "按技能筛选")}
+                  onChange={(event) => setSkill(event.target.value)}
+                >
+                  <option value="">{t("All skills", "全部技能")}</option>
+                  {skills.map((item) => (
+                    <option key={item} value={item}>
+                      {skillLabel(item, language)}
+                    </option>
+                  ))}
+                </select>
+                {query || skill ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setSkill("");
+                    }}
+                  >
+                    {t("Clear", "清除")}
+                  </button>
+                ) : null}
+              </div>
+
+              {filtered.length === 0 ? (
+                <div className="nc-card" role="status">
+                  <p>{t("No opportunities match your filters.", "没有符合筛选条件的招募机会。")}</p>
+                  <button type="button" className="nc-button nc-button-secondary" onClick={()=>{setQuery("");setSkill("");}}>{t("Reset filters","重置筛选")}</button>
+                </div>
+              ) : null}
+
+              <div className="nc-opp-cards">
+                {filtered.map((o) => (
+                  <article className="nc-card" key={o.id} id={"opportunity-" + o.id}>
+                    <h2>{o.title}</h2>
+                    <p className="nc-prewrap">{o.summary}</p>
+                    <dl className="nc-opp-meta">
+                      <div>
+                        <dt>{t("Skill", "技能")}</dt>
+                        <dd>{skillLabel(o.skill, language)}</dd>
+                      </div>
+                      <div>
+                        <dt>{t("Location", "地点")}</dt>
+                        <dd>{o.location}</dd>
+                      </div>
+                      <div>
+                        <dt>{t("Languages", "语言")}</dt>
+                        <dd>{o.languages}</dd>
+                      </div>
+                      <div>
+                        <dt>{t("Commitment", "投入")}</dt>
+                        <dd>{o.commitment}</dd>
+                      </div>
+                      <div>
+                        <dt>{t("Compensation", "报酬说明")}</dt>
+                        <dd>{o.compensation}</dd>
+                      </div>
+                    </dl>
+                    <details>
+                      <summary>{t("View details", "查看详情")}</summary>
+                      <div className="nc-opp-body">
+                        <h3>{t("Description", "描述")}</h3>
+                        <p className="nc-prewrap">{o.description}</p>
+                        <h3>{t("Requirements", "要求")}</h3>
+                        <p className="nc-prewrap">{o.requirements}</p>
+                      </div>
+                    </details>
+                    <div className="nc-apply-row">{controls(o)}</div>
+                  </article>
+                ))}
+              </div>
+            </>
+          )
+        ) : null}
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

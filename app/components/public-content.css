@@ -1,0 +1,15 @@
+.pc-main { max-width: 1120px; margin: 0 auto; padding: 48px clamp(16px, 3.5vw, 36px) 72px; display: grid; gap: 28px; }
+.pc-head h1 { font-size: clamp(30px, 4.4vw, 46px); margin: 0 0 8px; color: #16224a; }
+.pc-head p { margin: 0; font-size: 18px; color: #5a6a8c; }
+.tm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+.tm-card { position: relative; margin: 0; background: #fff; border: 1px solid #dde5f2; border-top: 5px solid #1179be; border-radius: 22px; padding: 56px 32px 28px; display: flex; flex-direction: column; gap: 24px; box-shadow: 0 10px 30px rgba(11, 27, 70, .07); transition: transform .2s, box-shadow .2s; }
+.tm-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(11, 27, 70, .12); }
+.tm-mark { position: absolute; top: 6px; left: 24px; font: 700 96px/1 Georgia, serif; color: #00a9e8; opacity: .28; pointer-events: none; }
+.tm-card blockquote { margin: 0; font-size: 17px; line-height: 1.75; color: #263a61; flex: 1; }
+.tm-card figcaption { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid #e6ecf6; }
+.tm-avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #c4d9ee; }
+.tm-card figcaption span { display: grid; gap: 2px; }
+.tm-card figcaption strong { font-size: 17px; color: #0b1b46; }
+.tm-card figcaption small { font-size: 14px; color: #1179be; font-weight: 600; }
+.tm-note { margin: 0; color: #5a6a8c; font-size: 14px; line-height: 1.6; }
+.tm-note a { color: #1179be; font-weight: 700; }

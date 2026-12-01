@@ -1,0 +1,36 @@
+{
+  "id": "nc",
+  "name": "NC Talent",
+  "company": "Norvex Cloud",
+  "shortMark": "NC",
+  "defaultLocale": "en",
+  "supportEmail": "support@norvexcloud.com",
+  "companyHomeUrl": "/",
+  "talentHomeUrl": "/talent",
+  "talentHost": "",
+  "showWorkspaceBrandLinks": false,
+  "hideAccountOnCompanyNav": false,
+  "exportFilename": "nc-talent.csv",
+  "logo": {
+    "src": "/site/logo.jpg",
+    "alt": "Norvex Cloud",
+    "style": "crop",
+    "width": 1320,
+    "height": 1241
+  },
+  "icons": {
+    "faviconSvg": "/site/favicon.svg"
+  },
+  "mailTheme": {
+    "accentBar": "#00a9e8",
+    "primary": "#1179be",
+    "wordmarkPrimary": "Norvex",
+    "wordmarkAccent": "Cloud"
+  },
+  "metadata": {
+    "corporateTitle": "Talent recruitment",
+    "corporateDescription": "Build a profile, learn, assess your skills and receive matching data collection and annotation project invitations. Joining does not guarantee work.",
+    "talentTitle": "Talent recruitment",
+    "talentDescription": "Build a profile, learn, assess your skills and receive matching data collection and annotation project invitations. Joining does not guarantee work."
+  }
+}

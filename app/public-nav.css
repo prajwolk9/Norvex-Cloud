@@ -1,0 +1,365 @@
+/* Public navigation header
+   Used across talent landing, opportunities, and auth/login pages.
+   Consistent 72px height, sticky backdrop blur, desktop max 1280px container, mobile friendly.
+*/
+
+.rb-public-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e2e5de;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.rb-public-nav-inner {
+  max-width: 1280px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 3.5vw, 36px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+/* Brand Link */
+.rb-public-brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  text-decoration: none;
+  color: inherit;
+  min-height: 44px;
+}
+
+.rb-public-brand img {
+  display: block;
+  width: 132px;
+  height: auto;
+  max-height: 42px;
+  object-fit: contain;
+}
+
+.rb-public-brand .rb-logo-flat img {
+  mix-blend-mode: multiply;
+}
+
+/* Cropped brand logo container */
+.rb-public-brand .nc-logo-crop {
+  display: block;
+  height: 42px;
+  max-width: 130px;
+  overflow: hidden;
+}
+
+.rb-public-brand .nc-logo-crop img {
+  width: 130px;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Nav Links */
+.rb-public-nav nav,
+.rb-public-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  margin: 0 auto;
+}
+
+.rb-public-nav nav a,
+.rb-public-nav-links a {
+  color: #38423c;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 12px;
+  border-radius: 8px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.15s, background-color 0.15s;
+}
+
+.rb-public-nav nav a:hover,
+.rb-public-nav-links a:hover {
+  color: var(--rb-green, #2d6d4d);
+  background: var(--rb-green-subtle, #edf5f0);
+}
+
+.rb-public-nav nav a.is-active,
+.rb-public-nav-links a.is-active,
+.rb-public-nav nav a[aria-current="page"],
+.rb-public-nav-links a[aria-current="page"] {
+  color: var(--rb-green, #2d6d4d);
+  font-weight: 700;
+  background: var(--rb-green-subtle, #edf5f0);
+}
+
+/* Action Controls */
+.rb-public-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  justify-content: flex-end;
+}
+
+.rb-public-actions > button,
+.rb-lang-toggle {
+  min-width: 48px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d5d9d1;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #28302a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.rb-public-actions > button:hover,
+.rb-lang-toggle:hover {
+  border-color: var(--rb-green, #2d6d4d);
+  color: var(--rb-green, #2d6d4d);
+  background: #f7faf8;
+}
+
+/* Account Link in Nav */
+.rb-public-account {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@keyframes rb-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+
+.rb-account-skeleton {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #e2e5de;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  cursor: default;
+  animation: rb-pulse 1.8s ease-in-out infinite;
+}
+
+.rb-account-skeleton-circle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.rb-account-retry {
+  min-height: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #fdf2f4;
+  color: #c1274a;
+  border: 1px solid rgba(193, 39, 74, 0.28);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.rb-account-retry:hover {
+  background: #fce4e8;
+  border-color: #c1274a;
+  color: #a81c3c;
+}
+
+.rb-account-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--rb-green, #2d6d4d);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  transition: background-color 0.15s;
+}
+
+.rb-account-avatar:hover {
+  background: var(--rb-green-hover, #22573d);
+}
+
+.rb-account-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.rb-account-login {
+  min-width: 84px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rb-green, #2d6d4d);
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.rb-account-login:hover {
+  background: var(--rb-green-hover, #22573d);
+  color: #ffffff;
+}
+
+.rb-public-nav :focus-visible {
+  outline: 2px solid var(--rb-green, #2d6d4d);
+  outline-offset: 2px;
+}
+
+/* Breakout when PublicNav is rendered directly inside constrained .nc-candidate */
+.nc-candidate > .rb-public-nav,
+.nc-candidate.nc-auth > .rb-public-nav,
+body .nc-candidate > .rb-public-nav,
+body .nc-candidate.nc-auth > .rb-public-nav {
+  max-width: none;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.rb-site {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.rbtl-page {
+  padding-top: 0;
+}
+
+.nc-candidate {
+  padding-top: 0;
+}
+
+.nc-candidate.nc-admin {
+  max-width: none;
+  padding: 0;
+  background: #f7f6f1;
+}
+
+.nc-candidate.nc-admin > :not(.nc-admin-header) {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.nc-candidate.nc-admin > .nc-portal-nav {
+  margin-top: 28px;
+}
+
+.nc-candidate.nc-admin > *:not(.nc-admin-header) {
+  padding-left: clamp(20px, 4vw, 40px);
+  padding-right: clamp(20px, 4vw, 40px);
+}
+
+.nc-candidate.nc-admin > .nc-admin-header {
+  padding-left: clamp(20px, 4vw, 40px);
+  padding-right: clamp(20px, 4vw, 40px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 860px) {
+  .rb-public-nav-inner {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 10px 16px 12px;
+    min-height: 64px;
+  }
+
+  .rb-public-brand img {
+    width: 116px;
+  }
+
+  .rb-public-nav nav,
+  .rb-public-nav-links {
+    order: 3;
+    width: 100%;
+    gap: 8px;
+    overflow-x: auto;
+    padding-top: 6px;
+    border-top: 1px solid #eeece7;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .rb-public-nav nav::-webkit-scrollbar,
+  .rb-public-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rb-public-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .rb-public-brand img {
+    width: 104px;
+  }
+
+  .rb-public-actions > button,
+  .rb-lang-toggle {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .rb-public-account,
+  .rb-account-login,
+  .rb-account-avatar {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 12px;
+    max-width: 168px;
+  }
+}

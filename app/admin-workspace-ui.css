@@ -1,0 +1,551 @@
+/* The administration route shares the public header with the talent portal. */
+#admin-workspace.rbp-portal.nc-workspace-admin {
+  --rbp-background: #f5f7f4;
+  --rbp-foreground: #25372e;
+  --rbp-card: #fff;
+  --rbp-border: #dfe5df;
+  --rbp-primary: #2c5a3f;
+  --rbp-muted: #edf2ed;
+  --rbp-muted-foreground: #56675c;
+  background: var(--rbp-background);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-main {
+  background: var(--rbp-background);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-body {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav-col {
+  gap: 8px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav-label {
+  margin: 0 12px 6px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav li {
+  position: relative;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin button.rbp-nav-link {
+  font-size: 14px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav li[data-has-pending="true"] .rbp-nav-link {
+  padding-inline-end: 44px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-nav-count {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background: #f4e8d3;
+  color: #714a19;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav-help {
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav-help p,
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-page-head p {
+  margin: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-page-head h1 {
+  letter-spacing: -0.028em;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-card,
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-recruitment .rbp-card {
+  border-radius: 12px;
+  padding: clamp(14px, 2vw, 22px);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-stats button.nc-card {
+  gap: 4px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-stats strong,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-progress dd {
+  font-family: Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 500;
+  line-height: 1.14;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-role-stats button.nc-card {
+  border-top: 3px solid var(--rbp-primary);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-role-stats button[aria-pressed="true"] {
+  border-color: var(--rbp-primary);
+  background: #e8f1ea;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-role-stats small,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-cell-subtitle {
+  color: var(--rbp-muted-foreground);
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-section-head :is(h2, h3) {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-toolbar-panel .nc-people-filters {
+  margin: 14px 0 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-toolbar-panel > label {
+  margin: 0;
+  flex: 1 1 240px;
+  max-width: 420px;
+  min-width: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-dashboard,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-talent-layout.has-detail,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-review-layout {
+  grid-template-columns: minmax(225px, .85fr) minmax(0, 2fr);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-review-list {
+  max-height: min(60vh, 560px);
+  overflow: auto;
+  padding: 0 4px;
+  scrollbar-width: thin;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-review-list .nc-list-button {
+  display: grid !important;
+  gap: 3px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-action-list,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-invitations {
+  padding: 0;
+  margin: 8px 0 14px;
+  list-style: none;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-action-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-action-list > li > div {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  min-width: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-action-list small {
+  color: var(--rbp-muted-foreground);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #edf2ed;
+  color: #45584b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-status:is(
+  [data-status="accepted"], [data-status="admin"], [data-status="graded"],
+  [data-status="manager"], [data-status="open"], [data-status="published"]
+) {
+  background: #e1eee4;
+  color: #2c5a3f;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-status:is(
+  [data-status="draft"], [data-status="qa"], [data-status="skills"]
+) {
+  background: #e5eff7;
+  color: #2e5877;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-status:is(
+  [data-status="submitted"], [data-status="invited"], [data-status="needs_improvement"]
+) {
+  background: #f6ecdb;
+  color: #744a1a;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-status[data-status="simulation"] {
+  background: #eee9f6;
+  color: #5d447b;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-status:is([data-status="withdrawn"], [data-status="declined"]) {
+  background: #f7e9e7;
+  color: #8a4741;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-talent-layout .nc-detail {
+  margin: 0 0 16px;
+  background: var(--rbp-card);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-talent-list tr[data-selected="true"] td {
+  background: #eaf3eb;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-talent-list table {
+  min-width: 550px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-text-button {
+  background: transparent;
+  color: var(--rbp-primary);
+  padding: 0;
+  min-height: 26px;
+  text-align: left;
+  font-weight: 650;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-text-button:hover {
+  text-decoration: underline;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin :is(.nc-admin-account-table, .nc-admin-assessment-table) {
+  min-width: 645px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-table-wrap th {
+  background: #f7f9f7;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-table-wrap td {
+  vertical-align: middle;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-account-table select {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-assessment-details {
+  min-width: 154px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-assessment-details summary {
+  color: var(--rbp-primary);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-editor {
+  max-width: 780px;
+  margin-bottom: 16px;
+  border-top: 3px solid var(--rbp-primary);
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-m034-editor > header {
+  margin: 0 0 8px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-project-board,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-position-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-position-board {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-board-column {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: #eaf0e9;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-board-column > header {
+  margin: 0 0 10px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-board-column h2 {
+  font-size: 15px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin :is(.nc-admin-training-card, .nc-admin-board-card) {
+  margin: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-board-card + .nc-admin-board-card {
+  margin-top: 10px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-board-card h3:first-child {
+  margin-top: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin :is(.nc-admin-board-card, .nc-admin-training-card) > p {
+  margin: 4px 0 8px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-progress,
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-position-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: #f5f8f4;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-progress > div {
+  flex: 1 1 65px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-position-fields > div {
+  flex: 1 1 145px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin :is(.nc-admin-progress, .nc-admin-position-fields) dt {
+  color: var(--rbp-muted-foreground);
+  font-size: 12px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin :is(.nc-admin-progress, .nc-admin-position-fields) dd {
+  margin: 2px 0 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-progress dd {
+  font-size: 21px;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-multiline {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-recruitment-list {
+  margin-bottom: 0;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-recruitment-item {
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-recruitment-select {
+  width: 100%;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-position-detail {
+  overflow-wrap: anywhere;
+}
+
+#admin-workspace.rbp-portal.nc-workspace-admin [tabindex="-1"] {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 1100px) {
+  #admin-workspace.rbp-portal.nc-workspace-admin .rbp-body {
+    grid-template-columns: 195px minmax(0, 1fr);
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .rbp-main {
+    padding-inline: 20px;
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-talent-layout.has-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-review-layout,
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-review-list {
+    max-height: min(46vh, 420px);
+  }
+}
+
+@media (max-width: 760px) {
+  #admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav-col {
+    padding: 12px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rbp-border);
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav-label {
+    margin: 0 4px 6px;
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .rbp-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin button.rbp-nav-link {
+    min-height: 40px;
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .rbp-main {
+    padding: 18px 14px 28px;
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-admin-project-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #admin-workspace.rbp-portal.nc-workspace-admin .nc-people-filters {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  }
+}
+
+/* Staff landing: the worklist is the first object, with role-specific shortcuts beside it. */
+#admin-workspace.rbp-portal .staff-page-head {
+  align-items: center;
+  margin-bottom: 18px;
+}
+#admin-workspace.rbp-portal .staff-role {
+  color: var(--rbp-muted-foreground);
+  font-size: 13px;
+  margin-inline-end: 6px;
+}
+#admin-workspace.rbp-portal .staff-workspace { align-items: start; }
+#admin-workspace.rbp-portal .staff-worklist { min-width: 0; }
+#admin-workspace.rbp-portal .staff-section-title {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 7px 14px;
+}
+#admin-workspace.rbp-portal .staff-section-title h2 { margin: 0; }
+#admin-workspace.rbp-portal .staff-section-title > span,
+#admin-workspace.rbp-portal .staff-task-list small,
+#admin-workspace.rbp-portal .staff-shortcuts span {
+  color: var(--rbp-muted-foreground); font-size: 13px;
+}
+#admin-workspace.rbp-portal .staff-filters {
+  display: flex; flex-wrap: wrap; gap: 5px; margin: 14px 0 6px;
+}
+#admin-workspace.rbp-portal .staff-filters button.rbp-btn {
+  background: transparent; border-color: transparent; min-height: 38px; font-size: 13px; padding: 6px 10px;
+}
+#admin-workspace.rbp-portal .staff-filters button.rbp-btn[aria-pressed="true"] {
+  background: #e8f1ea; color: var(--rbp-primary); font-weight: 650;
+}
+#admin-workspace.rbp-portal .staff-filters button.rbp-btn span {
+  margin-inline-start: 4px; font-variant-numeric: tabular-nums;
+}
+#admin-workspace.rbp-portal .staff-task-list { margin: 0; padding: 0; list-style: none; }
+#admin-workspace.rbp-portal .staff-task-list li {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px;
+  padding: 13px 1px; min-height: 64px; align-items: center; border-bottom: 1px solid var(--rbp-border);
+}
+#admin-workspace.rbp-portal .staff-task-list li:last-child { border-bottom: 0; }
+#admin-workspace.rbp-portal .staff-task-body :is(strong,small) { display: block; }
+#admin-workspace.rbp-portal .staff-task-list > li > button { white-space: nowrap; }
+#admin-workspace.rbp-portal .staff-task-body {
+  display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: start; gap: 11px; min-width: 0;
+}
+#admin-workspace.rbp-portal .staff-task-body .opus-tag { white-space: nowrap; align-self: start; }
+#admin-workspace.rbp-portal .staff-task-body .opus-tag[data-tone="purple"] { background: #eee9f6; color: #554579; }
+#admin-workspace.rbp-portal .staff-task-body strong { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+#admin-workspace.rbp-portal .staff-task-body small { line-height: 1.45; margin-top: 2px; }
+#admin-workspace.rbp-portal .staff-reference { display: grid; gap: 14px; min-width: 0; }
+#admin-workspace.rbp-portal .staff-reference .nc-card { margin: 0; }
+#admin-workspace.rbp-portal .staff-reference h2 { margin: 0 0 8px; }
+#admin-workspace.rbp-portal .staff-shortcuts { display: grid; }
+#admin-workspace.rbp-portal .staff-shortcuts button.rbp-btn {
+  text-align: start; justify-content: space-between; white-space: normal; gap: 12px;
+  width: 100%; min-height: 42px; padding: 6px 5px; border: 0; background: transparent; color: var(--rbp-primary);
+}
+#admin-workspace.rbp-portal .staff-shortcuts button.rbp-btn span { text-align: end; flex-shrink: 0; }
+#admin-workspace.rbp-portal .staff-shortcuts button.rbp-btn:hover { background: #edf3ee; }
+#admin-workspace.rbp-portal .staff-queue-note,
+#admin-workspace.rbp-portal .staff-simulation-status span {
+  color: var(--rbp-muted-foreground); font-size: 13px; line-height: 1.45;
+}
+#admin-workspace.rbp-portal .staff-queue-note { margin: 8px 0 0; }
+#admin-workspace.rbp-portal .staff-simulation-status h3 { font-size: 14px; margin: 15px 0 5px; }
+#admin-workspace.rbp-portal .staff-simulation-status ul { display: grid; padding: 0; list-style: none; gap: 9px; margin: 0 0 10px; }
+#admin-workspace.rbp-portal .staff-simulation-status li { display: grid; gap: 2px; overflow-wrap: anywhere; }
+#admin-workspace.rbp-portal .staff-empty { display: grid; justify-items: start; gap: 12px; padding: 18px 0; }
+#admin-workspace.rbp-portal .staff-more { margin-top: 8px; }
+@media (max-width: 560px) {
+  #admin-workspace.rbp-portal .staff-page-head { margin-bottom: 13px; }
+  #admin-workspace.rbp-portal .staff-role { flex: 1 0 100%; }
+  #admin-workspace.rbp-portal .staff-task-body { grid-template-columns: minmax(0,1fr); gap: 5px; justify-items: start; }
+  #admin-workspace.rbp-portal .staff-task-list li { gap: 10px; }
+}
+
+#admin-workspace.rbp-portal .staff-task-list > li > button.rbp-btn:not(.rbp-btn-primary) {
+  background: transparent;
+  border-color: transparent;
+  color: var(--rbp-primary);
+}
+#admin-workspace.rbp-portal .staff-task-list > li > button.rbp-btn:not(.rbp-btn-primary):hover {
+  background: #e8f1ea;
+}
+@media (max-width: 560px) {
+  #admin-workspace.rbp-portal .staff-reference { gap: 12px; }
+  #admin-workspace.rbp-portal .staff-reference .nc-card {
+    border: 0;
+    background: transparent;
+    padding: 10px 5px;
+  }
+}

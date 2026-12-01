@@ -1,0 +1,83 @@
+{
+  "eyebrow": {
+    "en": "Talent recruitment",
+    "zh": "人才招募"
+  },
+  "title": {
+    "en": "Put your skills to work.",
+    "zh": "用你的技能，参与真实项目。"
+  },
+  "subtitle": {
+    "en": "Join a skills-first talent pool for AI data collection and annotation projects.",
+    "zh": "加入以技能为基础的人才库，参与 AI 数据采集与标注项目。"
+  },
+  "primaryCta": {
+    "en": "Create your talent profile",
+    "zh": "创建人才档案"
+  },
+  "signInCta": {
+    "en": "Sign in to your account",
+    "zh": "登录账户"
+  },
+  "opportunitiesCta": {
+    "en": "Open opportunities",
+    "zh": "查看招募机会"
+  },
+  "disclaimer": {
+    "en": "Joining the talent pool does not guarantee work, a project, or income.",
+    "zh": "加入人才库不保证工作、项目或收入。"
+  },
+  "steps": [
+    {
+      "number": "01",
+      "title": { "en": "Register", "zh": "注册" },
+      "body": { "en": "Create an account and verify your email.", "zh": "创建账户并验证邮箱。" }
+    },
+    {
+      "number": "02",
+      "title": { "en": "Profile", "zh": "完善档案" },
+      "body": { "en": "Complete your profile: background, skills, availability.", "zh": "填写背景、技能与可参与时间。" }
+    },
+    {
+      "number": "03",
+      "title": { "en": "Basic assessment", "zh": "基础测评" },
+      "body": { "en": "Pass the basic assessment to unlock professional skills.", "zh": "通过基础测评，解锁专业测评。" }
+    },
+    {
+      "number": "04",
+      "title": { "en": "Professional assessment", "zh": "专业测评" },
+      "body": {
+        "en": "Take specialist assessments matching your skills, such as data collection and annotation.",
+        "zh": "参加与技能匹配的专业测评，如数据采集与标注。"
+      }
+    },
+    {
+      "number": "05",
+      "title": { "en": "Talent pool", "zh": "人才库" },
+      "body": { "en": "Qualified skills enter the talent pool for matching.", "zh": "通过的技能进入人才库，等待匹配。" }
+    },
+    {
+      "number": "06",
+      "title": { "en": "Project trial", "zh": "项目试标" },
+      "body": { "en": "Only after matching: invited candidates complete a project trial.", "zh": "仅在匹配后进行：受邀候选人才参加项目试标。" }
+    }
+  ],
+  "expectationsTitle": {
+    "en": "What happens next",
+    "zh": "接下来会发生什么"
+  },
+  "expectations": [
+    {
+      "en": "Assessments and reviewer feedback are saved to your account and can be viewed at any time.",
+      "zh": "测评结果与审核反馈会保存在你的账户中，可随时查看。"
+    },
+    {
+      "en": "Skill qualifications apply to specific skills only, not to every project.",
+      "zh": "技能资格仅对具体技能有效，并不适用于所有项目。"
+    },
+    {
+      "en": "Project availability depends on actual client needs and may change over time.",
+      "zh": "项目机会取决于真实的客户需求，并可能随时间变化。"
+    }
+  ]
+}

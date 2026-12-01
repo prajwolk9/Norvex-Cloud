@@ -1,0 +1,589 @@
+/* Business workspace shell for /portal and /admin.
+   Stable hooks: .nc-workspace-portal, .nc-workspace-admin, .nc-admin-header, .nc-workspace-rail.
+   Loaded last from app/layout.tsx so it can outrank public-nav/candidate/admin layout traps
+   without restyling pages those files do not own. */
+
+:is(.nc-workspace-portal, .nc-workspace-admin) {
+  --ws-max: 1440px;
+  --ws-gutter: clamp(24px, 2.4vw, 32px);
+  --ws-header: 72px;
+  --ws-rail: 212px;
+  --ws-radius: 18px;
+  --ws-card-pad: 20px 24px;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin),
+html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin),
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal,
+html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--nc-light, #f4f7fc);
+}
+
+html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin),
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal {
+  background: var(--rb-paper, var(--nc-light, #f4f7fc));
+}
+
+body:has(.nc-workspace-portal),
+body:has(.nc-workspace-admin) {
+  background: var(--nc-light, #f4f7fc);
+}
+
+html[data-platform-theme="modern"] body:has(.nc-workspace-portal),
+html[data-platform-theme="modern"] body:has(.nc-workspace-admin) {
+  background: var(--rb-paper, var(--nc-light, #f4f7fc));
+}
+
+/* Undo public-nav's 1120px column + extra side padding on dual-class portal. */
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > :not(.nc-admin-header),
+html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin > :not(.nc-admin-header) {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header,
+html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header,
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > .nc-admin-header,
+html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin > .nc-admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 20px;
+  width: 100%;
+  max-width: none;
+  min-height: var(--ws-header);
+  margin: 0;
+  padding: 10px var(--ws-gutter);
+  background: rgba(255, 255, 255, .94);
+  border-bottom: 1px solid var(--nc-border, #e4e4dd);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  min-width: 0;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:first-child {
+  min-width: 0;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:first-child > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--nc-muted-ink, #5a6a8c);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:last-of-type {
+  justify-content: flex-end;
+  justify-self: end;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .nc-workspace-account {
+  min-width: 0;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .nc-workspace-account__identity {
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__trigger {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__trigger:hover:not(:disabled) {
+  background: transparent;
+  border-color: transparent;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__menu {
+  z-index: 50;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__sign-out,
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__retry,
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__login {
+  background: transparent;
+  color: var(--nc-blue, #1179be);
+  border: 1px solid var(--nc-border, #dde5f2);
+  box-shadow: none;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__sign-out:hover:not(:disabled),
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__retry:hover:not(:disabled),
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__login:hover {
+  background: var(--nc-light, #f4f7fc);
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__blocker {
+  margin: 0 0 16px;
+  min-width: 0;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__name,
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__hint,
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__status {
+  overflow-wrap: anywhere;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-workspace-links {
+  justify-self: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .nc-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  white-space: nowrap;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-layout,
+html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-layout,
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > .nc-admin-layout,
+html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin > .nc-admin-layout {
+  display: grid;
+  grid-template-columns: var(--ws-rail) minmax(0, 1fr);
+  gap: 28px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ws-max);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 24px var(--ws-gutter) 56px;
+}
+
+html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-workspace-boot,
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > .nc-workspace-boot {
+  max-width: 720px;
+  margin: 28px auto;
+  padding: 0 var(--ws-gutter) 24px;
+}
+
+/* Capsule section nav is a leftover; the rail is the only in-app nav. */
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-portal-nav,
+:is(.nc-workspace-portal, .nc-workspace-admin):has(.nc-workspace-rail) > .nc-portal-nav,
+html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > .nc-portal-nav {
+  display: none;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  width: var(--ws-rail);
+  max-width: var(--ws-rail);
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: calc(var(--ws-header-offset, var(--ws-header)) + 12px);
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) nav:not(.nc-workspace-rail) {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-rail > button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-content [id] {
+  scroll-margin-top: calc(var(--ws-header-offset, var(--ws-header)) + 12px);
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) {
+  scroll-margin-top: 0;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-table-wrap table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-table-wrap th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--nc-light, #f4f7fc);
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-form .nc-hint,
+:is(.nc-workspace-portal, .nc-workspace-admin) label + .nc-hint {
+  margin-top: 4px;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :is(.nc-empty, .nc-empty-msg) {
+  margin: 0;
+  padding: 12px 0;
+  color: var(--nc-muted-ink, #5a6a8c);
+  line-height: 1.55;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-boot [role="status"] {
+  margin: 0 0 12px;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--nc-error-ink, #a12337);
+  box-shadow: 0 0 0 3px var(--nc-error-bg, #fdf0f2);
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-account-avatar,
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-account-login {
+  flex: none;
+  min-height: 40px;
+  text-decoration: none;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-account-avatar {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nc-blue, #1179be);
+  color: var(--nc-white, #fff);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-account-login {
+  min-width: 84px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nc-blue, #1179be);
+  color: var(--nc-white, #fff);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+html[data-platform-theme="modern"] :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-account-avatar,
+html[data-platform-theme="modern"] :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .rb-account-login {
+  background: var(--rb-green, var(--nc-blue, #1179be));
+  color: #fff;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-heading {
+  margin: 0 0 20px;
+  min-width: 0;
+}
+
+html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-heading h1,
+html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-heading h1,
+html[data-platform-theme="modern"] body .nc-candidate.nc-workspace-portal .nc-heading h1,
+html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin .nc-heading h1 {
+  margin: 0 0 8px;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(28px, 2.1vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-subheading {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--nc-muted-ink, #5a6a8c);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: var(--ws-card-pad);
+  border-radius: var(--ws-radius);
+  overflow-wrap: anywhere;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :is(h1, h2, h3, p, li, td, th, label, .nc-muted, .nc-hint, .nc-note, .nc-error, .nc-alert, .nc-success, .nc-notice) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :is(button, .nc-button, .nc-link, .nc-admin-header a) {
+  min-height: 44px;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :is(button, .nc-button, .nc-link):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .nc-link:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) :focus-visible {
+  outline: 3px solid var(--nc-blue, #1179be);
+  outline-offset: 3px;
+}
+
+html[data-platform-theme="modern"] :is(.nc-workspace-portal, .nc-workspace-admin) :focus-visible {
+  outline-color: var(--rb-green, var(--nc-blue, #1179be));
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-alerts {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0 0 16px;
+}
+
+:is(.nc-workspace-portal, .nc-workspace-admin) .nc-steps {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) {
+    --ws-rail: 200px;
+  }
+}
+
+@media (max-width: 860px) {
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header,
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header,
+  html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > .nc-admin-header,
+  html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin > .nc-admin-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 8px;
+    min-height: 0;
+    padding: 10px 16px;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > .rb-workspace-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:last-of-type {
+    margin-left: auto;
+  }
+
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-layout,
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-layout,
+  html[data-platform-theme="modern"] body .nc-candidate.nc-admin.nc-workspace-portal > .nc-admin-layout,
+  html[data-platform-theme="modern"] body .nc-admin.nc-workspace-admin > .nc-admin-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 16px 40px;
+  }
+
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-rail {
+    position: static;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: calc(100% + 32px);
+    max-width: calc(100% + 32px);
+    align-self: stretch;
+    margin: 0 -16px;
+    padding: 0 16px 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-rail > button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-heading h1,
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) .nc-heading h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:first-child {
+    flex: 0 0 auto;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:first-child > span,
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__meta {
+    display: none;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > div:last-of-type {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) .rb-logo-flat {
+    width: 112px;
+    height: 44px;
+  }
+
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) .rb-logo-flat img {
+    width: 112px;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) {
+    --ws-gutter: 16px;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .nc-link {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 500px) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) {
+    --ws-gutter: 12px;
+    --ws-header: 64px;
+  }
+
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header,
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header .nc-link {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  html body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-layout,
+  html[data-platform-theme="modern"] body :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-layout {
+    padding: 12px 12px 32px;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-card {
+    padding: 14px;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__meta {
+    display: none;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__sign-out,
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__retry,
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-account__login {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) :is(button, a, input, select, textarea) {
+    transition: none;
+  }
+
+  :is(.nc-workspace-portal, .nc-workspace-admin) .nc-workspace-rail {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.nc-workspace-portal, .nc-workspace-admin) :is(button, .nc-button, .nc-link, input, select, textarea) {
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  }
+}

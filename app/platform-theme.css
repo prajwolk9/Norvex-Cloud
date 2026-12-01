@@ -1,0 +1,327 @@
+/* Shared platform theme: default neutral tokens + scoped shared components */
+:root {
+  --rb-paper: #f4f7fc;
+  --rb-paper-warm: #eef3fa;
+  --rb-ink: #16224a;
+  --rb-ink-secondary: #263a61;
+  --rb-muted: #5a6a8c;
+  --rb-border: #dde5f2;
+  --rb-green: #1179be;
+  --rb-green-hover: #09629c;
+  --rb-green-dark: #0b1b46;
+  --rb-green-subtle: #eaf3fc;
+  --rb-green-border: #c4d9ee;
+}
+
+.nc-candidate,
+.nc-admin,
+.nc-workspace-portal,
+.nc-workspace-admin {
+  --nc-navy: #0b1b46;
+  --nc-blue: #1179be;
+  --nc-sky: #00a9e8;
+  --nc-light: #f4f7fc;
+  --nc-white: #ffffff;
+  --nc-ink: #16224a;
+  --nc-muted-ink: #5a6a8c;
+  --nc-border: #dde5f2;
+  --nc-success-ink: #0f6f6f;
+  --nc-success-bg: #e8f6f6;
+  --nc-error-ink: #a12337;
+  --nc-error-bg: #fdf0f2;
+  --nc-radius-lg: 24px;
+  --nc-radius-md: 16px;
+  --nc-radius-sm: 10px;
+  --nc-shadow: 0 6px 24px rgba(11, 27, 70, 0.08);
+  --nc-shadow-soft: 0 2px 10px rgba(11, 27, 70, 0.06);
+  color: var(--nc-ink);
+}
+
+/* Shared brand lockup */
+.nc-candidate .nc-brand,
+.nc-admin .nc-brand,
+.nc-workspace-portal .nc-brand,
+.nc-workspace-admin .nc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  color: var(--nc-navy);
+  letter-spacing: -0.5px;
+}
+
+.nc-candidate .nc-brand label,
+.nc-admin .nc-brand label,
+.nc-workspace-portal .nc-brand label,
+.nc-workspace-admin .nc-brand label,
+.nc-candidate .nc-brand span,
+.nc-admin .nc-brand span,
+.nc-workspace-portal .nc-brand span,
+.nc-workspace-admin .nc-brand span {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+/* Crop of the provided original company photo (CSS only, image untouched) */
+.nc-candidate .nc-logo-crop,
+.nc-admin .nc-logo-crop,
+.nc-workspace-portal .nc-logo-crop,
+.nc-workspace-admin .nc-logo-crop {
+  width: 96px;
+  height: 68px;
+  overflow: hidden;
+  position: relative;
+  flex: none;
+  border-radius: 8px;
+}
+
+.nc-candidate .nc-logo-crop img,
+.nc-admin .nc-logo-crop img,
+.nc-workspace-portal .nc-logo-crop img,
+.nc-workspace-admin .nc-logo-crop img {
+  width: 192px;
+  max-width: none;
+  position: absolute;
+  left: -48px;
+  top: -58px;
+}
+
+/* Shared primary button */
+.nc-candidate .nc-button,
+.nc-admin .nc-button,
+.nc-workspace-portal .nc-button,
+.nc-workspace-admin .nc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--nc-blue);
+  color: var(--nc-white);
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 23px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--nc-shadow-soft);
+}
+
+.nc-candidate .nc-button:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-admin .nc-button:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-workspace-portal .nc-button:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-workspace-admin .nc-button:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--nc-navy);
+}
+
+.nc-candidate .nc-button:disabled,
+.nc-admin .nc-button:disabled,
+.nc-workspace-portal .nc-button:disabled,
+.nc-workspace-admin .nc-button:disabled,
+.nc-candidate .nc-button[aria-disabled="true"],
+.nc-admin .nc-button[aria-disabled="true"],
+.nc-workspace-portal .nc-button[aria-disabled="true"],
+.nc-workspace-admin .nc-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.nc-candidate .nc-button-secondary,
+.nc-admin .nc-button-secondary,
+.nc-workspace-portal .nc-button-secondary,
+.nc-workspace-admin .nc-button-secondary {
+  background: var(--nc-white);
+  color: var(--nc-navy);
+  border: 1px solid var(--nc-border);
+  box-shadow: none;
+}
+
+.nc-candidate .nc-button-secondary:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-admin .nc-button-secondary:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-workspace-portal .nc-button-secondary:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-workspace-admin .nc-button-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--nc-light);
+  color: var(--nc-navy);
+}
+
+.nc-candidate .nc-button-danger,
+.nc-admin .nc-button-danger,
+.nc-workspace-portal .nc-button-danger,
+.nc-workspace-admin .nc-button-danger {
+  background: var(--nc-error-ink);
+  color: var(--nc-white);
+  border: 1px solid var(--nc-error-ink);
+  box-shadow: none;
+}
+
+.nc-candidate .nc-button-danger:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-admin .nc-button-danger:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-workspace-portal .nc-button-danger:hover:not(:disabled):not([aria-disabled="true"]),
+.nc-workspace-admin .nc-button-danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--nc-navy);
+  border-color: var(--nc-navy);
+}
+
+/* Shared muted text */
+.nc-candidate .nc-muted,
+.nc-admin .nc-muted,
+.nc-workspace-portal .nc-muted,
+.nc-workspace-admin .nc-muted {
+  color: var(--nc-muted-ink);
+  font-size: 0.875rem;
+}
+
+/* Anticipated profile summary collapse block */
+.nc-candidate .nc-profile-summary,
+.nc-admin .nc-profile-summary {
+  background: var(--nc-light);
+  border: 1px solid var(--nc-border);
+  border-radius: var(--nc-radius-md);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.nc-candidate .nc-profile-summary h2,
+.nc-candidate .nc-profile-summary h3,
+.nc-admin .nc-profile-summary h2,
+.nc-admin .nc-profile-summary h3 {
+  margin: 0 0 8px;
+  color: var(--nc-navy);
+}
+
+/* Anticipated portal navigation — row of pills, never a column. Workspace uses the rail. */
+.nc-candidate:not(.nc-workspace-portal) .nc-portal-nav,
+.nc-admin:not(.nc-workspace-admin):not(.nc-workspace-portal) .nc-portal-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nc-workspace-portal .nc-portal-nav,
+.nc-workspace-admin .nc-portal-nav {
+  display: none;
+}
+
+.nc-candidate:not(.nc-workspace-portal) .nc-portal-nav button,
+.nc-admin:not(.nc-workspace-admin):not(.nc-workspace-portal) .nc-portal-nav button {
+  border: 1px solid var(--nc-border);
+  background: var(--nc-white);
+  color: var(--nc-navy);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nc-candidate:not(.nc-workspace-portal) .nc-portal-nav button.active,
+.nc-admin:not(.nc-workspace-admin):not(.nc-workspace-portal) .nc-portal-nav button.active {
+  background: var(--nc-navy);
+  color: var(--nc-white);
+  border-color: var(--nc-navy);
+}
+
+/* Strong keyboard focus */
+.nc-candidate :focus-visible,
+.nc-admin :focus-visible,
+.nc-workspace-portal :focus-visible,
+.nc-workspace-admin :focus-visible {
+  outline: 3px solid var(--nc-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .nc-candidate .nc-brand,
+  .nc-admin .nc-brand,
+  .nc-workspace-portal .nc-brand,
+  .nc-workspace-admin .nc-brand {
+    gap: 10px;
+  }
+}
+
+.nc-brand-lockup,
+.nc-candidate .nc-brand-lockup, .nc-admin .nc-brand-lockup, .nc-workspace-portal .nc-brand-lockup, .nc-workspace-admin .nc-brand-lockup { display:flex; align-items:center; gap:12px; min-width:0; }
+.nc-brand-fallback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 16rem;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--nc-navy, #0b1b46);
+}
+.nc-candidate .nc-logo-crop, .nc-admin .nc-logo-crop, .nc-workspace-portal .nc-logo-crop, .nc-workspace-admin .nc-logo-crop { display:block; }
+.nc-candidate .nc-logo-crop img, .nc-admin .nc-logo-crop img, .nc-workspace-portal .nc-logo-crop img, .nc-workspace-admin .nc-logo-crop img { height:auto; }
+
+.nc-candidate .nc-hint,
+.nc-admin .nc-hint,
+.nc-workspace-portal .nc-hint,
+.nc-workspace-admin .nc-hint {
+  color: var(--nc-muted-ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.nc-candidate :is(input, select, textarea)[aria-invalid="true"],
+.nc-admin :is(input, select, textarea)[aria-invalid="true"],
+.nc-workspace-portal :is(input, select, textarea)[aria-invalid="true"],
+.nc-workspace-admin :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--nc-error-ink);
+  box-shadow: 0 0 0 3px var(--nc-error-bg);
+}
+
+.nc-candidate :is(input, select, textarea):disabled,
+.nc-admin :is(input, select, textarea):disabled,
+.nc-workspace-portal :is(input, select, textarea):disabled,
+.nc-workspace-admin :is(input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.nc-candidate .nc-table-wrap,
+.nc-admin .nc-table-wrap,
+.nc-workspace-portal .nc-table-wrap,
+.nc-workspace-admin .nc-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nc-candidate .nc-empty,
+.nc-admin .nc-empty,
+.nc-workspace-portal .nc-empty,
+.nc-workspace-admin .nc-empty,
+.nc-candidate .nc-empty-msg,
+.nc-admin .nc-empty-msg,
+.nc-workspace-portal .nc-empty-msg,
+.nc-workspace-admin .nc-empty-msg {
+  color: var(--nc-muted-ink);
+  line-height: 1.5;
+}
+body:has(.nc-candidate), body:has(.nc-admin), body:has(.nc-workspace-portal), body:has(.nc-workspace-admin) { background:#f4f7fc; }
+.nc-candidate:not(.nc-workspace-portal) .nc-portal-nav { margin:24px 0; }
+.nc-candidate:not(.nc-workspace-portal) .nc-portal-nav a { padding:8px 14px; border:1px solid var(--nc-border); border-radius:999px; text-decoration:none; background:white; }
+@media(max-width:500px){ .nc-candidate .nc-brand-label, .nc-admin .nc-brand-label, .nc-workspace-portal .nc-brand-label, .nc-workspace-admin .nc-brand-label { display:none; } .nc-candidate input, .nc-candidate textarea, .nc-admin input, .nc-admin textarea, .nc-workspace-portal input, .nc-workspace-portal textarea, .nc-workspace-admin input, .nc-workspace-admin textarea { font-size:16px; } }
+
+@media (max-width: 768px) {
+  html[data-platform-theme] body :is(.nc-candidate, .nc-admin, .rb-public-page, .rbtl-page) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+}
+
+/* Flat landscape logo, no crop */
+.nc-candidate .rb-logo-flat, .nc-admin .rb-logo-flat, .nc-workspace-portal .rb-logo-flat, .nc-workspace-admin .rb-logo-flat { display:flex; align-items:center; width:150px; height:90px; overflow:visible; }
+.nc-candidate .rb-logo-flat img, .nc-admin .rb-logo-flat img, .nc-workspace-portal .rb-logo-flat img, .nc-workspace-admin .rb-logo-flat img { display:block; width:150px; height:auto; position:static; max-width:100%; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-candidate :is(button, .nc-button, a, input, select, textarea),
+  .nc-admin :is(button, .nc-button, a, input, select, textarea),
+  .nc-workspace-portal :is(button, .nc-button, a, input, select, textarea),
+  .nc-workspace-admin :is(button, .nc-button, a, input, select, textarea) {
+    transition: none;
+  }
+}

@@ -1,0 +1,205 @@
+/* The production workspace uses the layout and palette from the Opus review draft. */
+#site-header.opus-workspace-header .rb-public-nav-inner {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  max-width: none;
+  min-height: 68px;
+  padding-block: 8px;
+}
+#site-header.opus-workspace-header .opus-workspace-name {
+  border-inline-start: 1px solid #dfe5df;
+  color: #54675b;
+  padding-inline-start: 16px;
+  line-height: 1.25;
+  font-size: 14px;
+}
+#site-header.opus-workspace-header .rb-public-actions { grid-column: 3; grid-row: 1; }
+
+:is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav { gap: 3px; }
+:is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav-group {
+  margin: 14px 12px 5px;
+  color: #56675c;
+  font-size: 11px;
+  letter-spacing: .065em;
+}
+:is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav > li:first-child .opus-nav-group { margin-top: 0; }
+:is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav .rbp-nav-link {
+  display: block;
+  color: #33463b !important;
+  text-align: start;
+  padding: 9px 12px;
+  min-height: 43px;
+  line-height: 1.35;
+}
+:is(#admin-workspace,#portal-workspace).rbp-portal .rbp-nav-col .opus-nav .rbp-nav-link[aria-current="page"] {
+  background: #e8f1ea;
+  color: #2c5a3f !important;
+}
+:is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav .rbp-nav-link small {
+  display: block;
+  color: #58685c;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 450;
+}
+#admin-workspace.rbp-portal.nc-workspace-admin .opus-nav-item { position: relative; }
+#admin-workspace.rbp-portal.nc-workspace-admin .opus-nav li[data-has-pending="true"] .rbp-nav-link { padding-inline-end: 38px; }
+#admin-workspace.rbp-portal.nc-workspace-admin .opus-nav .nc-admin-nav-count,
+#admin-workspace.rbp-portal .opus-badge {
+  white-space: nowrap;
+  background: #bf3036;
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+:is(#admin-workspace,#portal-workspace).rbp-portal .rbp-nav-col:has(.opus-nav) .rbp-nav-help {
+  margin: auto 0 0;
+  color: #56675c;
+}
+:is(#admin-workspace,#portal-workspace).rbp-portal .rbp-nav-col:has(.opus-nav) .rbp-nav-help strong { color: #25372e; }
+:is(#admin-workspace,#portal-workspace).rbp-portal .rbp-nav-col:has(.opus-nav) .rbp-nav-help p { margin: 3px 0 0; line-height: 1.45; }
+
+#admin-workspace.rbp-portal .opus-page-head {
+  display: flex; justify-content: space-between; align-items: start; gap: 14px 22px;
+  flex-wrap: wrap; margin-bottom: 19px;
+}
+#admin-workspace.rbp-portal .opus-page-head h1 {
+  font-size: clamp(24px, 2.5vw, 30px); line-height: 1.2; letter-spacing: -.025em; margin: 0;
+}
+#admin-workspace.rbp-portal .opus-page-head p { font-size: 14px; color: #56675c; margin: 8px 0 0; }
+#admin-workspace.rbp-portal .opus-page-head .opus-eyebrow { font-size: 12px; margin: 0 0 6px; letter-spacing: .06em; }
+#admin-workspace.rbp-portal .opus-tabs {
+  display: flex; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid #dfe5df; margin-bottom: 17px;
+}
+#admin-workspace.rbp-portal .opus-tabs button.rbp-btn {
+  border: 0; border-radius: 0; box-shadow: none; background: transparent; color: #4f6256;
+  padding: 8px 2px; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  min-height: 42px; display: inline-flex; align-items: center; gap: 6px;
+}
+#admin-workspace.rbp-portal .opus-tabs button.rbp-btn[aria-current="page"] { color: #2c5a3f; border-bottom-color: #2c5a3f; font-weight: 650; }
+#admin-workspace.rbp-portal .opus-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-main .opus-toolbar :is(input[type="search"], select) {
+  margin: 0; width: auto; min-height: 40px; background-color: #fff;
+}
+#admin-workspace.rbp-portal.nc-workspace-admin .rbp-main .opus-toolbar input[type="search"] { width: min(100%, 310px); }
+#admin-workspace.rbp-portal .opus-segments {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px; background: #e9eee8; border-radius: 9px;
+}
+#admin-workspace.rbp-portal .opus-segments button.rbp-btn {
+  min-height: 35px; border: 0; background: transparent; box-shadow: none; padding: 4px 12px; color: #43594a;
+}
+#admin-workspace.rbp-portal .opus-segments button.rbp-btn[aria-pressed="true"] { background: white; color: #25372e; box-shadow: 0 1px 3px #25372e25; }
+#admin-workspace.rbp-portal .opus-filter-count { margin-inline-start: auto; color: #56675c; font-size: 12px; }
+#admin-workspace.rbp-portal .opus-table-wrap { overflow: auto; background: #fff; border: 1px solid #dfe5df; border-radius: 12px; }
+#admin-workspace.rbp-portal .opus-assessment-table {
+  width: 100%; min-width: 835px; border-collapse: collapse; table-layout: auto; font-size: 14px; border: 0;
+}
+#admin-workspace.rbp-portal .opus-assessment-table :is(th,td) {
+  text-align: start; border: 0; border-bottom: 1px solid #dfe5df; vertical-align: middle;
+  padding: 11px 12px; word-break: normal; overflow-wrap: normal; background: #fff; color: #25372e;
+}
+#admin-workspace.rbp-portal .opus-assessment-table thead th {
+  white-space: nowrap; font-size: 12px; font-weight: 600; color: #4f6256; background: #f9fbf8;
+}
+#admin-workspace.rbp-portal .opus-assessment-table tbody th { font-weight: 500; min-width: 170px; overflow-wrap: anywhere; }
+#admin-workspace.rbp-portal .opus-assessment-table tbody tr:last-child :is(th,td) { border-bottom: 0; }
+#admin-workspace.rbp-portal .opus-assessment-table td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#admin-workspace.rbp-portal .opus-assessment-table small { display: block; margin-top: 3px; color: #56675c; font-size: 12px; }
+#admin-workspace.rbp-portal .opus-tag { border-radius: 5px; padding: 3px 7px; font-size: 12px; font-weight: 550; background: #eef1ee; color: #4c5d52; }
+#admin-workspace.rbp-portal .opus-tag[data-tone="blue"] { background: #e7eff6; color: #305e78; }
+#admin-workspace.rbp-portal .opus-tag[data-tone="green"] { background: #eff3ee; color: #2c5a3f; }
+#admin-workspace.rbp-portal .opus-tag[data-tone="red"] { background: #f8e6e5; color: #943632; }
+#admin-workspace.rbp-portal .opus-row-actions { min-width: 165px; }
+#admin-workspace.rbp-portal .opus-row-actions button.rbp-btn {
+  border: 0; background: transparent; color: #2c5a3f; min-height: 35px; padding-inline: 7px; box-shadow: none;
+}
+#admin-workspace.rbp-portal .opus-row-actions button.rbp-btn:not(:disabled):hover { background: #e8f1ea; }
+#admin-workspace.rbp-portal .opus-row-actions details { display: inline-block; }
+#admin-workspace.rbp-portal .opus-row-actions summary {
+  display: inline-grid; place-items: center; cursor: pointer; list-style: none; min-width: 36px; min-height: 35px;
+  color: #2c5a3f; border-radius: 6px;
+}
+#admin-workspace.rbp-portal .opus-row-actions summary::-webkit-details-marker { display: none; }
+#admin-workspace.rbp-portal .opus-row-actions summary:hover { background: #e8f1ea; }
+#admin-workspace.rbp-portal .opus-action-menu { display: flex; flex-wrap: wrap; white-space: normal; gap: 4px; }
+#admin-workspace.rbp-portal .opus-note {
+  background: #edf3ee; color: #394e40; border: 1px solid #dfe8df; border-radius: 8px; padding: 10px 13px;
+  font-size: 13px; margin: 12px 0 0;
+}
+#admin-workspace.rbp-portal .opus-empty { padding: 20px; border: 1px solid #dfe5df; border-radius: 12px; background: #fff; }
+#admin-workspace.rbp-portal .opus-metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px;
+}
+#admin-workspace.rbp-portal .opus-metrics > div { background: #fff; border: 1px solid #dfe5df; border-radius: 12px; padding: 14px; }
+#admin-workspace.rbp-portal .opus-metrics dt { font-size: 13px; color: #56675c; }
+#admin-workspace.rbp-portal .opus-metrics dd { margin: 4px 0 0; font: 26px Georgia, serif; }
+#admin-workspace.rbp-portal .opus-editor-grid {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(210px, 1fr); align-items: start; gap: 14px;
+}
+#admin-workspace.rbp-portal .opus-editor-stack { display: grid; min-width: 0; gap: 14px; }
+#admin-workspace.rbp-portal .opus-editor :is(h2,h3) { margin: 0 0 12px; }
+#admin-workspace.rbp-portal .opus-editor .opus-section-head h2 { margin: 0; }
+#admin-workspace.rbp-portal .opus-section-head { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+#admin-workspace.rbp-portal .opus-editor-checks dl { display: grid; gap: 6px; margin-block: 12px; }
+#admin-workspace.rbp-portal .opus-editor-checks dl div { display: flex; justify-content: space-between; gap: 10px; }
+#admin-workspace.rbp-portal .opus-editor-checks dd { margin: 0; text-align: end; }
+#admin-workspace.rbp-portal .opus-editor-checks :is(p,dd) { overflow-wrap: anywhere; white-space: pre-wrap; }
+#admin-workspace.rbp-portal .opus-field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 14px; }
+#admin-workspace.rbp-portal .opus-editor-question { border: 1px solid #dfe5df; border-radius: 8px; margin-top: 8px; }
+#admin-workspace.rbp-portal .opus-editor-question summary { cursor: pointer; padding: 10px 12px; background: #f9fbf8; border-radius: 8px; font-weight: 620; }
+#admin-workspace.rbp-portal .opus-editor-question summary small { margin-inline-start: 8px; color: #56675c; overflow-wrap: anywhere; }
+#admin-workspace.rbp-portal .opus-question-fields { padding: 12px; }
+#admin-workspace.rbp-portal .opus-question-fields + .opus-question-fields { border-top: 1px solid #dfe5df; }
+#admin-workspace.rbp-portal .opus-editor-dock {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px;
+  background: #fff; border: 1px solid #dfe5df; border-radius: 10px;
+  padding: 10px 12px; margin-top: 14px;
+}
+#admin-workspace.rbp-portal .opus-editor-dock span { margin-inline-end: auto; font-size: 13px; color: #56675c; }
+#admin-workspace.rbp-portal :is(.opus-preview-question,.opus-preview-material) { min-width: 0; margin: 12px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#admin-workspace.rbp-portal .opus-preview-question { border: 1px solid #dfe5df; border-radius: 8px; padding: 10px; }
+#admin-workspace.rbp-portal .opus-preview-question legend { padding-inline: 6px; font-size: 13px; font-weight: 650; }
+#admin-workspace.rbp-portal .opus-preview-question .opus-preview-option { display: flex; gap: 8px; align-items: baseline; margin: 0; padding: 6px 0; }
+#admin-workspace.rbp-portal .opus-preview-question input[type="radio"] { min-height: 0; width: auto; margin: 0; }
+#admin-workspace.rbp-portal .opus-review-guide p { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  #admin-workspace.rbp-portal .opus-editor-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  #site-header.opus-workspace-header .rb-public-nav-inner { grid-template-columns: auto minmax(0,1fr) auto; gap: 9px; min-height: 58px; padding: 7px 12px; }
+  #site-header.opus-workspace-header .rb-public-brand .rb-logo-flat,
+  #site-header.opus-workspace-header .rb-public-brand .rb-logo-flat img { width: clamp(85px,26vw,118px); }
+  #site-header.opus-workspace-header .opus-workspace-name { padding-inline-start: 8px; font-size: 12px; }
+  :is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav-group,
+  :is(#admin-workspace,#portal-workspace).rbp-portal .rbp-nav-col:has(.opus-nav) .rbp-nav-help { display: none; }
+  :is(#admin-workspace,#portal-workspace).rbp-portal .opus-nav .rbp-nav-link { padding: 7px 9px; }
+  #admin-workspace.rbp-portal .opus-tabs { column-gap: 15px; }
+  #admin-workspace.rbp-portal .opus-filter-count { margin-inline-start: 0; }
+}
+@media (max-width: 650px) {
+  #admin-workspace.rbp-portal .opus-table-wrap { border: 0; overflow: visible; background: transparent; }
+  #admin-workspace.rbp-portal .opus-assessment-table { display: block; min-width: 0; }
+  #admin-workspace.rbp-portal .opus-assessment-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #admin-workspace.rbp-portal .opus-assessment-table tbody { display: grid; gap: 9px; }
+  #admin-workspace.rbp-portal .opus-assessment-table tbody tr {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: #fff;
+    border: 1px solid #dfe5df; border-radius: 12px; padding: 10px 12px;
+  }
+  #admin-workspace.rbp-portal .opus-assessment-table tbody :is(th,td) {
+    display: block; min-width: 0; padding: 6px 2px; border: 0; white-space: normal; overflow-wrap: anywhere;
+  }
+  #admin-workspace.rbp-portal .opus-assessment-table tbody th,
+  #admin-workspace.rbp-portal .opus-assessment-table tbody .opus-row-actions { grid-column: 1 / -1; }
+  #admin-workspace.rbp-portal .opus-assessment-table tbody th { border-bottom: 1px solid #dfe5df; }
+  #admin-workspace.rbp-portal .opus-assessment-table tbody td[data-label]::before {
+    content: attr(data-label); display: block; color: #56675c; font-size: 12px; margin-bottom: 3px;
+  }
+  #admin-workspace.rbp-portal .opus-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #admin-workspace.rbp-portal .opus-field-grid { grid-template-columns: minmax(0,1fr); }
+}

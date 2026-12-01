@@ -1,0 +1,243 @@
+/* Recruitment panel — portal (rbp) visual system */
+
+#admin-workspace.rbp-portal .rbp-recruitment {
+  min-width: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-columns {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--rbp-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment .rbp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--rbp-muted-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment .rbp-field :is(input, select, textarea) {
+  margin: 0;
+}
+
+/* Position & applicant filter bars */
+#admin-workspace.rbp-portal .rbp-recruitment-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--rbp-border);
+  border-radius: 12px;
+  background: var(--rbp-muted);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-filters > label.rbp-field:first-child {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-filters > label.rbp-field:nth-child(2) {
+  flex: 0 1 160px;
+  min-width: 130px;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-filter-actions {
+  flex: 1 0 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-clear {
+  border-style: dashed;
+  color: var(--rbp-primary);
+  background: transparent;
+  border-color: var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-clear:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--rbp-primary) 8%, var(--rbp-card));
+}
+
+/* Position list */
+#admin-workspace.rbp-portal .rbp-recruitment-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-height: min(52vh, 560px);
+  overflow: auto;
+  padding-right: 2px;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-item {
+  border: 1px solid var(--rbp-border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--rbp-card);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-item.is-selected {
+  border-color: var(--rbp-primary);
+  background: color-mix(in srgb, var(--rbp-primary) 6%, var(--rbp-card));
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment .rbp-recruitment-select {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 200px;
+  min-width: 0;
+  text-align: left;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-select span {
+  color: var(--rbp-muted-foreground);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-active {
+  background: color-mix(in srgb, var(--rbp-primary) 10%, var(--rbp-card));
+  color: var(--rbp-primary);
+  border: 1px solid color-mix(in srgb, var(--rbp-primary) 32%, var(--rbp-border));
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-actions {
+  margin-top: 10px;
+}
+
+/* Applicant section */
+#admin-workspace.rbp-portal .rbp-recruitment-applicants {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-applicants h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--rbp-foreground);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-applicant-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: min(40vh, 420px);
+  overflow: auto;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rbp-border);
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-person > span {
+  min-width: 0;
+  font-size: 13px;
+}
+
+/* Editor form */
+#admin-workspace.rbp-portal .rbp-recruitment-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-fields .rbp-recruitment-wide {
+  grid-column: 1 / -1;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-fields textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+#admin-workspace.rbp-portal .rbp-recruitment-editor .rbp-row {
+  margin-top: 16px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #admin-workspace.rbp-portal .rbp-recruitment-columns {
+    grid-template-columns: 1fr;
+  }
+  #admin-workspace.rbp-portal .rbp-recruitment-fields {
+    grid-template-columns: 1fr;
+  }
+  #admin-workspace.rbp-portal .rbp-recruitment-list,
+  #admin-workspace.rbp-portal .rbp-recruitment-applicant-list {
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  #admin-workspace.rbp-portal .rbp-recruitment-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #admin-workspace.rbp-portal .rbp-recruitment-filters > label.rbp-field:first-child,
+  #admin-workspace.rbp-portal .rbp-recruitment-filters > label.rbp-field:nth-child(2) {
+    flex: none;
+    width: 100%;
+  }
+  #admin-workspace.rbp-portal .rbp-recruitment-item-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #admin-workspace.rbp-portal .rbp-recruitment-filter-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,99 @@
+/* Norvex Cloud site theme overrides — loaded last in app/layout.tsx */
+:root,
+html[data-platform-theme="modern"] {
+  --ink: #16224a;
+  --muted: #5a6a8c;
+  --line: #dde5f2;
+  --paper: #ffffff;
+  --canvas: #f4f7fc;
+  --green: #1179be;
+  --green-soft: #eaf3fc;
+  --coral: #00a9e8;
+  --coral-soft: #eaf6fd;
+  --rb-paper: #f4f7fc;
+  --rb-paper-warm: #eef3fa;
+  --rb-wash: #eef3fa;
+  --rb-white: #ffffff;
+  --rb-ink: #16224a;
+  --rb-body: #263a61;
+  --rb-ink-secondary: #263a61;
+  --rb-muted: #5a6a8c;
+  --rb-border: #dde5f2;
+  --rb-border-light: #e6ecf6;
+  --rb-line: #dde5f2;
+  --rb-line-strong: #c4d9ee;
+  --rb-green: #1179be;
+  --rb-green-hover: #09629c;
+  --rb-green-dark: #0b1b46;
+  --rb-green-deep: #0b1b46;
+  --rb-green-subtle: #eaf3fc;
+  --rb-green-border: #c4d9ee;
+  --rb-leaf: #00a9e8;
+  --rb-mint: #eaf3fc;
+  --rb-mint-line: #c4d9ee;
+  --rb-berry: #00a9e8;
+  --rb-berry-subtle: #eaf6fd;
+  --rb-berry-border: rgba(0, 169, 232, 0.28);
+  --rb-coral: #00a9e8;
+  --rb-red: #00a9e8;
+  --rb-coral-ink: #a12337;
+  --rb-coral-wash: #fdf0f2;
+  --rb-serif: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rb-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --rb-radius: 20px;
+  --rb-radius-ctl: 10px;
+  --rb-shadow: 0 6px 24px rgba(11, 27, 70, 0.08);
+  --rb-gutter: clamp(20px, 5vw, 72px);
+  --rb-link-underline: rgba(17, 121, 190, .35);
+  --rb-nav-bg: rgba(244, 247, 252, .94);
+  --rb-step-ring: rgba(0, 169, 232, .20);
+  --rb-hero-bg:
+    radial-gradient(circle at 92% 10%, rgba(0, 169, 232, 0.28), transparent 34%),
+    linear-gradient(135deg, #0b1b46 0%, #1179be 100%);
+  --rb-hero-shadow: 0 24px 60px -28px rgba(11, 27, 70, 0.45);
+  --rb-hero-eyebrow: #b8d3ee;
+  --rb-hero-copy: #dbe8f6;
+  --nc-navy: #0b1b46;
+  --nc-blue: #1179be;
+  --nc-sky: #00a9e8;
+  --nc-light: #f4f7fc;
+  --nc-border: #dde5f2;
+  --nc-ink: #16224a;
+  --nc-muted-ink: #5a6a8c;
+  --nc-error-ink: #a12337;
+  --nc-error-bg: #fdf0f2;
+  --nc-success-ink: #0f6f6f;
+  --nc-success-bg: #e8f6f6;
+}
+
+html[data-platform-theme="modern"] .nc-candidate,
+html[data-platform-theme="modern"] .nc-admin,
+html[data-platform-theme="modern"] .nc-workspace-portal,
+html[data-platform-theme="modern"] .nc-workspace-admin {
+  --nc-navy: #0b1b46;
+  --nc-blue: #1179be;
+  --nc-sky: #00a9e8;
+  --nc-light: #f4f7fc;
+  --nc-ink: #16224a;
+  --nc-muted-ink: #5a6a8c;
+  --nc-border: #dde5f2;
+  --nc-success-ink: #0f6f6f;
+  --nc-success-bg: #e8f6f6;
+  --nc-error-ink: #a12337;
+  --nc-error-bg: #fdf0f2;
+  --nc-shadow: 0 6px 24px rgba(11, 27, 70, 0.08);
+  --nc-shadow-soft: 0 1px 3px rgba(11, 27, 70, 0.06);
+}
+
+html[data-platform-theme="modern"] .nc-hero .nc-muted {
+  color: #dbe8f6;
+}
+
+html[data-platform-theme="modern"] .nc-skip-link {
+  color: #16224a;
+}
+
+html[data-platform-theme="modern"] .nc-skip-link:focus,
+html[data-platform-theme="modern"] .nc-skip-link:focus-visible {
+  outline-color: #1179be;
+}

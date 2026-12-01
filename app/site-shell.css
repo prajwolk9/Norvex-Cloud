@@ -1,0 +1,251 @@
+#site-header.rb-public-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border-bottom: 1px solid #e2e5de;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #28352d;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+#site-header .rb-public-nav-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 72px;
+  margin: 0 auto;
+  padding: 10px clamp(16px, 3.5vw, 36px);
+}
+#site-header .rb-public-brand {
+  justify-self: start;
+  min-width: 0;
+  width: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+#site-header .rb-public-brand .rb-logo-flat,
+#site-footer .rb-logo-flat {
+  display: block;
+  width: 132px;
+  height: auto;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+#site-header .rb-public-brand .rb-logo-flat img,
+#site-footer .rb-logo-flat img {
+  display: block;
+  width: 132px;
+  height: auto;
+  max-width: 100%;
+  max-height: none;
+  position: static;
+  background: transparent;
+  object-fit: contain;
+}
+#site-header .nc-logo-crop,
+#site-footer .nc-logo-crop {
+  display: block;
+  position: relative;
+  width: 72px;
+  height: 51px;
+  max-width: none;
+  overflow: hidden;
+  border-radius: 6px;
+}
+#site-header .nc-logo-crop img,
+#site-footer .nc-logo-crop img {
+  position: absolute;
+  width: 144px;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  left: -36px;
+  top: -43.5px;
+  object-fit: unset;
+}
+#site-header .rb-public-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+#site-header .rb-public-nav-links > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin: 0;
+  color: #38423c;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+#site-header .rb-public-nav-links > a:hover,
+#site-header .rb-public-nav-links > a[aria-current="page"] {
+  color: var(--rb-green, #1179be);
+  background: var(--rb-green-subtle, #eaf3fc);
+}
+#site-header .rb-public-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+#site-header .nc-workspace-account__trigger,
+#site-header .rb-account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+#site-header .nc-workspace-account__trigger { background: transparent; }
+#site-header .nc-workspace-account__avatar,
+#site-header .rb-account-avatar {
+  background: var(--rb-green, #1179be);
+  color: #fff;
+  border: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+#site-header .rb-language-picker { position: relative; flex: 0 0 auto; }
+#site-header .rb-language-picker button {
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  box-shadow: none;
+  margin: 0;
+}
+#site-header .rb-language-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 58px;
+  padding: 0 10px;
+  border: 1px solid #dce2dc;
+  border-radius: 999px;
+  background: #fff;
+  color: #304a39;
+}
+#site-header .rb-language-trigger:hover,
+#site-header .rb-language-trigger[aria-expanded="true"] { background: #f1f6f0; border-color: #b8cbb9; }
+#site-header .rb-language-glyph { display: inline-flex; align-items: baseline; font-size: 14px; letter-spacing: -.1em; }
+#site-header .rb-language-glyph > span { font-size: 12px; margin-left: 1px; letter-spacing: 0; }
+#site-header .rb-language-chevron { display: block; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-1px); }
+#site-header .rb-language-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 150;
+  display: grid;
+  gap: 3px;
+  width: 184px;
+  padding: 8px;
+  border: 1px solid #e0e6de;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(20, 45, 28, .13);
+  color: #28352d;
+}
+#site-header .rb-language-menu-heading { margin: 0; padding: 7px 10px 8px; color: #7b857b; font-size: 11px; }
+#site-header .rb-language-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #36463b;
+  font-size: 14px;
+  text-align: left;
+}
+#site-header .rb-language-menu > button:hover,
+#site-header .rb-language-menu > button[aria-checked="true"] { background: var(--rb-green-subtle, #eaf3fc); color: var(--rb-green-hover, #09629c); }
+#site-header .rb-language-picker :focus-visible { outline: 2px solid var(--rb-green, #1179be); outline-offset: 3px; }
+#site-footer.rb-site-footer {
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #f0f2ed;
+  border-top: 1px solid #e0e4db;
+  color: #6c786d;
+}
+#site-footer .rb-site-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 84px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 3.5vw, 36px);
+}
+#site-footer a { display: inline-flex; flex: 0 0 auto; color: inherit; text-decoration: none; }
+#site-footer small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; line-height: 1.5; text-align: right; }
+.rb-public-page { min-height: 100dvh; }
+html body .rb-public-page > main.nc-candidate {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 40px) clamp(20px, 4vw, 36px) 64px;
+}
+html body .rb-auth-page > main.nc-candidate.nc-auth {
+  max-width: 520px;
+  margin: 24px auto 48px;
+  padding: 0 20px;
+}
+@media (max-width: 760px) {
+  #site-header .rb-public-nav-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; padding: 10px 16px 8px; }
+  #site-header .rb-public-nav-links { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 4px 10px; justify-content: center; }
+  #site-header .rb-public-actions { grid-column: 2; grid-row: 1; gap: 10px; }
+  #site-header .rb-public-nav-links > a { min-height: 38px; padding: 7px 10px; font-size: 12px; }
+  #site-header .rb-public-brand .rb-logo-flat,
+  #site-header .rb-public-brand .rb-logo-flat img { width: 120px; }
+  #site-header .rb-language-trigger { min-width: 52px; }
+  #site-footer .rb-site-footer-inner { min-height: 76px; padding: 16px; }
+  #site-footer small { font-size: 11px; }
+}

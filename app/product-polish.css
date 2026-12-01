@@ -1,0 +1,80 @@
+html[data-platform-theme="modern"] .rb-workspace-links,
+html[data-platform-theme="modern"] .rb-workspace-footer { display:flex; flex-direction:row; align-items:center; flex-wrap:wrap; gap:8px 20px; min-width:0; }
+html[data-platform-theme="modern"] .rb-workspace-links a,
+html[data-platform-theme="modern"] .rb-workspace-footer a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; color:var(--rb-green, #1179be); text-decoration:none; white-space:nowrap; }
+html[data-platform-theme="modern"] .rb-workspace-footer { margin-top:40px; padding:20px 0; border-top:1px solid var(--rb-border, #dce0d8); }
+html[data-platform-theme="modern"] .nc-admin-header > .rb-workspace-links,
+html[data-platform-theme="modern"] :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > .rb-workspace-links { justify-content:center; }
+html[data-platform-theme="modern"] .nc-opp-cards article[id] { scroll-margin-top:160px; }
+
+@media(max-width:720px) {
+  html[data-platform-theme="modern"] .nc-nav > .rb-workspace-links { order:3; width:100%; gap:6px 22px; border-top:1px solid var(--rb-border, #e4e4dd); padding-top:6px; }
+  html[data-platform-theme="modern"] .nc-admin-header > .rb-workspace-links,
+  html[data-platform-theme="modern"] :is(.nc-workspace-portal, .nc-workspace-admin) > .nc-admin-header > .rb-workspace-links { order:3; width:100%; justify-content:flex-start; }
+  html[data-platform-theme="modern"] .rb-workspace-links a { white-space:normal; }
+}
+
+/* BrandLogo crop and fallback lockup in PublicNav */
+.rb-public-brand .nc-logo-crop {
+  display: block;
+  width: 96px;
+  height: 68px;
+  max-width: none;
+  overflow: hidden;
+  position: relative;
+  flex: none;
+  border-radius: 8px;
+}
+.rb-public-brand .nc-logo-crop img {
+  width: 192px;
+  max-width: none;
+  height: auto;
+  position: absolute;
+  left: -48px;
+  top: -58px;
+  object-fit: unset;
+}
+.rb-public-brand .nc-brand-fallback {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 16rem;
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  color: inherit;
+}
+.rb-public-brand .nc-brand-lockup {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.rb-account-avatar:focus-visible,
+.rb-account-login:focus-visible,
+.rb-public-account:focus-visible {
+  outline: 3px solid var(--rb-green, #1179be);
+  outline-offset: 3px;
+}
+
+html[data-platform-theme="modern"] .rb-workspace-links a[aria-current="page"],
+html[data-platform-theme="modern"] .rb-workspace-footer a[aria-current="page"] {
+  color: var(--rb-ink, #1f2a22);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 360px) {
+  html[data-platform-theme="modern"] .rb-workspace-links,
+  html[data-platform-theme="modern"] .rb-workspace-footer {
+    gap: 4px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-account-avatar,
+  .rb-account-login,
+  .rb-public-account {
+    transition: none;
+  }
+}
