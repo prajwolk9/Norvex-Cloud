@@ -29,29 +29,53 @@ function Avatar({ gender }: { gender?: "male" | "female" }) {
   );
 }
 
+// Seconds each card takes to travel past; higher is slower.
+const SECONDS_PER_CARD = 11;
+
 export default function Testimonials() {
   const { language } = useSiteLanguage("en");
   const zh = language === "zh";
   const t = (v?: L) => (v ? (zh && v.zh ? v.zh : v.en) : "");
   const items = pages.testimonials.items as Testimonial[];
-  if (items.length === 0) return null;
+  const n = items.length;
+  if (n === 0) return null;
+
+  // Repeat a few testimonials so one group is always wider than the screen, however many there are.
+  const reps = Math.max(1, Math.ceil(6 / n));
+  const group = Array.from({ length: reps }, () => items).flat();
+  const duration = group.length * SECONDS_PER_CARD;
+
+  const renderGroup = (hidden: boolean) => (
+    <ul className="tm-group" aria-hidden={hidden || undefined}>
+      {group.map((i, k) => (
+        <li className="tm-item" key={`${i.name}-${k}`}>
+          <figure>
+            <blockquote className={`tm-bubble ${i.gender === "female" ? "is-female" : "is-male"}`}>
+              <span className="tm-q" aria-hidden="true">“</span>
+              {t(i.quote)}
+            </blockquote>
+            <figcaption className={`tm-person ${i.gender === "female" ? "is-female" : "is-male"}`}>
+              <Avatar gender={i.gender} />
+              <span><strong>{i.name}</strong>{i.role ? <small>{t(i.role)}</small> : null}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <section className="about-section" id="testimonials" style={{ scrollMarginTop: 96 }}>
       <h2>{zh ? pages.testimonials.title.zh : pages.testimonials.title.en}</h2>
       <p className="about-lead">{zh ? pages.testimonials.intro.zh : pages.testimonials.intro.en}</p>
-      <div className="tm-grid">
-        {items.map((i) => (
-          <figure className="tm-card" key={i.name}>
-            <span className="tm-mark" aria-hidden="true">“</span>
-            <blockquote>{t(i.quote)}</blockquote>
-            <figcaption>
-              <Avatar gender={i.gender} />
-              <span><strong>{i.name}</strong>{i.role ? <small>{t(i.role)}</small> : null}</span>
-            </figcaption>
-          </figure>
-        ))}
+
+      <div className="tm-marquee" role="region" aria-label={zh ? "用户评价" : "Testimonials"}>
+        <div className="tm-lane" style={{ animationDuration: `${duration}s` }}>
+          {renderGroup(false)}
+          {renderGroup(true)}
+        </div>
       </div>
+
       <p className="tm-note" style={{ marginTop: 16 }}>
         {zh ? "个人经历因人而异，不保证收入。" : "Individual experiences vary. Earnings are not guaranteed, and payment follows each project's work, quality check and payment cycle."}{" "}
         <a href="/how-it-works">{zh ? "了解工作流程" : "See how it works"}</a>

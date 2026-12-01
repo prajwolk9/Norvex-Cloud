@@ -13,3 +13,32 @@
 .tm-card figcaption small { font-size: 14px; color: #1179be; font-weight: 600; }
 .tm-note { margin: 0; color: #5a6a8c; font-size: 14px; line-height: 1.6; }
 .tm-note a { color: #1179be; font-weight: 700; }
+
+/* Testimonial marquee: cards glide past continuously, pausing on hover */
+.about-wrap > * { min-width: 0; }
+.tm-marquee { width: 100%; max-width: 100%; contain: paint; overflow: hidden; padding: 8px 0 12px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.tm-lane { display: flex; width: max-content; animation: tm-scroll linear infinite; will-change: transform; }
+.tm-marquee:hover .tm-lane, .tm-marquee:focus-within .tm-lane { animation-play-state: paused; }
+.tm-group { display: flex; gap: 28px; padding: 0 28px 0 0; margin: 0; list-style: none; }
+.tm-item { width: clamp(280px, 82vw, 400px); flex: none; display: flex; }
+.tm-item figure { margin: 0; display: flex; flex-direction: column; width: 100%; }
+.tm-bubble { position: relative; flex: 1; margin: 0; padding: 40px 28px 28px; border-radius: 6px 22px 22px 22px; color: #fff; font-size: 15.5px; line-height: 1.7; background: linear-gradient(135deg, #0f4a80 0%, #1179be 100%); box-shadow: 0 14px 30px rgba(11, 27, 70, .18); }
+.tm-q { position: absolute; top: 6px; left: 20px; font: 700 64px/1 Georgia, serif; color: #7fd6ff; opacity: .9; }
+.tm-person { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding-left: 6px; }
+.tm-person span { display: grid; gap: 2px; }
+.tm-person strong { font-size: 17px; color: #0b1b46; }
+.tm-person small { font-size: 14px; color: #1179be; font-weight: 600; }
+.tm-avatar { width: 56px; height: 56px; flex: none; border-radius: 50%; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #c4d9ee; }
+@keyframes tm-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tm-lane { animation: none; }
+  .tm-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .tm-group[aria-hidden="true"] { display: none; }
+}
+
+/* Gender-coloured testimonial cards */
+.tm-bubble.is-male { background: linear-gradient(135deg, #0a2a66 0%, #1179be 100%); box-shadow: 0 14px 30px rgba(17, 121, 190, .28); }
+.tm-bubble.is-male .tm-q { color: #7fd6ff; }
+.tm-bubble.is-female { background: linear-gradient(135deg, #9d174d 0%, #e0409a 100%); box-shadow: 0 14px 30px rgba(224, 64, 154, .28); }
+.tm-bubble.is-female .tm-q { color: #ffd1e6; }
+.tm-person.is-female small { color: #be185d; }
