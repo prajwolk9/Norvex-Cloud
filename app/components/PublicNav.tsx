@@ -36,12 +36,13 @@ export default function PublicNav({ variant = "talent", accountControl, workspac
         { href: "/how-it-works", label: zh ? "工作流程" : "How it works" },
         { href: "/about", label: zh ? "关于我们" : "About" },
         { href: "/blog", label: zh ? "博客" : "Blog" },
+        { href: "/contact", label: zh ? "联系我们" : "Contact" },
         { href: workspace, label: workspaceUser ? workspaceRoleLabel(workspaceUser.role, language) : zh ? "人员中心" : "My workspace" },
       ];
 
   const isItemActive = (href: string) => {
     if (!pathname) return false;
-    if (["/opportunities", "/how-it-works", "/about", "/blog"].includes(href) && pathname.startsWith(href)) return true;
+    if (["/opportunities", "/how-it-works", "/about", "/blog", "/contact"].includes(href) && pathname.startsWith(href)) return true;
     if ((href === "/portal" || href === "/admin") && pathname.startsWith(href)) return true;
     if ((href === "/talent" || href === talent) && (pathname === "/talent" || (pathname === "/" && variant === "talent"))) return true;
     if ((href === "/" || href === company) && pathname === "/" && variant === "company") return true;

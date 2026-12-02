@@ -190,7 +190,7 @@ export async function handleAuth(request: Request, action: string): Promise<Resp
           db.prepare('INSERT INTO users VALUES(?,?,?,?,?,?,?)').run(userId, name, email, hashPassword(password), 'candidate', 1, now());
         }
         const source = typeof body.source === 'string' ? body.source.trim().replace(/[^a-zA-Z0-9 _.:/-]/g, '').slice(0, 100) : '';
-        audit(userId, 'auth.register', userId, { source: source || 'direct', consent: true, method: 'email_code' });
+        audit(userId, 'auth.register', userId, { source: source || 'direct', consent: true, method: 'email_code', ...(body.policiesAccepted === true ? { policiesAccepted: '2026-09' } : {}) });
         db.prepare('DELETE FROM email_codes WHERE email=?').run(email);
         return userId;
       });

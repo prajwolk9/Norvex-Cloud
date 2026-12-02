@@ -50,6 +50,7 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [consent, setConsent] = useState(false);
+  const [policiesRead, setPoliciesRead] = useState(false);
   const [completedVerification, setCompletedVerification] = useState<string | null>(null);
   const [completedReset, setCompletedReset] = useState<string | null>(null);
   const [codeSent, setCodeSent] = useState(false);
@@ -131,7 +132,7 @@ function LoginForm() {
         setMessage(r.message);
         setPreviewCode(r.previewCode || "");
       } else if (mode === "register") {
-        await api<{ user: User }>("/auth/verify-code", { name, email, password, code, consent, source });
+        await api<{ user: User }>("/auth/verify-code", { name, email, password, code, consent, policiesAccepted: policiesRead, source });
         let destination = returnTo;
         try {
           destination = destination || safeReturnPath(sessionStorage.getItem("talent-return-to"));
@@ -376,6 +377,18 @@ function LoginForm() {
                       "I agree to the processing of my profile, assessment answers, and uploaded files for talent evaluation and project matching. Joining does not guarantee work, a project, or income.",
                       "我同意为人才评估与项目匹配而处理我的档案、测评答案和上传文件。加入不保证工作、项目或收入。"
                     )}
+                  </span>
+                </label>
+              )}
+
+              {!verify && !reset && mode === "register" && (
+                <label className="nc-check">
+                  <input required type="checkbox" checked={policiesRead} onChange={(e) => setPoliciesRead(e.target.checked)} />
+                  <span>
+                    {t("I have read and agree to the ", "我已阅读并同意")}
+                    <a href="/policies" target="_blank" rel="noopener noreferrer">{t("Contributor Policy", "贡献者政策")}</a>
+                    {t(" and the ", "和")}
+                    <a href="/code-of-conduct" target="_blank" rel="noopener noreferrer">{t("Code of Conduct", "行为准则")}</a>.
                   </span>
                 </label>
               )}

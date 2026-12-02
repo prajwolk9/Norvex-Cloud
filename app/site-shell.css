@@ -238,6 +238,11 @@ html body .rb-auth-page > main.nc-candidate.nc-auth {
   margin: 24px auto 48px;
   padding: 0 20px;
 }
+@media (max-width: 1180px) and (min-width: 761px) {
+  #site-header .rb-public-nav-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+  #site-header .rb-public-nav-links { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 4px 14px; }
+  #site-header .rb-public-actions { grid-column: 2; grid-row: 1; }
+}
 @media (max-width: 760px) {
   #site-header .rb-public-nav-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; padding: 10px 16px 8px; }
   #site-header .rb-public-nav-links { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; gap: 4px 10px; justify-content: center; }
