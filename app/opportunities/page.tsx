@@ -35,6 +35,20 @@ export default function OpportunitiesPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [applyError, setApplyError] = useState("");
   const focusedOpportunity = useRef("");
+  const [detail, setDetail] = useState<Opportunity | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  // Open or close the native dialog, and stop the page behind it from scrolling.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (detail && !dialog.open) dialog.showModal();
+    if (!detail && dialog.open) dialog.close();
+    document.body.style.overflow = detail ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [detail]);
 
   useEffect(() => {
     if (list.state !== "ready") return;
@@ -145,6 +159,33 @@ export default function OpportunitiesPage() {
       ? new Map(dash.data.applications.map((a) => [a.opportunityId, a]))
       : new Map<string, MyApplication>();
   const hasApplied = applications.size > 0;
+
+  function metaList(o: Opportunity) {
+    return (
+        <dl className="nc-opp-meta">
+          <div>
+            <dt>{t("Skill", "技能")}</dt>
+            <dd>{skillLabel(o.skill, language)}</dd>
+          </div>
+          <div>
+            <dt>{t("Location", "地点")}</dt>
+            <dd>{o.location}</dd>
+          </div>
+          <div>
+            <dt>{t("Languages", "语言")}</dt>
+            <dd>{o.languages}</dd>
+          </div>
+          <div>
+            <dt>{t("Commitment", "投入")}</dt>
+            <dd>{o.commitment}</dd>
+          </div>
+          <div>
+            <dt>{t("Compensation", "报酬说明")}</dt>
+            <dd>{o.compensation}</dd>
+          </div>
+        </dl>
+    );
+  }
 
   function controls(o: Opportunity) {
     if (o.status !== "open")
@@ -358,37 +399,10 @@ export default function OpportunitiesPage() {
                     <span className={"nc-stage nc-stage--" + stageKey(o)}>{stageLabels[stageKey(o)] ?? stageKey(o)}</span>
                     <h2>{o.title}</h2>
                     <p className="nc-prewrap">{o.summary}</p>
-                    <dl className="nc-opp-meta">
-                      <div>
-                        <dt>{t("Skill", "技能")}</dt>
-                        <dd>{skillLabel(o.skill, language)}</dd>
-                      </div>
-                      <div>
-                        <dt>{t("Location", "地点")}</dt>
-                        <dd>{o.location}</dd>
-                      </div>
-                      <div>
-                        <dt>{t("Languages", "语言")}</dt>
-                        <dd>{o.languages}</dd>
-                      </div>
-                      <div>
-                        <dt>{t("Commitment", "投入")}</dt>
-                        <dd>{o.commitment}</dd>
-                      </div>
-                      <div>
-                        <dt>{t("Compensation", "报酬说明")}</dt>
-                        <dd>{o.compensation}</dd>
-                      </div>
-                    </dl>
-                    <details>
-                      <summary>{t("View details", "查看详情")}</summary>
-                      <div className="nc-opp-body">
-                        <h3>{t("Description", "描述")}</h3>
-                        <p className="nc-prewrap">{o.description}</p>
-                        <h3>{t("Requirements", "要求")}</h3>
-                        <p className="nc-prewrap">{o.requirements}</p>
-                      </div>
-                    </details>
+                    {metaList(o)}
+                    <button type="button" className="nc-detail-btn" onClick={() => setDetail(o)}>
+                      {t("View details", "查看详情")} →
+                    </button>
                     <div className="nc-apply-row">{controls(o)}</div>
                   </article>
                 ))}
@@ -396,6 +410,44 @@ export default function OpportunitiesPage() {
             </>
           )
         ) : null}
+
+        <dialog
+          ref={dialogRef}
+          className="nc-modal"
+          aria-labelledby="nc-modal-title"
+          onClose={() => setDetail(null)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setDetail(null);
+          }}
+        >
+          {detail ? (
+            <>
+              <header className="nc-modal-head">
+                <div>
+                  <span className={"nc-stage nc-stage--" + stageKey(detail)}>{stageLabels[stageKey(detail)] ?? stageKey(detail)}</span>
+                  <h2 id="nc-modal-title">{detail.title}</h2>
+                </div>
+                <button type="button" className="nc-modal-close" autoFocus aria-label={t("Close", "关闭")} onClick={() => setDetail(null)}>
+                  ×
+                </button>
+              </header>
+              <div className="nc-modal-body">
+                <p className="nc-prewrap nc-modal-summary">{detail.summary}</p>
+                {metaList(detail)}
+                <h3>{t("Description", "描述")}</h3>
+                <p className="nc-prewrap">{detail.description}</p>
+                <h3>{t("Requirements", "要求")}</h3>
+                <p className="nc-prewrap">{detail.requirements}</p>
+              </div>
+              <footer className="nc-modal-foot">
+                <div className="nc-apply-row">{controls(detail)}</div>
+                <button type="button" className="nc-button nc-button-secondary" onClick={() => setDetail(null)}>
+                  {t("Close", "关闭")}
+                </button>
+              </footer>
+            </>
+          ) : null}
+        </dialog>
       </main>
       <SiteFooter />
     </div>

@@ -42,3 +42,25 @@
 .nc-opportunities .nc-stage--on_hold { background: #fde4e4; color: #9b2c2c; }
 .nc-opportunities .nc-stage--completed, .nc-opportunities .nc-stage--closed { background: #e6ecf5; color: #3d4f73; }
 .nc-opportunities .nc-stage-note { color: #5a6a8c; }
+
+/* "View details" button and the details dialog */
+.nc-opportunities .nc-detail-btn { margin-top: 4px; min-height: 44px; padding: 0; border: 0; background: none; color: #1179be; font: inherit; font-weight: 700; cursor: pointer; }
+.nc-opportunities .nc-detail-btn:hover { text-decoration: underline; }
+.nc-modal { width: min(740px, calc(100vw - 32px)); max-height: calc(100vh - 48px); margin: auto; padding: 0; border: 0; border-radius: 24px; background: #fff; color: #16224a; box-shadow: 0 30px 80px rgba(11, 27, 70, .35); overflow: hidden; }
+.nc-modal[open] { display: flex; flex-direction: column; animation: nc-modal-in .22s ease-out; }
+.nc-modal::backdrop { background: rgba(11, 27, 70, .6); backdrop-filter: blur(3px); }
+.nc-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 28px 16px; border-bottom: 1px solid #e6ecf6; }
+.nc-modal-head h2 { margin: 0; font-size: clamp(20px, 3vw, 26px); line-height: 1.25; }
+.nc-modal-close { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #eef3fa; color: #16224a; font-size: 26px; line-height: 1; cursor: pointer; }
+.nc-modal-close:hover { background: #dde7f5; }
+.nc-modal-body { padding: 8px 28px 20px; overflow-y: auto; }
+.nc-modal-body h3 { margin: 22px 0 6px; font-size: 17px; }
+.nc-modal-body p { line-height: 1.7; }
+.nc-modal-summary { color: #5a6a8c; margin: 12px 0 0; }
+.nc-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 28px 22px; border-top: 1px solid #e6ecf6; background: #f8fafd; }
+.nc-modal-foot .nc-apply-row { margin: 0; }
+@keyframes nc-modal-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) { .nc-modal { max-height: calc(100vh - 24px); border-radius: 20px; } .nc-modal-head, .nc-modal-body, .nc-modal-foot { padding-left: 18px; padding-right: 18px; } .nc-modal-foot > * { width: 100%; justify-content: center; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .nc-modal[open] { animation: none; } }
+.nc-modal .nc-opp-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .nc-modal .nc-opp-meta { grid-template-columns: 1fr; } }
