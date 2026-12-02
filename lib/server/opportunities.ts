@@ -1,4 +1,4 @@
-import type { Opportunity, OpportunityApplication, MyApplication, Profile, Role, User } from '../types';
+import type { Opportunity, OpportunityPhase, OpportunityApplication, MyApplication, Profile, Role, User } from '../types';
 import { getDb, transaction, id, now, audit } from './store';
 import { hasCurrentSessionAccess } from './auth';
 
@@ -29,6 +29,8 @@ async function body(request: Request): Promise<Record<string, unknown>> {
 }
 function validate(data: Record<string, unknown>): Omit<Opportunity, 'id' | 'createdAt' | 'updatedAt' | 'status'> & { status?: Opportunity['status'] } {
   const status = data.status;
+  const phase = data.phase;
+  if (phase !== undefined && phase !== '' && phase !== 'upcoming' && phase !== 'ongoing' && phase !== 'on_hold' && phase !== 'completed') fail(400, 'Invalid stage.');
   if (status !== undefined && status !== 'draft' && status !== 'open' && status !== 'closed') fail(400, 'Invalid status.');
   // Only allowlisted fields are read, so prototype-pollution style keys are ignored.
   return {
@@ -43,6 +45,8 @@ function validate(data: Record<string, unknown>): Omit<Opportunity, 'id' | 'crea
     compensation: field(data.compensation, 'compensation', 1000),
     // Omit status entirely when absent so PATCH merges preserve the current value.
     ...(status === undefined ? {} : { status }),
+    // Optional display stage; omitted keeps the current value, an empty string clears it.
+    ...(phase === undefined ? {} : { phase: phase === '' ? undefined : (phase as OpportunityPhase) }),
   };
 }
 function myApplication(row: { id: string; created_at: string; opportunity_id: string }, o: Opportunity): MyApplication {
@@ -62,14 +66,19 @@ export async function handleOpportunities(request: Request, path: string[], user
       return operation();
     });
     if (path[0] === 'opportunities' && path.length === 1 && method === 'GET') {
-      if (!user) fail(401, 'Sign in to view current opportunities.');
       const list = getDb().prepare('SELECT data FROM opportunities').all().map(r => json<Opportunity>(r)!)
         .filter(o => o.status === 'open')
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       return Response.json({ opportunities: list });
     }
+    if (path[0] === 'opportunities' && path.length === 2 && path[1] === 'all' && method === 'GET') {
+      // Public project showcase: open projects plus closed (on hold or completed) ones, never drafts.
+      const list = getDb().prepare('SELECT data FROM opportunities').all().map(r => json<Opportunity>(r)!)
+        .filter(o => o.status === 'open' || o.status === 'closed')
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      return Response.json({ opportunities: list });
+    }
     if (path[0] === 'opportunities' && path.length === 2 && method === 'GET') {
-      if (!user) fail(401, 'Sign in to view current opportunities.');
       const o = opportunity(path[1]);
       if (o.status !== 'open') fail(404, 'Opportunity not found.');
       return Response.json({ opportunity: o });
@@ -126,7 +135,7 @@ export async function handleOpportunities(request: Request, path: string[], user
         const updated = write(user, () => {
           const current = opportunity(path[2]);
           const next: Opportunity = { ...current, ...v };
-          const changed = (['title', 'summary', 'description', 'requirements', 'skill', 'location', 'languages', 'commitment', 'compensation', 'status'] as const).some(k => next[k] !== current[k]);
+          const changed = (['title', 'summary', 'description', 'requirements', 'skill', 'location', 'languages', 'commitment', 'compensation', 'status', 'phase'] as const).some(k => next[k] !== current[k]);
           if (!changed) return current;
           next.updatedAt = now();
           getDb().prepare('UPDATE opportunities SET data=? WHERE id=?').run(JSON.stringify(next), next.id);

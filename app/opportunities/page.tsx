@@ -15,6 +15,7 @@ import LoadingState from "@/app/components/LoadingState";
 import { useSiteLanguage } from "../useSiteLanguage";
 import "../candidate.css";
 import "../public-pages.css";
+import "./opportunities-meta.css";
 
 type Loaded<T> = { state: "loading" } | { state: "ready"; data: T } | { state: "error" } | { state: "idle" };
 
@@ -30,6 +31,7 @@ export default function OpportunitiesPage() {
   const [dash, setDash] = useState<Loaded<DashboardResponse>>({ state: "idle" });
   const [query, setQuery] = useState("");
   const [skill, setSkill] = useState("");
+  const [stage, setStage] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [applyError, setApplyError] = useState("");
   const focusedOpportunity = useRef("");
@@ -51,18 +53,14 @@ export default function OpportunitiesPage() {
   // Load opportunities when session confirms a signed-in user without calling setState synchronously in effect body
   useEffect(() => {
     let active = true;
-    if (sessionStatus === "ready" && user) {
-      api<{ opportunities: Opportunity[] }>("/opportunities")
+    if (sessionStatus === "ready") {
+      api<{ opportunities: Opportunity[] }>("/opportunities/all")
         .then((r) => {
           if (active) setList({ state: "ready", data: r.opportunities });
         })
         .catch(() => {
           if (active) setList({ state: "error" });
         });
-    } else if (sessionStatus === "ready" && !user) {
-      queueMicrotask(() => {
-        if (active) setList({ state: "idle" });
-      });
     }
     return () => {
       active = false;
@@ -92,7 +90,7 @@ export default function OpportunitiesPage() {
 
   const refreshList = useCallback(() => {
     setList({ state: "loading" });
-    api<{ opportunities: Opportunity[] }>("/opportunities")
+    api<{ opportunities: Opportunity[] }>("/opportunities/all")
       .then((r) => setList({ state: "ready", data: r.opportunities }))
       .catch(() => setList({ state: "error" }));
   }, []);
@@ -121,13 +119,26 @@ export default function OpportunitiesPage() {
       });
   }
 
-  const opportunities = list.state === "ready" ? list.data : [];
+  const stageLabels: Record<string, string> = {
+    ongoing: t("Ongoing", "进行中"),
+    upcoming: t("Upcoming", "即将开始"),
+    on_hold: t("On hold", "暂停中"),
+    completed: t("Completed", "已完成"),
+    open: t("Open", "开放中"),
+    closed: t("Closed", "已关闭"),
+  };
+  const stageOrder: Record<string, number> = { ongoing: 0, open: 0, upcoming: 1, on_hold: 2, completed: 3, closed: 3 };
+  const stageKey = (o: Opportunity) => o.phase ?? o.status;
+  const opportunities = (list.state === "ready" ? [...list.data] : []).sort(
+    (a, b) => (stageOrder[stageKey(a)] ?? 3) - (stageOrder[stageKey(b)] ?? 3)
+  );
   const skills = Array.from(new Set(opportunities.map((o) => o.skill))).sort();
   const needle = query.trim().toLowerCase();
   const filtered = opportunities.filter(
     (o) =>
       (!needle || `${o.title} ${o.summary} ${o.location}`.toLowerCase().includes(needle)) &&
-      (!skill || o.skill === skill)
+      (!skill || o.skill === skill) &&
+      (!stage || stageKey(o) === stage)
   );
   const applications =
     dash.state === "ready"
@@ -136,6 +147,16 @@ export default function OpportunitiesPage() {
   const hasApplied = applications.size > 0;
 
   function controls(o: Opportunity) {
+    if (o.status !== "open")
+      return (
+        <small className="nc-stage-note">
+          {stageKey(o) === "on_hold"
+            ? t("This project is on hold and not accepting applications right now.", "该项目目前暂停，暂不接受报名。")
+            : stageKey(o) === "completed"
+              ? t("This project has been completed.", "该项目已完成。")
+              : t("This project is not accepting applications.", "该项目暂不接受报名。")}
+        </small>
+      );
     if (sessionStatus === "loading") return <small>{t("Loading…", "加载中…")}</small>;
     if (sessionStatus === "error")
       return (
@@ -214,11 +235,11 @@ export default function OpportunitiesPage() {
       <main className="nc-candidate nc-opportunities rb-opportunities-container">
         <section className="nc-hero">
           <p className="nc-eyebrow">{t("Recruitment", "项目招募")}</p>
-          <h1>{t("Open opportunities", "招募机会")}</h1>
+          <h1>{t("Our projects", "我们的项目")}</h1>
           <p>
             {t(
-              "Apply for data collection and annotation opportunities. Candidates complete training and assessment before matching, and submitting interest is not a guarantee of work.",
-              "申请数据采集与标注项目机会。候选人需先完成培训与测评，再进入匹配；提交报名意向不代表保证获得工作。"
+              "Browse our current, upcoming and past data collection and annotation projects. To join a project, candidates complete training and a trial task first.",
+              "浏览我们当前、即将开始和已完成的数据采集与标注项目。加入项目前，候选人需先完成培训和试做任务。"
             )}
           </p>
           {hasApplied ? (
@@ -254,29 +275,8 @@ export default function OpportunitiesPage() {
           </section>
         ) : null}
 
-        {/* Confirmed anonymous state: only then show sign-in requirement */}
-        {sessionStatus === "ready" && !user ? (
-          <section className="nc-card nc-note">
-            <h2>{t("Sign in to view current opportunities", "登录后查看当前招募机会")}</h2>
-            <p>
-              {t(
-                "Open roles and project details are available to registered talent. Sign in or create an account to continue.",
-                "招募职位与项目详情仅对已注册人才开放，请登录或创建账户后查看。"
-              )}
-            </p>
-            <div className="nc-actions">
-              <Link className="nc-button" href={"/login?returnTo=" + encodeURIComponent("/opportunities")}>
-                {t("Sign in", "登录")} ↗
-              </Link>
-              <Link className="nc-button nc-button-secondary" href={"/login?mode=register&returnTo=" + encodeURIComponent("/opportunities")}>
-                {t("Create an account", "创建账户")}
-              </Link>
-            </div>
-          </section>
-        ) : null}
-
-        {/* Signed-in user view */}
-        {sessionStatus === "ready" && user ? (
+        {/* Anyone can browse open opportunities; applying needs an account */}
+        {sessionStatus === "ready" ? (
           list.state === "loading" ? (
             <LoadingState embedded/>
           ) : list.state === "error" ? (
@@ -297,9 +297,9 @@ export default function OpportunitiesPage() {
               </p>
               <Link
                 className="nc-button"
-                href={user.role === "candidate" ? "/portal" : "/admin"}
+                href={user ? (user.role === "candidate" ? "/portal" : "/admin") : "/login?mode=register"}
               >
-                {t("Open your workspace", "进入工作台")} ↗
+                {user ? t("Open your workspace", "进入工作台") : t("Create an account", "创建账户")} ↗
               </Link>
             </section>
           ) : (
@@ -324,12 +324,20 @@ export default function OpportunitiesPage() {
                     </option>
                   ))}
                 </select>
-                {query || skill ? (
+                <select value={stage} aria-label={t("Filter by stage", "按阶段筛选")} onChange={(event) => setStage(event.target.value)}>
+                  <option value="">{t("All stages", "全部阶段")}</option>
+                  <option value="ongoing">{stageLabels.ongoing}</option>
+                  <option value="upcoming">{stageLabels.upcoming}</option>
+                  <option value="on_hold">{stageLabels.on_hold}</option>
+                  <option value="completed">{stageLabels.completed}</option>
+                </select>
+                {query || skill || stage ? (
                   <button
                     type="button"
                     onClick={() => {
                       setQuery("");
                       setSkill("");
+                      setStage("");
                     }}
                   >
                     {t("Clear", "清除")}
@@ -340,13 +348,14 @@ export default function OpportunitiesPage() {
               {filtered.length === 0 ? (
                 <div className="nc-card" role="status">
                   <p>{t("No opportunities match your filters.", "没有符合筛选条件的招募机会。")}</p>
-                  <button type="button" className="nc-button nc-button-secondary" onClick={()=>{setQuery("");setSkill("");}}>{t("Reset filters","重置筛选")}</button>
+                  <button type="button" className="nc-button nc-button-secondary" onClick={()=>{setQuery("");setSkill("");setStage("");}}>{t("Reset filters","重置筛选")}</button>
                 </div>
               ) : null}
 
               <div className="nc-opp-cards">
                 {filtered.map((o) => (
                   <article className="nc-card" key={o.id} id={"opportunity-" + o.id}>
+                    <span className={"nc-stage nc-stage--" + stageKey(o)}>{stageLabels[stageKey(o)] ?? stageKey(o)}</span>
                     <h2>{o.title}</h2>
                     <p className="nc-prewrap">{o.summary}</p>
                     <dl className="nc-opp-meta">

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api } from "@/lib/client";
-import type { Profile, Qualification } from "@/lib/types";
+import type { OpportunityPhase, Profile, Qualification } from "@/lib/types";
 import { skillLabel, statusLabel, systemText } from "@/lib/presentation";
 import { useSiteLanguage } from "../useSiteLanguage";
 import "../recruitment-panel.css";
@@ -17,12 +17,12 @@ import {
 
 type Person = { id:string; name:string; email:string; role:string; emailVerified:boolean; profile:Profile|null; qualifications:Qualification[] };
 type Status = "draft"|"open"|"closed";
-type Opportunity = { id:string; title:string; summary:string; description:string; requirements:string; skill:string; location:string; languages:string; commitment:string; compensation:string; status:Status; createdAt:string; updatedAt:string };
+type Opportunity = { id:string; title:string; summary:string; description:string; requirements:string; skill:string; location:string; languages:string; commitment:string; compensation:string; status:Status; phase?:OpportunityPhase; createdAt:string; updatedAt:string };
 type Application = { id:string; userId:string; opportunityId:string; createdAt:string };
-type FormState = { title:string; summary:string; description:string; requirements:string; skill:string; location:string; languages:string; commitment:string; compensation:string; status:Status };
+type FormState = { title:string; summary:string; description:string; requirements:string; skill:string; location:string; languages:string; commitment:string; compensation:string; status:Status; phase:string };
 
-const emptyForm = ():FormState => ({title:"",summary:"",description:"",requirements:"",skill:"",location:"",languages:"",commitment:"",compensation:"",status:"draft"});
-const toForm = (o:Opportunity):FormState => ({title:o.title,summary:o.summary,description:o.description,requirements:o.requirements,skill:o.skill,location:o.location,languages:o.languages,commitment:o.commitment,compensation:o.compensation,status:o.status});
+const emptyForm = ():FormState => ({title:"",summary:"",description:"",requirements:"",skill:"",location:"",languages:"",commitment:"",compensation:"",status:"draft",phase:""});
+const toForm = (o:Opportunity):FormState => ({title:o.title,summary:o.summary,description:o.description,requirements:o.requirements,skill:o.skill,location:o.location,languages:o.languages,commitment:o.commitment,compensation:o.compensation,status:o.status,phase:o.phase??""});
 const sameForm = (a:FormState,b:FormState) => Object.keys(a).every(k=>a[k as keyof FormState]===b[k as keyof FormState]);
 const limits:Record<string,number> = {title:180,summary:500,description:6000,requirements:6000,skill:100,location:200,languages:200,commitment:500,compensation:1000};
 
@@ -255,6 +255,16 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
                 : <input required maxLength={limits[field]} value={form[field]} onChange={e=>set(field,e.target.value)}/>}
             </label>
           ))}
+          <label className="rbp-field">
+            <span>{t("Stage (shown on the public page)","阶段（在公开页面显示）")}</span>
+            <select value={form.phase} onChange={e=>set("phase",e.target.value)}>
+              <option value="">{t("Not set","未设置")}</option>
+              <option value="upcoming">{t("Upcoming","即将开始")}</option>
+              <option value="ongoing">{t("Ongoing","进行中")}</option>
+              <option value="on_hold">{t("On hold","暂停中")}</option>
+              <option value="completed">{t("Completed","已完成")}</option>
+            </select>
+          </label>
           <label className="rbp-field">
             <span>{t("Status","状态")}</span>
             <select value={form.status} onChange={e=>set("status",e.target.value)}>

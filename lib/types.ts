@@ -89,7 +89,8 @@ export interface Project {id:string;title:string;description:string;skill:string
 export interface Invitation {id:string;userId?:string;projectId:string;projectTitle:string;description:string;incentive:string;skill:string;trialAssessmentId:string;status:'invited'|'accepted'|'declined'|'qualified'|'needs_improvement';directAssigned?:boolean;assignedBy?:string;simulationResult?:true;createdAt:string;projectStatus?:'open'|'closed';trialMaxAttempts?:number;trialPublished?:boolean}
 export interface Notification {id:string;message:string;createdAt:string}
 export type OpportunityStatus = 'draft' | 'open' | 'closed';
-export interface Opportunity {id:string;title:string;summary:string;description:string;requirements:string;skill:string;location:string;languages:string;commitment:string;compensation:string;status:OpportunityStatus;createdAt:string;updatedAt:string}
+export type OpportunityPhase = 'upcoming' | 'ongoing' | 'on_hold' | 'completed';
+export interface Opportunity {id:string;title:string;summary:string;description:string;requirements:string;skill:string;location:string;languages:string;commitment:string;compensation:string;status:OpportunityStatus;phase?:OpportunityPhase;createdAt:string;updatedAt:string}
 export interface OpportunityApplication {id:string;userId:string;opportunityId:string;createdAt:string}
 export interface MyApplication {id:string;opportunityId:string;title:string;skill:string;opportunityStatus:OpportunityStatus;createdAt:string}
 export interface MeResponse {user:User|null;brand:Brand;development:boolean}

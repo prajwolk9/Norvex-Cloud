@@ -1,0 +1,44 @@
+/* Project details block: label above value, in tidy columns. */
+.nc-opportunities .nc-opp-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px 28px;
+  margin: 18px 0 20px;
+  padding: 18px 20px;
+}
+.nc-opportunities .nc-opp-meta > div {
+  display: grid;
+  gap: 4px;
+  align-items: start;
+  align-content: start;
+  min-width: 0;
+}
+.nc-opportunities .nc-opp-meta dt {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1179be;
+}
+.nc-opportunities .nc-opp-meta dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #16224a;
+  overflow-wrap: anywhere;
+}
+/* Longer entries (commitment, compensation) get the full width, with a divider above. */
+.nc-opportunities .nc-opp-meta > div:nth-child(n + 4) {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid #dde5f2;
+}
+
+/* Stage badge on each project card */
+.nc-opportunities .nc-stage { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.nc-opportunities .nc-stage--ongoing, .nc-opportunities .nc-stage--open { background: #dcf7ec; color: #0b6b4a; }
+.nc-opportunities .nc-stage--upcoming { background: #fff1d6; color: #8a5a00; }
+.nc-opportunities .nc-stage--on_hold { background: #fde4e4; color: #9b2c2c; }
+.nc-opportunities .nc-stage--completed, .nc-opportunities .nc-stage--closed { background: #e6ecf5; color: #3d4f73; }
+.nc-opportunities .nc-stage-note { color: #5a6a8c; }
