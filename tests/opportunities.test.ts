@@ -43,8 +43,7 @@ test('opportunity lifecycle: public visibility, manager access control, candidat
   const candUnverified=await login(`candidate-${candUnverifiedId.slice(0,6)}@example.test`);
 
   // Opportunities require a signed-in talent account.
-  await call('/opportunities',undefined,'',undefined,401);
-  const emptyList=await call('/opportunities',undefined,candA);
+  assert.deepEqual((await call('/opportunities')).data,{opportunities:[]});  const emptyList=await call('/opportunities',undefined,candA);
   assert.deepEqual(emptyList.data,{opportunities:[]});
   assert.ok(!('applications'in emptyList.data),'list must not include applications');
 

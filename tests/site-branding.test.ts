@@ -24,7 +24,7 @@ test('site brand defaults match Norvex Cloud configuration', () => {
   assert.equal(brand.company, 'Norvex Cloud');
   assert.equal(brand.logoSrc, '/site/logo.jpg');
   assert.equal(brand.logoStyle, 'crop');
-  assert.equal(brand.supportEmail, 'support@norvexcloud.com');
+  assert.equal(brand.supportEmail, 'info@norvexcloud.com');
   assert.equal(resolveSiteHomeKind(), 'talent');
   assert.deepEqual(getSiteRedirects(), []);
 });
@@ -78,7 +78,7 @@ test('NC verification email renders Norvex Cloud branding and support address', 
     assert.match(mail.html, /Norvex/);
     assert.match(mail.html, /Cloud/);
     assert.match(mail.html, /#1179be/);
-    assert.match(mail.html, /support@norvexcloud\.com/);
+    assert.match(mail.html, /info@norvexcloud\.com/);
   } finally {
     saved.locale === undefined ? delete process.env.NC_DEFAULT_LOCALE : (process.env.NC_DEFAULT_LOCALE = saved.locale);
     saved.brand === undefined ? delete process.env.NC_BRAND_NAME : (process.env.NC_BRAND_NAME = saved.brand);
