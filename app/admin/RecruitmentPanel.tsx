@@ -1,11 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/lib/client";
 import type { OpportunityPhase, Profile, Qualification } from "@/lib/types";
 import { skillLabel, statusLabel, systemText } from "@/lib/presentation";
 import { useSiteLanguage } from "../useSiteLanguage";
 import "../recruitment-panel.css";
+import "./ratings.css";
+import {
+  RATING_CRITERIA,
+  matchesMinRating,
+  overallScore,
+  projectAverage,
+  summarizeRatings,
+  type MinRatingFilter,
+  type PerformanceSummary,
+  type ProjectRating,
+  type RatingCriterion,
+} from "@/lib/ratings";
 import {
   filterOpportunities,
   filterApplicants,
@@ -50,6 +62,23 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
   const [selectedJobId, setSelectedJobId] = useState("");
   const [applicantSearch, setApplicantSearch] = useState("");
   const [applicantQual, setApplicantQual] = useState<QualificationFilter>("all");
+  const [minRating, setMinRating] = useState<MinRatingFilter>("any");
+  const [sortByRating, setSortByRating] = useState(false);
+
+  // Contributor ratings (staff only)
+  const [ratings, setRatings] = useState<ProjectRating[]>([]);
+  const [ratingsError, setRatingsError] = useState("");
+  const [rateTarget, setRateTarget] = useState<{ userId:string; name:string; opportunityId:string; title:string } | null>(null);
+  const [scores, setScores] = useState<Record<RatingCriterion, number>>({ quality:0, accuracy:0, reliability:0, communication:0 });
+  const [ratingNote, setRatingNote] = useState("");
+  const [ratingError, setRatingError] = useState("");
+  const rateRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = rateRef.current;
+    if (!dialog) return;
+    if (rateTarget && !dialog.open) dialog.showModal();
+    if (!rateTarget && dialog.open) dialog.close();
+  }, [rateTarget]);
 
   useEffect(()=>{
     if(!dirty)return;
@@ -72,6 +101,12 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
         setJobs(data.opportunities);
         setApps(data.applications);
         setStale(false);
+        try {
+          const r = await api<{ratings:ProjectRating[]}>("/admin/ratings");
+          if (active) setRatings(r.ratings);
+        } catch (e) {
+          if (active) setRatingsError(e instanceof Error ? e.message : String(e));
+        }
       } catch (e) {
         if (active) setError(e instanceof Error ? e.message : String(e));
       }
@@ -174,6 +209,46 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
     finally { setBusy(false); }
   }
 
+  const ratingFor = (userId:string, opportunityId:string) => ratings.find(r => r.userId === userId && r.opportunityId === opportunityId);
+  function openRate(userId:string, name:string, job:Opportunity) {
+    const existing = ratingFor(userId, job.id);
+    setScores(existing
+      ? { quality:existing.quality, accuracy:existing.accuracy, reliability:existing.reliability, communication:existing.communication }
+      : { quality:0, accuracy:0, reliability:0, communication:0 });
+    setRatingNote(existing?.note ?? "");
+    setRatingError("");
+    setRateTarget({ userId, name, opportunityId:job.id, title:job.title });
+  }
+  async function saveRating() {
+    if (!rateTarget) return;
+    if (RATING_CRITERIA.some(k => scores[k] < 1)) { setRatingError(t("Please give a score from 1 to 5 for every criterion.","请为每一项评分（1 到 5）。")); return; }
+    setBusy(true); setRatingError("");
+    try {
+      const res = await api<{rating:ProjectRating}>(`/admin/ratings/${rateTarget.opportunityId}/${rateTarget.userId}`, { ...scores, note: ratingNote }, "PUT");
+      setRatings(list => [res.rating, ...list.filter(r => r.id !== res.rating.id)]);
+      setNotice(t("Rating saved.","评分已保存。"));
+      setRateTarget(null);
+    } catch (e) { setRatingError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+  async function removeRating() {
+    if (!rateTarget || !window.confirm(t("Remove this rating?","删除这条评分？"))) return;
+    setBusy(true); setRatingError("");
+    try {
+      await api(`/admin/ratings/${rateTarget.opportunityId}/${rateTarget.userId}`, undefined, "DELETE");
+      setRatings(list => list.filter(r => !(r.userId === rateTarget.userId && r.opportunityId === rateTarget.opportunityId)));
+      setNotice(t("Rating removed.","评分已删除。"));
+      setRateTarget(null);
+    } catch (e) { setRatingError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+  const criterionLabel = (k:RatingCriterion) => ({
+    quality: t("Quality of work","工作质量"),
+    accuracy: t("Accuracy / following guidelines","准确性 / 遵守规范"),
+    reliability: t("Reliability (deadlines)","可靠性（按时完成）"),
+    communication: t("Communication","沟通"),
+  })[k];
+
   const fields:[keyof FormState,string,"input"|"textarea"][] = [
     ["title",t("Title","标题"),"input"],
     ["summary",t("Summary","摘要"),"textarea"],
@@ -188,6 +263,7 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
 
   if (!jobs) return error ? <div className="rbp-card"><p role="alert">{systemText(error,language)}</p><button type="button" className="rbp-btn" onClick={()=>{setError("");load().catch(e=>setError(e instanceof Error ? e.message : String(e)));}}>{t("Try again","重试")}</button></div> : <p role="status">{t("Loading recruitment…","正在加载招募……")}</p>;
 
+  const summaries = summarizeRatings(ratings);
   const filteredJobs = filterOpportunities(jobs, { search: jobSearch, status: jobStatus });
   const activeJob = filteredJobs.find(j => j.id === selectedJobId) ?? filteredJobs[0];
   const boardStatuses = (["draft", "open", "closed"] as const).filter(status => jobStatus === "all" || jobStatus === status);
@@ -326,9 +402,17 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
         {(() => {
           const positionApps = apps.filter(a => a.opportunityId === activeJob.id);
           const matchingApplicants = filterApplicants(positionApps, people, activeJob.skill, { search: applicantSearch, qualification: applicantQual });
+          const shownApplicants = matchingApplicants
+            .filter(x => matchesMinRating(x.person ? summaries[x.person.id] : undefined, minRating))
+            .sort((a, b) => sortByRating
+              ? (summaries[b.person?.id ?? ""]?.overall ?? -1) - (summaries[a.person?.id ?? ""]?.overall ?? -1)
+              : 0);
+          const projectStats = projectAverage(ratings, activeJob.id);
           return (
             <div className="rbp-recruitment-applicants" aria-label={t("Interested people","有意向的人才")}>
               <h3>{t("Interested people","有意向的人才")}</h3>
+              {projectStats && <p className="rbp-muted">{t("Average rating on this project","本项目平均评分")}: <strong>★ {projectStats.overall.toFixed(1)}</strong> ({projectStats.count} {t("rated","人已评分")})</p>}
+              {ratingsError && <p className="rbp-muted" role="alert">{t("Ratings could not be loaded.","无法加载评分。")}</p>}
               {positionApps.length === 0 ? (
                 <p className="rbp-muted">{t("No applications yet.","暂无意向申请。")}</p>
               ) : (
@@ -356,12 +440,26 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
                         <option value="unassessed">{t("No record / unassessed", "无资质记录 / 未测评")}</option>
                       </select>
                     </label>
+                    <label className="rbp-field">
+                      <span>{t("Past performance", "过往表现")}</span>
+                      <select value={minRating} onChange={e => setMinRating(e.target.value as MinRatingFilter)}>
+                        <option value="any">{t("Any rating", "不限评分")}</option>
+                        <option value="4.5">{t("4.5 and above", "4.5 及以上")}</option>
+                        <option value="4">{t("4 and above", "4 及以上")}</option>
+                        <option value="3">{t("3 and above", "3 及以上")}</option>
+                        <option value="unrated">{t("Not rated yet", "尚未评分")}</option>
+                      </select>
+                    </label>
+                    <label className="rbp-field rt-sort">
+                      <input type="checkbox" checked={sortByRating} onChange={e => setSortByRating(e.target.checked)} />
+                      <span>{t("Highest rated first", "评分最高优先")}</span>
+                    </label>
                     <div className="rbp-recruitment-filter-actions">
-                      {(applicantSearch || applicantQual !== "all") && (
+                      {(applicantSearch || applicantQual !== "all" || minRating !== "any" || sortByRating) && (
                         <button
                           type="button"
                           className="rbp-btn rbp-btn-sm rbp-recruitment-clear"
-                          onClick={() => { setApplicantSearch(""); setApplicantQual("all"); }}
+                          onClick={() => { setApplicantSearch(""); setApplicantQual("all"); setMinRating("any"); setSortByRating(false); }}
                         >
                           {t("Clear filters", "清除筛选")}
                         </button>
@@ -369,21 +467,24 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
                       <button
                         type="button"
                         className="rbp-btn rbp-btn-sm"
-                        disabled={busy || matchingApplicants.length === 0}
-                        onClick={() => exportMatchingCsv(activeJob, matchingApplicants)}
+                        disabled={busy || shownApplicants.length === 0}
+                        onClick={() => exportMatchingCsv(activeJob, shownApplicants)}
                       >
                         {t("Export matching CSV", "导出匹配报名者 CSV")}
                       </button>
                     </div>
                   </div>
                   <p className="rbp-muted">
-                    {t("Showing", "显示")} {matchingApplicants.length} / {positionApps.length} {t("applicants", "位报名者")}
+                    {t("Showing", "显示")} {shownApplicants.length} / {positionApps.length} {t("applicants", "位报名者")}
                   </p>
                   <ul className="rbp-recruitment-applicant-list">
-                    {matchingApplicants.length === 0 ? (
+                    {shownApplicants.length === 0 ? (
                       <li className="rbp-muted">{t("No applicants match the filter.", "没有符合条件的意向人选。")}</li>
                     ) : (
-                      matchingApplicants.map(({ application: a, person, qualification: qual }) => (
+                      shownApplicants.map(({ application: a, person, qualification: qual }) => {
+                        const mine = person ? ratingFor(person.id, activeJob.id) : undefined;
+                        const history = person ? summaries[person.id] : undefined;
+                        return (
                         <li className="rbp-recruitment-person" key={a.id}>
                           <span>
                             {person?.name || t("Account unavailable","账户暂不可用")}
@@ -392,12 +493,23 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
                             {new Date(a.createdAt).toLocaleDateString(zh ? "zh-CN" : "en-US")}
                           </span>
                           {person?.role === 'candidate' && (
-                            <button type="button" className="rbp-btn rbp-btn-sm" disabled={busy} onClick={() => onViewPerson(person.id)}>
-                              {t("View profile","查看资料")}
-                            </button>
+                            <span className="rt-actions">
+                              <span className="rt-chip" title={history ? t("Average across all rated projects","所有已评分项目的平均分") : undefined}>
+                                {history
+                                  ? <>{"★ " + history.overall.toFixed(1)} <small>({history.projects} {history.projects === 1 ? t("project","个项目") : t("projects","个项目")})</small></>
+                                  : <small>{t("Not rated yet","尚未评分")}</small>}
+                              </span>
+                              <button type="button" className="rbp-btn rbp-btn-sm" disabled={busy} onClick={() => openRate(person.id, person.name, activeJob)}>
+                                {mine ? t("Edit rating","修改评分") + ` (${overallScore(mine).toFixed(1)})` : t("Rate","评分")}
+                              </button>
+                              <button type="button" className="rbp-btn rbp-btn-sm" disabled={busy} onClick={() => onViewPerson(person.id)}>
+                                {t("View profile","查看资料")}
+                              </button>
+                            </span>
                           )}
                         </li>
-                      ))
+                        );
+                      })
                     )}
                   </ul>
                 </>
@@ -408,5 +520,67 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
 
         <p className="rbp-muted rbp-boundary-note">{t("Expressing interest is separate from assessments and project invitations; no skill, assignment or income is granted.","表达意向与测评、项目邀请相互独立，不会授予技能、任务或收入。")}</p>
     </section>}
+
+    <section className="rbp-card rt-performance" aria-label={t("Contributor performance","贡献者表现")}>
+      <header className="nc-admin-section-head"><h2>{t("Contributor performance","贡献者表现")}</h2></header>
+      <p className="rbp-muted">{t("Average scores (1–5) across every project a person has been rated on. Only staff can see ratings.","每位贡献者在所有已评分项目上的平均分（1–5）。评分仅员工可见。")}</p>
+      {Object.keys(summaries).length === 0 ? <p className="rbp-muted">{t("No ratings yet. Open a position and use Rate next to an applicant.","暂无评分。打开职位，在报名者旁点击“评分”。")}</p> : (
+        <div className="rt-table-wrap">
+          <table className="rt-table">
+            <thead><tr>
+              <th scope="col">{t("Contributor","贡献者")}</th>
+              <th scope="col">{t("Projects","项目数")}</th>
+              <th scope="col">{t("Overall","综合")}</th>
+              {RATING_CRITERIA.map(k => <th scope="col" key={k}>{criterionLabel(k)}</th>)}
+              <th scope="col"><span className="rt-sr">{t("Actions","操作")}</span></th>
+            </tr></thead>
+            <tbody>
+              {(Object.values(summaries) as PerformanceSummary[]).sort((a, b) => b.overall - a.overall || b.projects - a.projects).map((row: PerformanceSummary) => {
+                const person = people.find(p => p.id === row.userId);
+                return <tr key={row.userId}>
+                  <th scope="row">{person?.name || t("Account unavailable","账户暂不可用")}{person?.email ? <small>{person.email}</small> : null}</th>
+                  <td>{row.projects}</td>
+                  <td><strong>★ {row.overall.toFixed(1)}</strong></td>
+                  {RATING_CRITERIA.map(k => <td key={k}>{row[k].toFixed(1)}</td>)}
+                  <td>{person && <button type="button" className="rbp-btn rbp-btn-sm" onClick={() => onViewPerson(person.id)}>{t("View profile","查看资料")}</button>}</td>
+                </tr>;
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+
+    <dialog ref={rateRef} className="rt-dialog" aria-labelledby="rt-title" onClose={() => setRateTarget(null)}>
+      {rateTarget && <form method="dialog" onSubmit={e => { e.preventDefault(); void saveRating(); }}>
+        <h2 id="rt-title">{t("Rate","评分")}: {rateTarget.name}</h2>
+        <p className="rbp-muted">{rateTarget.title}</p>
+        {RATING_CRITERIA.map(k => (
+          <fieldset className="rt-criterion" key={k}>
+            <legend>{criterionLabel(k)}</legend>
+            <div className="rt-scale">
+              {[1, 2, 3, 4, 5].map(n => (
+                <label key={n} className={scores[k] === n ? "is-on" : ""}>
+                  <input type="radio" name={`rt-${k}`} value={n} checked={scores[k] === n} onChange={() => setScores(s => ({ ...s, [k]: n }))} />
+                  <span>{n}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <p className="rt-hint">{t("1 = poor, 3 = meets expectations, 5 = excellent","1 = 较差，3 = 符合预期，5 = 优秀")}</p>
+        <label className="rbp-field">
+          <span>{t("Private note (optional, staff only)","内部备注（可选，仅员工可见）")}</span>
+          <textarea rows={3} maxLength={1000} value={ratingNote} onChange={e => setRatingNote(e.target.value)} />
+        </label>
+        {ratingError && <p className="rt-error" role="alert">{systemText(ratingError, language)}</p>}
+        <div className="rt-footer">
+          {ratingFor(rateTarget.userId, rateTarget.opportunityId) && <button type="button" className="rbp-btn rbp-btn-sm rt-remove" disabled={busy} onClick={removeRating}>{t("Remove rating","删除评分")}</button>}
+          <span className="rt-spacer" />
+          <button type="button" className="rbp-btn" disabled={busy} onClick={() => setRateTarget(null)}>{t("Cancel","取消")}</button>
+          <button type="submit" className="rbp-btn rbp-btn-primary" disabled={busy}>{busy ? t("Saving…","保存中……") : t("Save rating","保存评分")}</button>
+        </div>
+      </form>}
+    </dialog>
   </div>;
 }

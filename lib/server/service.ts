@@ -7,6 +7,7 @@ import { handleUpload, downloadFile } from './files';
 import { sampleAssessments } from './seeds';
 import { filterTalent, parseTalentFilters, type TalentFilters } from '../talent-filter';
 import { handleOpportunities, myApplications } from './opportunities';
+import { handleRatings } from './ratings';
 import { participantAttempt } from './views';
 import { canReview, qaAttempt, qaReviewComments, submittedReviewScope } from './review';
 import { resolveBrand } from '../brand';
@@ -234,6 +235,10 @@ export async function platform(request:Request,path:string[]):Promise<Response>{
   seed();const user=getSession(request);
   if(key==='me'&&method==='GET')return Response.json({user,brand:resolveBrand(resolvePublicSiteId(process.env.NC_SITE_ID,process.env.NC_PUBLIC_SITE_ID),{name:process.env.NC_BRAND_NAME,company:process.env.NC_COMPANY_NAME,locale:process.env.NC_DEFAULT_LOCALE}),development:process.env.NC_DEV_MAIL==='1'&&process.env.NODE_ENV!=='production'});
   if(user?.role==='qa')allowQaEndpoint(user,path,method);
+  if(path[0]==='admin'&&path[1]==='ratings'){
+   const ratingResponse=await handleRatings(request,path,user);
+   if(ratingResponse)return ratingResponse;
+  }
   if(path[0]==='opportunities'||(path[0]==='admin'&&path[1]==='opportunities')){
    const opportunityResponse=await handleOpportunities(request,path,user);
    if(opportunityResponse)return opportunityResponse;

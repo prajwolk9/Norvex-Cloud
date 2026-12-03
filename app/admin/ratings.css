@@ -1,0 +1,29 @@
+/* Contributor ratings: applicant chips, rate dialog, performance table */
+.rt-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rt-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #fff7e0; color: #6b4a00; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.rt-chip small { font-weight: 500; opacity: .8; }
+.rt-sort { flex-direction: row !important; align-items: center; gap: 8px; align-self: end; min-height: 40px; }
+.rt-sort input { width: auto; }
+.rt-performance { margin-top: 16px; }
+.rt-table-wrap { overflow-x: auto; margin-top: 12px; }
+.rt-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+.rt-table th, .rt-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e3e9f3; vertical-align: middle; }
+.rt-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #5a6a8c; white-space: nowrap; }
+.rt-table tbody th small { display: block; font-weight: 400; color: #5a6a8c; }
+.rt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dialog.rt-dialog { border: 0; border-radius: 20px; padding: 24px; width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; box-shadow: 0 30px 80px rgba(11, 27, 70, .35); color: #16224a; background: #fff; }
+dialog.rt-dialog::backdrop { background: rgba(11, 27, 70, .55); }
+.rt-dialog h2 { margin: 0 0 4px; font-size: 20px; }
+.rt-criterion { border: 0; margin: 14px 0 0; padding: 0; min-width: 0; }
+.rt-criterion legend { padding: 0; font-weight: 700; margin-bottom: 8px; }
+.rt-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.rt-scale label { position: relative; display: grid; place-items: center; min-height: 44px; border: 2px solid #c9d6ea; border-radius: 12px; cursor: pointer; font-weight: 700; background: #f6f9fe; }
+.rt-scale label:hover { border-color: #1179be; }
+.rt-scale label.is-on { background: #1179be; border-color: #1179be; color: #fff; }
+.rt-scale input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.rt-scale label:focus-within { outline: 3px solid #7fd6ff; outline-offset: 2px; }
+.rt-hint { margin: 12px 0; font-size: 13px; color: #5a6a8c; }
+.rt-error { color: #b3261e; margin: 8px 0 0; }
+.rt-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.rt-spacer { flex: 1; }
+.rt-remove { color: #b3261e; }
