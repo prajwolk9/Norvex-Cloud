@@ -1,5 +1,5 @@
-import PublicContentPage from "../components/PublicContentPage";
+import BlogIndex from "./BlogIndex";
 
 export default function Page() {
-  return <PublicContentPage kind="blog" />;
+  return <BlogIndex />;
 }

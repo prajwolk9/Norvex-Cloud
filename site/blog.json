@@ -1,0 +1,96 @@
+{
+  "posts": [
+    {
+      "slug": "what-is-data-annotation",
+      "title": {
+        "en": "What is data annotation, and why does AI need it?",
+        "zh": "什么是数据标注？为什么 AI 需要它？"
+      },
+      "date": "2026-12-03",
+      "readMinutes": 4,
+      "author": "Norvex Cloud Team",
+      "tag": { "en": "Guide", "zh": "指南" },
+      "summary": {
+        "en": "AI systems learn from examples that people have labelled. Here is what that work looks like and why it matters.",
+        "zh": "AI 系统通过人工标注过的示例来学习。这篇文章介绍这项工作是什么样的，以及它为什么重要。"
+      },
+      "body": [
+        { "type": "p", "en": "When a phone recognises your face, a car spots a pedestrian or an app understands your voice, a model has learned to do that from examples. Behind many of those examples is a person who looked at a photo, listened to a clip or read a sentence and described it correctly. That work is called data annotation." },
+        { "type": "h2", "en": "What annotation looks like" },
+        { "type": "ul", "items": [
+          { "en": "Drawing boxes around objects in images, or tagging what an image shows." },
+          { "en": "Listening to audio and marking what is said, played or heard." },
+          { "en": "Reading text and labelling its meaning, tone or topic." },
+          { "en": "Checking another person's labels for mistakes (quality review)." }
+        ] },
+        { "type": "h2", "en": "What data collection looks like" },
+        { "type": "p", "en": "Models also need new data to learn from. Data collection means creating that material by following clear instructions, for example recording audio, capturing photos in a specific way or writing and rating sample text. Good instructions matter, because the model only learns what the data shows it." },
+        { "type": "h2", "en": "Why it takes people, and why quality matters" },
+        { "type": "p", "en": "Models are only as good as the data they learn from. A careless label teaches the wrong lesson, so every project has written guidelines and a quality check before work is accepted. Careful, consistent work is the most valuable thing an annotator can offer." },
+        { "type": "h2", "en": "Do I need a technical background?" },
+        { "type": "p", "en": "No. Most projects need attention to detail, patience and the ability to follow instructions, not programming skills. Each project at Norvex Cloud starts with training, so you learn the specific task before you begin. Some projects ask for particular languages or skills, which is stated on the project page." },
+        { "type": "p", "en": "Curious about the projects we run? Browse them on the Opportunities page, or read how the process works on the How it works page." }
+      ]
+    },
+    {
+      "slug": "your-first-project-at-norvex-cloud",
+      "title": {
+        "en": "Your first project at Norvex Cloud: what to expect",
+        "zh": "你在 Norvex Cloud 的第一个项目：会经历什么"
+      },
+      "date": "2026-12-03",
+      "readMinutes": 4,
+      "author": "Norvex Cloud Team",
+      "tag": { "en": "Getting started", "zh": "入门" },
+      "summary": {
+        "en": "From creating your profile to training, a trial task and enrollment, here is the path to your first project.",
+        "zh": "从创建个人资料到培训、试做任务和正式加入，这是你参加第一个项目的流程。"
+      },
+      "body": [
+        { "type": "p", "en": "Starting something new is easier when you know the steps. This is the path most people follow when they join a project with us." },
+        { "type": "h2", "en": "1. Create your talent profile" },
+        { "type": "p", "en": "Sign up, confirm your email and fill in your profile: your skills, the languages you speak and the kind of work you would like to do. This helps us match you with projects that suit you." },
+        { "type": "h2", "en": "2. Choose a project" },
+        { "type": "p", "en": "The Opportunities page lists our projects with their stage: Ongoing, Upcoming, On hold or Completed. Open a project to read what the work involves and what is required. You can apply to projects that are Ongoing or Upcoming." },
+        { "type": "h2", "en": "3. Training" },
+        { "type": "p", "en": "Before you are enrolled, you attend training for that project. It explains the tasks, the instructions and the quality we expect. Training is usually held at our office, and simpler projects may be taught online." },
+        { "type": "h2", "en": "4. Trial task" },
+        { "type": "p", "en": "After training you complete a trial task. It shows us, and you, that the instructions are clear and that you can meet the project's standard. Training alone does not guarantee enrollment." },
+        { "type": "h2", "en": "5. Enrollment and the work cycle" },
+        { "type": "p", "en": "If your trial work meets the requirements, you are enrolled. Work then follows a three-month cycle: you work in the first month, your submitted data is quality-checked in the second, and payment is processed in the third for data that passes. Please read the Contributor Policy for the details, including the commitment period." },
+        { "type": "p", "en": "Ready to begin? Create your profile and see which projects are open right now." }
+      ]
+    },
+    {
+      "slug": "working-remotely-on-ai-projects",
+      "title": {
+        "en": "Working remotely on AI projects: six habits that help",
+        "zh": "远程参与 AI 项目：六个有用的习惯"
+      },
+      "date": "2026-12-03",
+      "readMinutes": 3,
+      "author": "Norvex Cloud Team",
+      "tag": { "en": "Tips", "zh": "小贴士" },
+      "summary": {
+        "en": "Flexible hours are a great benefit, but they work best with a little structure. Six simple habits for steady, high-quality work.",
+        "zh": "灵活的工作时间是一大优势，但搭配一点规律效果更好。六个让你稳定高质量工作的简单习惯。"
+      },
+      "body": [
+        { "type": "p", "en": "One of the best parts of remote project work is choosing when you work. These habits help you make the most of that freedom." },
+        { "type": "h2", "en": "1. Read the instructions first, every time" },
+        { "type": "p", "en": "Project guidelines are detailed for a reason. Read them before you start and again when a task feels unclear. Most mistakes come from a missed rule, not from a lack of skill." },
+        { "type": "h2", "en": "2. Plan your hours" },
+        { "type": "p", "en": "Active projects generally expect around four to six hours a day, confirmed in the project briefing. Pick the part of the day when you focus best and protect it." },
+        { "type": "h2", "en": "3. Take short breaks" },
+        { "type": "p", "en": "Repetitive tasks tire the eyes and the attention. A few minutes away from the screen every hour keeps your accuracy up." },
+        { "type": "h2", "en": "4. Quality before speed" },
+        { "type": "p", "en": "Only data that passes the quality check is eligible for payment, so careful and consistent work beats fast and rushed work." },
+        { "type": "h2", "en": "5. Ask when unsure" },
+        { "type": "p", "en": "If an instruction is unclear, ask the team rather than guessing. A short question early saves a lot of rework later." },
+        { "type": "h2", "en": "6. Keep your setup ready" },
+        { "type": "p", "en": "A stable internet connection, a quiet space and a charged device remove most of the small problems that interrupt work. Keep your project details and log-ins in one safe place." },
+        { "type": "p", "en": "Want to see what a project looks like? Visit the Opportunities page to read about our current projects." }
+      ]
+    }
+  ]
+}
