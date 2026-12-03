@@ -1,5 +1,5 @@
-import TalentLanding from './TalentLanding';
+import Landing from './Landing';
 
 export default function SiteHomePage() {
-  return <TalentLanding />;
+  return <Landing />;
 }

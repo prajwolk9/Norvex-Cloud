@@ -44,7 +44,7 @@ export default function PublicNav({ variant = "talent", accountControl, workspac
     if (!pathname) return false;
     if (["/opportunities", "/how-it-works", "/about", "/blog", "/contact"].includes(href) && pathname.startsWith(href)) return true;
     if ((href === "/portal" || href === "/admin") && pathname.startsWith(href)) return true;
-    if ((href === "/talent" || href === talent) && (pathname === "/talent" || (pathname === "/" && variant === "talent"))) return true;
+    if ((href === "/talent" || href === talent) && pathname === "/talent") return true;
     if ((href === "/" || href === company) && pathname === "/" && variant === "company") return true;
     return false;
   };
