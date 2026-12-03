@@ -7,6 +7,7 @@ import { skillLabel, statusLabel, systemText } from "@/lib/presentation";
 import { useSiteLanguage } from "../useSiteLanguage";
 import "../recruitment-panel.css";
 import "./ratings.css";
+import MessagesPanel from "./MessagesPanel";
 import {
   RATING_CRITERIA,
   matchesMinRating,
@@ -550,6 +551,8 @@ export default function RecruitmentPanel({people,onViewPerson}:{people:Person[];
         </div>
       )}
     </section>
+
+    <MessagesPanel />
 
     <dialog ref={rateRef} className="rt-dialog" aria-labelledby="rt-title" onClose={() => setRateTarget(null)}>
       {rateTarget && <form method="dialog" onSubmit={e => { e.preventDefault(); void saveRating(); }}>
