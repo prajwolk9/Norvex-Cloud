@@ -6,7 +6,7 @@ import SkipLink from './components/SkipLink';
 import WorkspaceMetrics from './components/WorkspaceMetrics';
 import { resolveBrand } from '../lib/brand';
 import { resolvePublicSiteId } from '../lib/public-site';
-import { getSiteMetadata } from '@/site/config';
+import { getSiteMetadata, SITE_BRAND } from '@/site/config';
 import "./globals.css";
 import "./platform-theme.css";
 import "./workspace-theme.css";
@@ -22,7 +22,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
   const host = requestHeaders.get('x-forwarded-host') || requestHeaders.get('host');
   const base = new URL(process.env.NC_APP_URL || 'http://localhost:3002');
-  return getSiteMetadata(host, zh, base, process.env.NC_TALENT_HOST);
+  const meta = getSiteMetadata(host, zh, base, process.env.NC_TALENT_HOST);
+  // Pages that set their own title become "Page | Company"; pages without one keep the default.
+  return { ...meta, title: { default: String(meta.title ?? ''), template: `%s | ${SITE_BRAND.company}` } };
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

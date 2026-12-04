@@ -124,6 +124,7 @@ export function getSiteMetadata(
 ): Metadata {
   const title = zh ? '人才招募' : SITE_BRAND.metadata.talentTitle;
   const description = SITE_BRAND.metadata.talentDescription;
+  const shareImage = SITE_BRAND.icons.ogImage || '/site/share.jpg';
 
   return {
     metadataBase: base,
@@ -132,7 +133,13 @@ export function getSiteMetadata(
     icons: {
       icon: [{ url: SITE_BRAND.icons.faviconSvg, type: 'image/svg+xml', sizes: 'any' }],
     },
-    openGraph: { title, description },
-    twitter: { card: 'summary', title, description },
+    openGraph: {
+      title,
+      description,
+      siteName: SITE_BRAND.company,
+      type: 'website',
+      images: [{ url: shareImage, width: 1200, height: 630, alt: SITE_BRAND.logo.alt }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [shareImage] },
   };
 }
