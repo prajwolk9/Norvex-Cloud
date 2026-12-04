@@ -15,6 +15,9 @@ export default function SiteFooter({ copyright }: { copyright?: string }) {
     { href: "/how-it-works", label: zh ? "工作流程" : "How it works" },
     { href: "/code-of-conduct", label: zh ? "行为准则" : "Code of Conduct" },
     { href: "/policies", label: zh ? "政策" : "Policies" },
+    { href: "/faq", label: zh ? "常见问题" : "FAQ" },
+    { href: "/privacy", label: zh ? "隐私政策" : "Privacy" },
+    { href: "/terms", label: zh ? "使用条款" : "Terms" },
     { href: "/contact", label: zh ? "联系我们" : "Contact" },
   ];
   return (
