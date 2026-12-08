@@ -283,6 +283,9 @@ export default function OpportunitiesPage() {
               "浏览我们当前、即将开始和已完成的数据采集与标注项目。加入项目前，候选人需先完成培训和试做任务。"
             )}
           </p>
+          <p>
+            <Link href="/learn">{t("New to AI annotation? Take our free beginner lesson and practice quiz", "刚接触 AI 标注？试试我们的免费入门课程和练习题")} →</Link>
+          </p>
           {hasApplied ? (
             <p>
               <Link href="/portal/messages#applications">{t("View your applications", "查看你的报名记录")} ↗</Link>

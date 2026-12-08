@@ -284,6 +284,9 @@ function LoginForm() {
         <section className="nc-card rb-auth-card">
           <h1>{title}</h1>
           <p>{subtitle}</p>
+          {mode === "register" && !verify && !reset && (
+            <p><Link href="/learn">{t("New to AI annotation? Learn the basics first", "刚接触 AI 标注？先学习基础知识")} →</Link></p>
+          )}
           <FormError message={error ? copy(error) : ""} id="auth-error"/>
           <form onSubmit={submit} className="nc-form" aria-busy={busy} aria-describedby={error ? "auth-error" : undefined} onInvalidCapture={markInvalidField} onInputCapture={clearValidField}>
             <fieldset disabled={busy} style={{ border: 0, padding: 0, margin: 0, minWidth: 0, display: "grid", gap: 16 }}>

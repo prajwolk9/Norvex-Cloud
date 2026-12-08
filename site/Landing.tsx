@@ -131,6 +131,7 @@ function LandingContent() {
               )}
               <Link className="lp-btn lp-btn-outline" href="/opportunities">{t("See our projects", "查看项目")}</Link>
             </div>
+            <p className="lp-signin"><Link href="/learn">{t("New to AI annotation? Learn the basics and try a practice quiz", "刚接触 AI 标注？学习基础知识并试做练习题")} →</Link></p>
             {!signedIn && status !== "loading" && (
               <p className="lp-signin">{t("Already have an account?", "已有账户？")} <Link href="/login">{t("Sign in", "登录")}</Link></p>
             )}
@@ -163,7 +164,7 @@ function LandingContent() {
               <li key={title}><h3>{title}</h3><p>{body}</p></li>
             ))}
           </ol>
-          <p className="lp-more"><Link href="/how-it-works">{t("See exactly how it works", "查看详细流程")} →</Link></p>
+          <p className="lp-more"><Link href="/learn">{t("New to AI annotation? Start learning", "刚接触 AI 标注？开始学习")} →</Link> &nbsp;·&nbsp; <Link href="/how-it-works">{t("See exactly how it works", "查看详细流程")} →</Link></p>
         </section>
 
         <section className="lp-section">

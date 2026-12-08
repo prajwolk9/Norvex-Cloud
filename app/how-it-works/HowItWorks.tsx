@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import InfoShell from "../components/InfoShell";
 import { useSiteLanguage } from "../useSiteLanguage";
 
@@ -24,6 +25,7 @@ export default function HowItWorks() {
         <span className="ip-eyebrow">{t("How it works", "工作流程")}</span>
         <h1>{t("From training to payment, step by step.", "从培训到付款，一步一步来。")}</h1>
         <p>{t("Here is exactly what to expect when you work on a Norvex Cloud project, including how and when payment happens, so there are no surprises.", "这里清楚说明了参与 Norvex Cloud 项目的流程，包括付款的方式和时间，让你心中有数。")}</p>
+        <p><Link href="/learn">{t("New to annotation? Start with our beginner lesson", "刚接触标注？从入门课程开始")} →</Link></p>
       </header>
 
       <section className="ip-section">
