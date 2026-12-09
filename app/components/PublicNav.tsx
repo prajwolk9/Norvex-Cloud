@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSiteBrand } from "../SiteBrandProvider";
 import { useSiteLanguage } from "../useSiteLanguage";
 import { companyHomeHref, siteHomeHref } from "../../lib/public-site";
@@ -10,6 +10,7 @@ import BrandLogo from "./BrandLogo";
 import LanguageMenu from "./LanguageMenu";
 import { useSession } from "../useSession";
 import { workspaceHref, workspaceRoleLabel } from "../../lib/public-account";
+import "../public-nav-menu.css";
 
 export default function PublicNav({ variant = "talent", accountControl, workspaceTitle }: { variant?: "company" | "talent"; accountControl?: ReactNode; workspaceTitle?: string }) {
   const brand = useSiteBrand();
@@ -19,6 +20,18 @@ export default function PublicNav({ variant = "talent", accountControl, workspac
   const session = useSession();
   const workspaceUser = session.status === "ready" ? session.user : null;
   const workspace = workspaceUser ? workspaceHref(workspaceUser.role) : "/portal";
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    const onClick = (e: MouseEvent) => { if (headerRef.current && !headerRef.current.contains(e.target as Node)) setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onClick); };
+  }, [menuOpen]);
 
   const company = companyHomeHref(brand);
   const talent = siteHomeHref(brand);
@@ -50,12 +63,12 @@ export default function PublicNav({ variant = "talent", accountControl, workspac
   };
 
   return (
-    <header id="site-header" className={workspaceTitle ? "rb-public-nav opus-workspace-header" : "rb-public-nav"}>
+    <header id="site-header" ref={headerRef} className={workspaceTitle ? "rb-public-nav opus-workspace-header" : "rb-public-nav"}>
       <div className="rb-public-nav-inner">
         <a className="rb-public-brand" href={logoHref} aria-label={brand.company || brand.name}>
           <BrandLogo name={brand.name} />
         </a>
-        {workspaceTitle ? <span className="opus-workspace-name">{workspaceTitle}</span> : <nav className="rb-public-nav-links" aria-label={zh ? "主导航" : "Main navigation"}>
+        {workspaceTitle ? <span className="opus-workspace-name">{workspaceTitle}</span> : <nav id="site-nav-menu" className={`rb-public-nav-links ${menuOpen ? "is-open" : ""}`} aria-label={zh ? "主导航" : "Main navigation"}>
           {items.map((item) => {
             const active = isItemActive(item.href);
             return (
@@ -73,6 +86,18 @@ export default function PublicNav({ variant = "talent", accountControl, workspac
         <div className="rb-public-actions">
           <LanguageMenu />
           {accountControl !== undefined ? accountControl : (variant === "talent" || !brand.hideAccountOnCompanyNav) ? <AccountLink className="rb-public-account" /> : null}
+          {!workspaceTitle && (
+            <button
+              type="button"
+              className="rb-menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="site-nav-menu"
+              aria-label={menuOpen ? (zh ? "关闭菜单" : "Close menu") : (zh ? "打开菜单" : "Open menu")}
+              onClick={() => setMenuOpen(o => !o)}
+            >
+              <span className="rb-menu-bars" aria-hidden="true"><i /><i /><i /></span>
+            </button>
+          )}
         </div>
       </div>
     </header>
