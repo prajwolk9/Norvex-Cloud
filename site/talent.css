@@ -1,0 +1,10 @@
+/* Talent page: centred hero and an even step grid. Scoped to .site-talent-page only. */
+.site-talent-page .nc-hero { text-align: center !important; display: grid !important; justify-items: center; }
+.site-talent-page .nc-hero h1,
+.site-talent-page .nc-hero > p { max-width: 760px !important; margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+.site-talent-page .nc-hero .nc-actions { justify-content: center !important; }
+.site-talent-page .nc-workflow { margin-left: auto !important; margin-right: auto !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.site-talent-page .nc-workflow .nc-card { text-align: left; }
+.site-talent-page > main > .nc-note { margin-left: auto !important; margin-right: auto !important; }
+@media (max-width: 900px) { .site-talent-page .nc-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 600px) { .site-talent-page .nc-workflow { grid-template-columns: 1fr !important; } }

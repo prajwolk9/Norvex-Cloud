@@ -11,6 +11,7 @@ import { useSiteLanguage } from "@/app/useSiteLanguage";
 import homeData from "./home.json";
 import "@/app/candidate.css";
 import "@/app/public-pages.css";
+import "./talent.css";
 
 interface LocalizedText {
   en: string;
