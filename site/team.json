@@ -1,0 +1,144 @@
+{
+  "intro": {
+    "eyebrow": {
+      "en": "Our team",
+      "zh": "我们的团队"
+    },
+    "title": {
+      "en": "The people behind Norvex Cloud",
+      "zh": "Norvex Cloud 背后的团队"
+    },
+    "body": {
+      "en": "Our team that trains, guides and supports every contributor, so the data behind AI is built carefully and fairly.",
+      "zh": "一支精干的远程团队，负责培训、指导和支持每一位贡献者，让 AI 背后的数据被认真、公平地构建。"
+    }
+  },
+  "members": [
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "创始人兼首席执行官"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/cat.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "董事总经理"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/bear.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "项目经理"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/fox.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "项目协调员"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/rabbit.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "人力资源与人员运营专员"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/koala.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "财务经理"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/panda.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "数据运营主管"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/dog.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "数据运营主管"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/pig.svg",
+      "linkedin": ""
+    },
+    {
+      "sample": true,
+      "name": "xxx",
+      "role": {
+        "en": "xxx",
+        "zh": "数据运营主管"
+      },
+      "bio": {
+        "en": "xxxxxxxxxx",
+        "zh": "示例简介：用一两句话介绍这位成员为贡献者做了什么。"
+      },
+      "photo": "/site/team/lion.svg",
+      "linkedin": ""
+    }
+  ]
+}

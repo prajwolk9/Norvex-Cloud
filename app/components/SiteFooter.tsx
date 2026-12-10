@@ -14,6 +14,7 @@ export default function SiteFooter({ copyright }: { copyright?: string }) {
     { href: "/about", label: zh ? "关于我们" : "About" },
     { href: "/how-it-works", label: zh ? "工作流程" : "How it works" },
     { href: "/learn", label: zh ? "学习中心" : "Learn" },
+    { href: "/team", label: zh ? "团队" : "Team" },
     { href: "/code-of-conduct", label: zh ? "行为准则" : "Code of Conduct" },
     { href: "/policies", label: zh ? "政策" : "Policies" },
     { href: "/faq", label: zh ? "常见问题" : "FAQ" },
